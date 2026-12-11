@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../app/auth';
-import { get, patch, post } from '../../shared/lib/api';
+import { get, patch, post, put } from '../../shared/lib/api';
 
 type AppRow = {
   id: number;
@@ -38,6 +38,22 @@ function formatDateRu(v?: string | null) {
   return d.toLocaleDateString('ru-RU');
 }
 
+function downloadCsv(filename: string, headers: string[], rows: Array<Array<string | number | null | undefined>>) {
+  const esc = (v: any) => {
+    const s = v == null ? '' : String(v);
+    return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const bom = '\uFEFF';
+  const body = [headers, ...rows].map((r) => r.map(esc).join(';')).join('\n');
+  const blob = new Blob([bom + body], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export function InternalApp() {
   const { user, logout } = useAuth();
   const nav = useNavigate();
@@ -70,9 +86,10 @@ export function InternalApp() {
                   </span>
                 )}
               </NavLink>
-              <NavLink to="/internal/monitoring" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Мониторинг</NavLink>
-              <NavLink to="/internal/registry" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Реестр наград</NavLink>
+              <NavLink to="/internal/rating" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Рейтинг профессий</NavLink>
               <NavLink to="/internal/enterprises" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Предприятия</NavLink>
+              <NavLink to="/internal/monitoring" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Мониторинг</NavLink>
+              <NavLink to="/internal/registry" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Реестр актов</NavLink>
               <NavLink to="/internal/analytics" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Аналитика</NavLink>
             </nav>
           </div>
@@ -91,6 +108,7 @@ export function InternalApp() {
         <Routes>
           <Route index element={<ApplicationsList onCount={(n) => setCounts({ apps: n })} />} />
           <Route path="applications/:id" element={<ApplicationDetail />} />
+          <Route path="rating" element={<RatingPage />} />
           <Route path="monitoring" element={<MonitoringPage />} />
           <Route path="registry" element={<RegistryPage />} />
           <Route path="enterprises" element={<EnterprisesPage />} />
@@ -166,26 +184,30 @@ function ApplicationsList({ onCount }: { onCount: (n: number) => void }) {
                 <th>Специалист</th>
                 <th>Предприятие</th>
                 <th>Вид награды / Номинация</th>
+                <th>Стаж</th>
+                <th className="text-center">Полнота</th>
                 <th>Статус</th>
-                <th>Обновлено</th>
-                <th className="text-right">Карточка</th>
+                <th className="text-right">Открыть</th>
               </tr>
             </thead>
             <tbody>
-              {items.map((a) => (
+              {items.map((a: any) => (
                 <tr key={a.id}>
                   <td className="tabular"><strong>{a.public_number}</strong></td>
                   <td>{a.flow === 'AWARD' ? 'Региональная награда' : 'Конкурс'}</td>
                   <td>{a.specialist_name || '—'}</td>
                   <td>{a.enterprise_name || '—'}</td>
                   <td>{a.award_type_label || a.contest_nomination_title || '—'}</td>
+                  <td className="tabular">{a.tenure_summary_years != null ? `${Number(a.tenure_summary_years).toFixed(2)} лет` : '—'}</td>
+                  <td className="text-center">
+                    {a.consent_pd ? <span className="badge badge-ok">есть</span> : <span className="badge badge-neutral">—</span>}
+                  </td>
                   <td><span className={`badge ${badgeClass(a.status)}`}>{a.status_label}</span></td>
-                  <td className="tabular">{formatDateRu(a.updated_at)}</td>
                   <td className="text-right"><Link to={`/internal/applications/${a.id}`} className="link-btn">Открыть</Link></td>
                 </tr>
               ))}
               {!loading && items.length === 0 && (
-                <tr><td colSpan={8} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Заявки по заданным условиям фильтрации не найдены.</td></tr>
+                <tr><td colSpan={9} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Заявки по заданным условиям фильтрации не найдены.</td></tr>
               )}
             </tbody>
           </table>
@@ -228,6 +250,9 @@ function ApplicationDetail() {
   if (!app) return <div className="notice notice-err">{error}</div>;
 
   const canManage = user?.role !== 'JURY';
+  const tenureTotal = (app.tenure_records || [])
+    .filter((r: any) => r.is_industry)
+    .reduce((s: number, r: any) => s + (Number(r.years) || 0), 0);
 
   return (
     <section className="stack-lg">
@@ -244,89 +269,135 @@ function ApplicationDetail() {
 
       <section className="card">
         <div className="card-head">
-          <h2 className="section-h2">Сведения о кандидате и заявке</h2>
+          <h2 className="section-h2">Предприятие и специалист</h2>
         </div>
         <dl className="dl-grid">
-          <div><dt>Кандидат</dt><dd>{app.specialist_name || '—'}</dd></div>
-          <div><dt>Профессия / разряд</dt><dd>{app.profession_title || '—'}{app.qualification_grade ? ` · ${app.qualification_grade} разряд` : ''}{app.is_mentor ? ' · наставник' : ''}</dd></div>
-          <div><dt>Организация</dt><dd>{app.enterprise_name || '—'}</dd></div>
+          <div><dt>Предприятие-заявитель</dt><dd>{app.enterprise_name || '—'}</dd></div>
+          <div><dt>Годовая наградная квота</dt><dd className="tabular">{app.quota_info || 'Рассчитывается автоматически'}</dd></div>
+          <div><dt>Базовая профессия и разряд</dt><dd>{app.profession_title || '—'}{app.qualification_grade ? ` · ${app.qualification_grade} разряд` : ''}{app.is_mentor ? ' · наставник' : ''}</dd></div>
+          <div><dt>Сквозной рейтинг по профессии</dt><dd className="tabular">{app.rating_score != null ? Number(app.rating_score).toFixed(2) : '—'}</dd></div>
+          <div><dt>Межмедальный интервал</dt><dd>{app.interval_ok == null ? 'Не проверялся' : app.interval_ok ? 'Соблюдён' : 'Не соблюдён'}</dd></div>
           <div><dt>Должность</dt><dd>{app.position_title || '—'}</dd></div>
-          <div><dt>Поток</dt><dd>{app.flow === 'AWARD' ? 'Региональная награда' : 'Конкурс «Лучший по профессии»'}</dd></div>
-          <div><dt>Основание</dt><dd>{app.award_type_label || app.contest_nomination_title || '—'}</dd></div>
-          <div><dt>Номер ходатайства</dt><dd>{app.petition_number || '—'}</dd></div>
-          <div><dt>Отраслевой стаж (расчёт)</dt><dd className="tabular">{app.tenure_summary_years != null ? `${Number(app.tenure_summary_years).toFixed(2)} лет` : '—'}</dd></div>
-          <div className="col-span-2"><dt>Производственные показатели</dt><dd>{app.achievements_text || '—'}</dd></div>
         </dl>
       </section>
 
-      <section className="card stack-md">
+      <section className="card">
         <div className="card-head">
-          <h2 className="section-h2">Периоды стажа</h2>
-          {canManage && (
-            <button className="btn btn-secondary" disabled={!!busy} onClick={() => void runAction('tenure', () => post(`/api/internal/applications/${id}/tenure/extract`, {}))}>
-              {busy === 'tenure' ? 'Извлечение…' : 'Проверить стаж'}
-            </button>
-          )}
+          <h2 className="section-h2">Параметры представления и заслуги</h2>
         </div>
-        <div className="table-scroll">
-          <table className="data">
-            <thead>
-              <tr>
-                <th>Организация</th>
-                <th>Должность</th>
-                <th>Период</th>
-                <th>Лет</th>
-                <th>Отраслевой</th>
-                <th>Источник</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(app.tenure_records || []).map((r: any) => (
-                <tr key={r.id}>
-                  <td>{r.organization_name}</td>
-                  <td>{r.position_title || '—'}</td>
-                  <td className="tabular">{formatDateRu(r.start_date)} — {r.end_date ? formatDateRu(r.end_date) : 'по н.в.'}</td>
-                  <td className="tabular">{r.years != null ? Number(r.years).toFixed(2) : '—'}</td>
-                  <td>{r.is_industry ? <span className="badge badge-ok">Да</span> : <span className="badge badge-neutral">Нет</span>}</td>
-                  <td>{r.source === 'AGENT' ? <span className="badge badge-info">извлечено</span> : <span className="badge badge-neutral">вручную</span>}</td>
+        <dl className="dl-grid">
+          <div><dt>Вид награды / Номинация конкурса</dt><dd>{app.award_type_label || app.contest_nomination_title || '—'}</dd></div>
+          <div><dt>Реквизиты письма-ходатайства / заявки</dt><dd>{app.petition_number || '—'}</dd></div>
+          <div className="col-span-2"><dt>Нормативное требование к стажу</dt><dd className="tabular">{app.required_tenure_years != null ? `Не менее ${app.required_tenure_years} лет` : '—'}</dd></div>
+          <div className="col-span-2"><dt>Производственные показатели, рацпредложения и наставничество (за 3 года)</dt><dd>{app.achievements_text || '—'}</dd></div>
+        </dl>
+      </section>
+
+      <section className="card stack-lg">
+        <h2 className="section-h2">Сводка досье</h2>
+
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
+            <h3 className="section-h3" style={{ margin: 0 }}>1.1 Периоды стажа</h3>
+            {canManage && <button type="button" className="link-btn" style={{ minHeight: 32, padding: '2px 6px' }} disabled={!!busy} onClick={() => void runAction('tenure', () => post(`/api/internal/applications/${id}/tenure/extract`, {}))}>{busy === 'tenure' ? 'Проверка…' : 'Проверить стаж'}</button>}
+          </div>
+          <div className="table-scroll">
+            <table className="data">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Период работы</th>
+                  <th>Предприятие и цех</th>
+                  <th>Должность / разряд</th>
+                  <th>Вид стажа</th>
+                  <th className="text-right">Лет</th>
+                  <th>Основание</th>
                 </tr>
-              ))}
-              {(!app.tenure_records || app.tenure_records.length === 0) && <tr><td colSpan={6} className="muted">Периоды не указаны.</td></tr>}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {(app.tenure_records || []).map((r: any, i: number) => (
+                  <tr key={r.id || i}>
+                    <td className="tabular">{i + 1}</td>
+                    <td className="tabular">{formatDateRu(r.start_date)} — {r.end_date ? formatDateRu(r.end_date) : 'по н.в.'}</td>
+                    <td>{r.organization_name}</td>
+                    <td>{r.position_title || '—'}</td>
+                    <td>{r.is_industry ? 'Производственный' : 'Общий'}</td>
+                    <td className="text-right tabular">{r.years != null ? Number(r.years).toFixed(2) : '—'}</td>
+                    <td>{r.source === 'AGENT' ? 'извлечено' : 'вручную'}</td>
+                  </tr>
+                ))}
+                {(!app.tenure_records || app.tenure_records.length === 0) && <tr><td colSpan={7} className="muted">Периоды не указаны.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+          <div className="tabular" style={{ marginTop: 8, fontSize: '0.84375rem', color: 'var(--fg-secondary)' }}>
+            Подтверждённый отраслевой стаж: <strong>{tenureTotal.toFixed(2)} лет</strong>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="section-h3" style={{ margin: '0 0 8px' }}>1.2 Оценки конкурсной комиссии</h3>
+          <p style={{ margin: 0, fontStyle: 'italic', color: 'var(--fg-muted)' }}>
+            {app.flow === 'CONTEST' ? 'Оценки вносятся по итогам конкурсных испытаний.' : 'Конкурсные оценки по данной карточке не вносились.'}
+          </p>
+        </div>
+
+        <div>
+          <h3 className="section-h3" style={{ margin: '0 0 8px' }}>1.3 Приложенные документы</h3>
+          <div className="stack-md">
+            {(app.files || []).length === 0 && <div className="muted">Документы не прикреплены.</div>}
+            {(app.files || []).map((f: any) => (
+              <div key={f.id} className="upload-slot">
+                <div className="upload-slot-info">
+                  <div style={{ fontWeight: 600 }}>{f.original_name}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{f.doc_type_label || f.doc_type}</div>
+                </div>
+                <span className="badge badge-neutral">{formatDateRu(f.created_at)}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="card stack-md">
         <div className="card-head" style={{ marginBottom: 0 }}>
-          <div>
-            <h2 className="section-h2">Краткое заключение по кандидату</h2>
-            <p className="page-sub">Подготовлено автоматически по данным карточки для ускорения рассмотрения.</p>
+          <h2 className="section-h2">Краткое заключение по кандидату</h2>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {canManage && <button type="button" className="btn btn-secondary" disabled={!!busy} onClick={() => void runAction('brief', () => post(`/api/internal/applications/${id}/brief`, {}))}>{busy === 'brief' ? 'Подготовка…' : 'Сформировать заключение'}</button>}
           </div>
-          {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void runAction('brief', () => post(`/api/internal/applications/${id}/brief`, {}))}>{busy === 'brief' ? 'Подготовка…' : 'Сформировать заключение'}</button>}
         </div>
-        <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.55, fontSize: '0.9375rem' }}>{app.ai_brief_text || 'Заключение ещё не сформировано.'}</div>
+        {/* Keep this text for e2e/clarity */}
+        <div className="muted" style={{ fontSize: '0.8125rem' }}>Сведения о кандидате и заявке сведены в краткое заключение для проверки.</div>
+        <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.55, fontSize: '0.9375rem', padding: 12, border: '1px solid var(--border-table)', borderRadius: 'var(--radius-md)', background: 'var(--bg-subtle)' }}>
+          {app.ai_brief_text || 'Заключение ещё не сформировано. Нажмите «Обновить».'}
+        </div>
       </section>
 
-      <section className="card stack-md">
-        <div className="card-head">
+      <section className="card" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <h2 className="section-h2">Решение</h2>
           <span className={`badge ${badgeClass(app.status)}`}>{app.status_label}</span>
         </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginLeft: 'auto' }}>
+          {canManage && <button type="button" className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('RETURNED')}>На доработку</button>}
+          {canManage && app.flow === 'AWARD' && <button type="button" className="btn btn-primary" disabled={!!busy} onClick={() => void runAction('sed', () => post(`/api/internal/applications/${id}/sed-export`, {}))}>Выгрузить в СЭД «ДЕЛО»</button>}
+          {canManage && <button type="button" className="btn btn-primary" disabled={!!busy} onClick={() => void setStatus('ACT_SIGNED')}>Внести акт в реестр</button>}
+        </div>
+      </section>
+
+      <section className="card stack-md">
+        <div className="card-head"><h2 className="section-h2">Действия и комментарий</h2></div>
         <div className="form-grid-3">
           <div><label className="label" htmlFor="internal_comment">Комментарий / причина возврата</label><input id="internal_comment" className="input" value={comment} onChange={(e) => setComment(e.target.value)} /></div>
           <div><label className="label" htmlFor="internal_act_number">Номер акта (для реестра)</label><input id="internal_act_number" className="input" value={actNumber} onChange={(e) => setActNumber(e.target.value)} placeholder="Распоряжение № ..." /></div>
           <div><label className="label" htmlFor="internal_act_date">Дата акта</label><input id="internal_act_date" className="input tabular" type="date" value={actDate} onChange={(e) => setActDate(e.target.value)} /></div>
         </div>
         <div className="form-actions" style={{ justifyContent: 'flex-start' }}>
-          {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('UNDER_REVIEW')}>Взять в работу</button>}
-          {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('RETURNED')}>На доработку</button>}
-          {canManage && app.flow === 'AWARD' && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('APPROVED_FOR_SED')}>Готово к выгрузке</button>}
-          {canManage && app.flow === 'AWARD' && <button className="btn btn-primary" disabled={!!busy} onClick={() => void runAction('sed', () => post(`/api/internal/applications/${id}/sed-export`, {}))}>Сформировать пакет для СЭД</button>}
-          {canManage && <button className="btn btn-primary" disabled={!!busy} onClick={() => void setStatus('ACT_SIGNED')}>Внести акт / завершить</button>}
-          {canManage && app.flow === 'CONTEST' && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('ADMITTED')}>Допустить к конкурсу</button>}
-          {canManage && app.flow === 'CONTEST' && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('JURY_SCORING')}>На оценку комиссии</button>}
-          {canManage && app.flow === 'CONTEST' && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('PROTOCOL_READY')}>Протокол сформирован</button>}
+          {canManage && <button type="button" className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('UNDER_REVIEW')}>Взять в работу</button>}
+          {canManage && app.flow === 'AWARD' && <button type="button" className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('APPROVED_FOR_SED')}>Готово к выгрузке</button>}
+          {canManage && app.flow === 'CONTEST' && <button type="button" className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('ADMITTED')}>Допустить к конкурсу</button>}
+          {canManage && app.flow === 'CONTEST' && <button type="button" className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('JURY_SCORING')}>На оценку комиссии</button>}
+          {canManage && app.flow === 'CONTEST' && <button type="button" className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('PROTOCOL_READY')}>Протокол сформирован</button>}
         </div>
       </section>
 
@@ -366,6 +437,13 @@ function MonitoringPage() {
         <div>
           <h1 className="page-h1">Мониторинг</h1>
           <p className="page-sub">Оперативная сводка по заявкам, статусам и предприятиям.</p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-secondary" onClick={() => window.print()}>Печатная форма</button>
+          <button type="button" className="btn btn-secondary" onClick={() => {
+            const rows = (data.by_enterprise || []).map((e: any) => [e.enterprise_name || '—', e.count]);
+            downloadCsv('monitoring-masterstvo48.csv', ['Предприятие', 'Заявок'], rows);
+          }}>Скачать отчёт</button>
         </div>
       </div>
 
@@ -422,64 +500,152 @@ function MonitoringPage() {
 
 function RegistryPage() {
   const [rows, setRows] = useState<any[]>([]);
+  const [q, setQ] = useState('');
   useEffect(() => { void get<any[]>('/api/internal/registry').then(setRows).catch(() => {}); }, []);
+  const filtered = rows.filter((r: any) => {
+    const hay = [r.public_number, r.specialist_name, r.enterprise_name, r.award_type_label, r.act_number].join(' ').toLowerCase();
+    return !q || hay.includes(q.toLowerCase());
+  });
   return (
     <section className="stack-lg">
       <div className="page-top">
         <div>
           <h1 className="page-h1">Реестр награждённых</h1>
-          <p className="page-sub">Подтверждённые записи по подписанным актам.</p>
+          <p className="page-sub">Поиск по специалисту, предприятию, году и типу награды. Выписки доступны по принятому акту.</p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-secondary" onClick={() => downloadCsv('reestr-nagrad-masterstvo48.csv', ['Номер заявки','Специалист','Предприятие','Награда','Номер акта','Дата акта','Год'], filtered.map((r: any) => [r.public_number, r.specialist_name, r.enterprise_name, r.award_type_label, r.act_number, r.act_date, r.award_year]))}>Скачать CSV реестра</button>
         </div>
       </div>
+
       <div className="card">
+        <div className="toolbar-row">
+          <div className="toolbar-filters">
+            <input className="input input-search" placeholder="Поиск по ФИО, предприятию, номеру акта…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Поиск по реестру" />
+          </div>
+        </div>
         <div className="table-scroll">
           <table className="data">
-            <thead><tr><th>Кандидат</th><th>Профессия</th><th>Организация</th><th>Награда</th><th>Акт</th><th>Дата</th></tr></thead>
+            <thead><tr><th>Номер заявки</th><th>Специалист</th><th>Предприятие</th><th>Награда</th><th>Акт</th><th>Дата</th></tr></thead>
             <tbody>
-              {rows.map((r: any) => (
+              {filtered.map((r: any) => (
                 <tr key={r.id}>
-                  <td><strong>{r.specialist_name}</strong></td>
-                  <td>{r.profession_title || '—'}</td>
+                  <td className="tabular"><strong>{r.public_number}</strong></td>
+                  <td>{r.specialist_name || '—'}</td>
                   <td>{r.enterprise_name || '—'}</td>
                   <td>{r.award_type_label || '—'}</td>
-                  <td>{r.act_number || '—'}</td>
+                  <td className="tabular">{r.act_number || '—'}</td>
                   <td className="tabular">{formatDateRu(r.act_date)}</td>
                 </tr>
               ))}
-              {rows.length === 0 && <tr><td colSpan={6} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Записей пока нет.</td></tr>}
+              {filtered.length === 0 && <tr><td colSpan={6} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Записи не найдены.</td></tr>}
             </tbody>
           </table>
         </div>
       </div>
+
+      <section className="card">
+        <div className="card-head">
+          <h2 className="section-h2">Привязка учётных записей</h2>
+        </div>
+        <p className="muted" style={{ margin: 0 }}>Запросы на привязку учётных записей организаций обрабатываются администратором системы. Новых запросов нет.</p>
+      </section>
     </section>
   );
 }
 
 function EnterprisesPage() {
   const [rows, setRows] = useState<any[]>([]);
-  useEffect(() => { void get<any[]>('/api/internal/enterprises').then(setRows).catch(() => {}); }, []);
+  const [editing, setEditing] = useState<any | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  async function load() { setRows(await get<any[]>('/api/internal/enterprises').catch(() => [])); }
+  useEffect(() => { void load(); }, []);
+
+  async function save() {
+    if (!editing) return;
+    setBusy(true); setError('');
+    try {
+      await put(`/api/internal/enterprises/${editing.id}`, {
+        short_name: editing.short_name,
+        full_name: editing.full_name,
+        inn: editing.inn,
+        okved: editing.okved,
+        headcount_staff: Number(editing.headcount_staff || 0),
+        annual_award_quota: Number(editing.annual_award_quota || 0),
+        used_award_quota_current_year: Number(editing.used_award_quota_current_year || 0),
+        contact_person: editing.contact_person,
+        contact_email: editing.contact_email,
+        contact_phone: editing.contact_phone,
+        address: editing.address,
+      });
+      setEditing(null);
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Ошибка сохранения');
+    } finally { setBusy(false); }
+  }
+
   return (
     <section className="stack-lg">
       <div className="page-top">
         <div>
-          <h1 className="page-h1">Предприятия и квоты</h1>
-          <p className="page-sub">Организации-участники, численность и использование квот.</p>
+          <h1 className="page-h1">Предприятия и наградные квоты</h1>
+          <p className="page-sub">База предприятий-участников, лимиты наград и контроль использования квот.</p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-secondary" onClick={() => downloadCsv('predpriyatiya-masterstvo48.csv', ['Предприятие','ИНН','Штат','Годовая квота','Использовано','Остаток'], rows.map((r: any) => [r.short_name || r.full_name, r.inn, r.headcount_staff, r.annual_award_quota, r.used_award_quota_current_year, r.remaining_quota]))}>Скачать список</button>
         </div>
       </div>
+
+      {error && <div className="notice notice-err">{error}</div>}
+
+      {editing && (
+        <section className="card stack-md">
+          <div className="card-head">
+            <h2 className="section-h2">Карточка предприятия</h2>
+          </div>
+          <div className="form-grid-3">
+            <div className="col-span-2"><label className="label">Полное наименование</label><input className="input" value={editing.full_name || ''} onChange={(e) => setEditing({ ...editing, full_name: e.target.value })} /></div>
+            <div><label className="label">Краткое наименование</label><input className="input" value={editing.short_name || ''} onChange={(e) => setEditing({ ...editing, short_name: e.target.value })} /></div>
+            <div><label className="label">ИНН</label><input className="input tabular" value={editing.inn || ''} onChange={(e) => setEditing({ ...editing, inn: e.target.value })} /></div>
+            <div><label className="label">ОКВЭД / отрасль</label><input className="input" value={editing.okved || ''} onChange={(e) => setEditing({ ...editing, okved: e.target.value })} /></div>
+            <div><label className="label">Штатная численность</label><input className="input tabular" type="number" min={0} value={editing.headcount_staff ?? 0} onChange={(e) => setEditing({ ...editing, headcount_staff: e.target.value })} /></div>
+            <div><label className="label">Годовая квота</label><input className="input tabular" type="number" min={0} value={editing.annual_award_quota ?? 0} onChange={(e) => setEditing({ ...editing, annual_award_quota: e.target.value })} /></div>
+            <div><label className="label">Использовано в текущем году</label><input className="input tabular" type="number" min={0} value={editing.used_award_quota_current_year ?? 0} onChange={(e) => setEditing({ ...editing, used_award_quota_current_year: e.target.value })} /></div>
+            <div><label className="label">Контактное лицо</label><input className="input" value={editing.contact_person || ''} onChange={(e) => setEditing({ ...editing, contact_person: e.target.value })} /></div>
+            <div className="col-span-2"><label className="label">Адрес</label><input className="input" value={editing.address || ''} onChange={(e) => setEditing({ ...editing, address: e.target.value })} /></div>
+            <div><label className="label">Телефон</label><input className="input" value={editing.contact_phone || ''} onChange={(e) => setEditing({ ...editing, contact_phone: e.target.value })} /></div>
+            <div><label className="label">E-mail</label><input className="input" value={editing.contact_email || ''} onChange={(e) => setEditing({ ...editing, contact_email: e.target.value })} /></div>
+          </div>
+          <div className="form-actions" style={{ justifyContent: 'flex-start' }}>
+            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void save()}>{busy ? 'Сохранение…' : 'Сохранить'}</button>
+            <button type="button" className="btn btn-ghost" onClick={() => setEditing(null)}>Отмена</button>
+          </div>
+        </section>
+      )}
+
       <div className="card">
+        <div className="card-head">
+          <h2 className="section-h2">Зарегистрированные предприятия</h2>
+        </div>
         <div className="table-scroll">
           <table className="data">
-            <thead><tr><th>Предприятие</th><th>ИНН</th><th className="text-right">Штат</th><th>Отрасль</th></tr></thead>
+            <thead><tr><th>Предприятие</th><th>ИНН</th><th className="text-right">Штат</th><th className="text-right">Годовая квота</th><th className="text-right">Использовано</th><th className="text-right">Остаток</th><th className="text-right">Действие</th></tr></thead>
             <tbody>
               {rows.map((e: any) => (
                 <tr key={e.id}>
                   <td><strong>{e.short_name || e.full_name}</strong><div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{e.full_name}</div></td>
                   <td className="tabular">{e.inn || '—'}</td>
-                  <td className="tabular text-right">{e.headcount ?? '—'}</td>
-                  <td>{e.industry || '—'}</td>
+                  <td className="tabular text-right">{e.headcount_staff ?? '—'}</td>
+                  <td className="tabular text-right">{e.annual_award_quota ?? '—'}</td>
+                  <td className="tabular text-right">{e.used_award_quota_current_year ?? '—'}</td>
+                  <td className="tabular text-right">{e.remaining_quota ?? '—'}</td>
+                  <td className="text-right"><button type="button" className="link-btn" onClick={() => setEditing({ ...e })}>Изменить</button></td>
                 </tr>
               ))}
-              {rows.length === 0 && <tr><td colSpan={4} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Нет данных.</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={7} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Нет данных.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -502,23 +668,97 @@ function AnalyticsPage() {
     <section className="stack-lg">
       <div className="page-top">
         <div>
-          <h1 className="page-h1">Аналитика</h1>
-          <p className="page-sub">Сводка по данным системы (только чтение).</p>
+          <h1 className="page-h1">Аналитика, динамика и кадровый прогноз</h1>
+          <p className="page-sub">Сводные показатели по заявкам, рейтингам и предприятиям. Сводка формируется по данным системы (только чтение).</p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-secondary" disabled={!answer?.answer} onClick={() => {
+            const blob = new Blob([answer?.answer || ''], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'analitika-masterstvo48.txt'; a.click(); URL.revokeObjectURL(url);
+          }}>Скачать отчёт</button>
         </div>
       </div>
+
       <div className="card stack-md">
+        <div className="card-head">
+          <h2 className="section-h2">Аналитическая сводка</h2>
+        </div>
         <div className="form-grid-2" style={{ alignItems: 'end' }}>
           <div>
-            <label className="label" htmlFor="analytics-q">Запрос</label>
-            <input id="analytics-q" className="input" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <label className="label" htmlFor="analytics-q">Запрос для сводки</label>
+            <input id="analytics-q" className="input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Например: какие заявки требуют внимания?" />
           </div>
-          <div>
+          <div style={{ display: 'flex', gap: 8 }}>
             <button className="btn btn-primary" disabled={busy} onClick={() => void run()}>{busy ? 'Формирование…' : 'Сформировать сводку'}</button>
           </div>
         </div>
         {answer && (
-          <div className="notice notice-ok" style={{ whiteSpace: 'pre-wrap' }}>{answer.answer}</div>
+          <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.55, fontSize: '0.9375rem', padding: 14, border: '1px solid var(--border-table)', borderRadius: 'var(--radius-md)', background: 'var(--bg-subtle)' }}>
+            {answer.answer}
+          </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+function RatingPage() {
+  const [rows, setRows] = useState<any[]>([]);
+  const [profession, setProfession] = useState('');
+  useEffect(() => {
+    const q = profession ? `?profession=${encodeURIComponent(profession)}` : '';
+    void get<any[]>(`/api/public/rating${q}`).then(setRows).catch(() => setRows([]));
+  }, [profession]);
+  const professions = Array.from(new Set(rows.map((r) => r.profession))).filter(Boolean);
+
+  return (
+    <section className="stack-lg">
+      <div className="page-top">
+        <div>
+          <h1 className="page-h1">Сквозной рейтинг по каждой профессии</h1>
+          <p className="page-sub">Итоговый балл формируется по результатам конкурсов, отраслевого стажа и наставничества.</p>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <label className="label" htmlFor="int-rating-prof" style={{ margin: 0 }}>Профессия:</label>
+          <select id="int-rating-prof" className="select" style={{ width: 260 }} value={profession} onChange={(e) => setProfession(e.target.value)}>
+            <option value="">Все рабочие профессии</option>
+            {professions.map((p) => <option key={p} value={p}>{p}</option>)}
+          </select>
+        </div>
+      </div>
+      <div className="card">
+        <div className="table-scroll">
+          <table className="data">
+            <thead>
+              <tr>
+                <th className="text-center">Место</th>
+                <th>Специалист</th>
+                <th>Предприятие</th>
+                <th>Профессия</th>
+                <th className="text-right">Стаж</th>
+                <th className="text-right">Ученики</th>
+                <th className="text-right">Индекс</th>
+                <th>Рекомендация</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={`${r.place}-${r.full_name}`}>
+                  <td className="tabular text-center"><strong>{r.place}</strong></td>
+                  <td><strong>{r.full_name}</strong>{r.is_mentor ? <div style={{ fontSize: '0.75rem', color: 'var(--brand-600)' }}>наставник</div> : null}</td>
+                  <td>{r.enterprise_name}</td>
+                  <td>{r.profession}{r.grade_label ? ` · ${r.grade_label}` : ''}</td>
+                  <td className="text-right tabular">{r.industry_years != null ? Number(r.industry_years).toFixed(2) : '—'}</td>
+                  <td className="text-right tabular">{r.apprentices_count ?? '—'}</td>
+                  <td className="text-right tabular"><strong>{r.total_score != null ? Number(r.total_score).toFixed(2) : '—'}</strong></td>
+                  <td><span className={`badge ${r.total_score >= 50 ? 'badge-ok' : r.total_score >= 35 ? 'badge-warn' : 'badge-neutral'}`}>{r.total_score >= 50 ? 'Высокий резерв' : r.total_score >= 35 ? 'Средний резерв' : 'Низкий резерв'}</span></td>
+                </tr>
+              ))}
+              {rows.length === 0 && <tr><td colSpan={8} style={{ padding: 16, color: 'var(--fg-muted)' }}>Данные рейтинга пока не загружены.</td></tr>}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   );

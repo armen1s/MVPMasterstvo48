@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../app/auth';
-import { get, post } from '../../shared/lib/api';
+import { get, post, upload } from '../../shared/lib/api';
 
 type AppRow = {
   id: number;
@@ -13,6 +13,7 @@ type AppRow = {
   award_type_label?: string | null;
   contest_nomination_title?: string | null;
   updated_at?: string | null;
+  submitted_at?: string | null;
 };
 
 const STATUS_BADGE: Record<string, string> = {
@@ -197,30 +198,33 @@ function MyApplications({ onCount }: { onCount: (n: number) => void }) {
           <table className="data">
             <thead>
               <tr>
-                <th>Номер</th>
-                <th>Поток</th>
-                <th>Кандидат</th>
-                <th>Награда / Номинация</th>
-                <th>Дата подачи</th>
+                <th>Номер заявки</th>
+                <th>Вид награды</th>
+                <th>Специалист</th>
                 <th>Статус</th>
+                <th>Отправлено</th>
                 <th className="text-right">Действие</th>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((a) => (
+              {filtered.map((a) => {
+                const action = (a.status === 'RETURNED' || a.status === 'NEEDS_INFO') ? 'Доработать'
+                  : (a.status === 'ACT_SIGNED' || a.status === 'REGISTERED') ? 'Выписка'
+                  : 'Открыть';
+                return (
                 <tr key={a.id}>
                   <td className="tabular"><strong>{a.public_number}</strong></td>
-                  <td>{a.flow === 'AWARD' ? 'Региональная награда' : 'Конкурс'}</td>
+                  <td>{a.award_type_label || a.contest_nomination_title || (a.flow === 'AWARD' ? 'Региональная награда' : 'Конкурс')}</td>
                   <td>{a.specialist_name || '—'}</td>
-                  <td>{a.award_type_label || a.contest_nomination_title || '—'}</td>
-                  <td className="tabular">{formatDateRu(a.updated_at)}</td>
                   <td><span className={`badge ${badgeClass(a.status)}`}>{a.status_label}</span></td>
-                  <td className="text-right"><Link to={`/cabinet/applications/${a.id}`} className="link-btn">Открыть</Link></td>
+                  <td className="tabular">{a.submitted_at ? formatDateRu(a.submitted_at) : (a.status === 'DRAFT' ? '—' : formatDateRu(a.updated_at))}</td>
+                  <td className="text-right"><Link to={`/cabinet/applications/${a.id}`} className="link-btn">{action}</Link></td>
                 </tr>
-              ))}
+                );
+              })}
               {!loading && filtered.length === 0 && (
                 <tr>
-                  <td colSpan={7} style={{ padding: '36px 16px', textAlign: 'center', color: 'var(--fg-muted)' }}>
+                  <td colSpan={6} style={{ padding: '36px 16px', textAlign: 'center', color: 'var(--fg-muted)' }}>
                     Заявки не найдены.
                   </td>
                 </tr>
@@ -239,6 +243,7 @@ function NewApplication() {
   const [error, setError] = useState('');
   const [precheck, setPrecheck] = useState<any>(null);
   const [specialists, setSpecialists] = useState<any[]>([]);
+  const [files, setFiles] = useState<{ workbook: File | null; petition: File | null; consent_pd: File | null }>({ workbook: null, petition: null, consent_pd: null });
 
   const [form, setForm] = useState<any>({
     flow: 'AWARD',
@@ -293,10 +298,22 @@ function NewApplication() {
     };
   }
 
+  async function uploadSelected(appId: number) {
+    const entries: Array<[keyof typeof files, File | null]> = [
+      ['workbook', files.workbook],
+      ['petition', files.petition],
+      ['consent_pd', files.consent_pd],
+    ];
+    for (const [docType, file] of entries) {
+      if (file) await upload(`/api/cabinet/applications/${appId}/files?doc_type=${encodeURIComponent(docType)}`, file);
+    }
+  }
+
   async function saveDraft() {
     setBusy(true); setError('');
     try {
       const app = await post<any>('/api/cabinet/applications', payload());
+      await uploadSelected(app.id);
       nav(`/cabinet/applications/${app.id}`);
     } catch (e) { setError(e instanceof Error ? e.message : 'Ошибка сохранения'); } finally { setBusy(false); }
   }
@@ -305,10 +322,14 @@ function NewApplication() {
     setBusy(true); setError('');
     try {
       const app = await post<any>('/api/cabinet/applications', payload());
+      await uploadSelected(app.id);
       const res = await post<any>(`/api/cabinet/applications/${app.id}/submit`, {});
       setPrecheck(res.precheck);
       if (res.precheck?.can_submit) nav(`/cabinet/applications/${app.id}`);
-      else setError('Предпроверка не пройдена. Исправьте замечания и попробуйте снова.');
+      else {
+        setError('Предпроверка не пройдена. Исправьте замечания и попробуйте снова.');
+        nav(`/cabinet/applications/${app.id}`);
+      }
     } catch (e) { setError(e instanceof Error ? e.message : 'Ошибка отправки'); } finally { setBusy(false); }
   }
 
@@ -425,27 +446,25 @@ function NewApplication() {
           <h2 className="section-h2">3. Документы и трудовой стаж</h2>
 
           <div className="stack-md">
-            <div className="upload-slot">
-              <div className="upload-slot-info">
-                <div style={{ fontWeight: 600 }}>Копия трудовой книжки или выписка СТД-СФР *</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>PDF, JPG или PNG — периоды стажа заполняются в таблицу ниже</div>
-              </div>
-              <span className="badge badge-neutral">Прикрепляется к заявке</span>
-            </div>
-            <div className="upload-slot">
-              <div className="upload-slot-info">
-                <div style={{ fontWeight: 600 }}>Письмо-ходатайство руководителя организации *</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>Скан подписанного представления или конкурсной анкеты</div>
-              </div>
-              <span className="badge badge-neutral">Прикрепляется к заявке</span>
-            </div>
-            <div className="upload-slot">
-              <div className="upload-slot-info">
-                <div style={{ fontWeight: 600 }}>Согласие кандидата на обработку персональных данных *</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>Подписанное согласие кандидата</div>
-              </div>
-              <span className="badge badge-neutral">Прикрепляется к заявке</span>
-            </div>
+            {[
+              { key: 'workbook', title: 'Копия трудовой книжки или выписка СТД-СФР *', hint: 'PDF, JPG или PNG — периоды стажа заполняются в таблицу ниже' },
+              { key: 'petition', title: 'Письмо-ходатайство руководителя организации *', hint: 'Скан подписанного представления или конкурсной анкеты' },
+              { key: 'consent_pd', title: 'Согласие кандидата на обработку персональных данных *', hint: 'Подписанное согласие кандидата' },
+            ].map((doc) => {
+              const file = (files as any)[doc.key] as File | null;
+              return (
+                <div key={doc.key} className="upload-slot">
+                  <div className="upload-slot-info">
+                    <div style={{ fontWeight: 600 }}>{doc.title}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{file ? file.name : doc.hint}</div>
+                  </div>
+                  <label className="btn btn-secondary" style={{ minHeight: 36, padding: '4px 12px', cursor: 'pointer' }}>
+                    {file ? 'Заменить' : 'Прикрепить'}
+                    <input type="file" hidden onChange={(e) => { const f = e.target.files?.[0] ?? null; setFiles((prev: any) => ({ ...prev, [doc.key]: f })); }} />
+                  </label>
+                </div>
+              );
+            })}
           </div>
 
           <div style={{ marginTop: 6 }}>
@@ -528,85 +547,146 @@ function NewApplication() {
 
 function ApplicationDetail() {
   const { id } = useParams();
+  const { user } = useAuth();
   const nav = useNavigate();
   const [app, setApp] = useState<any>(null);
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState('');
+  const [message, setMessage] = useState('');
 
   async function load() {
+    setError('');
     try {
-      const data = await get<any>(`/api/cabinet/applications/${id}`);
-      setApp(data);
-    } catch (e) { setError(e instanceof Error ? e.message : 'Ошибка'); }
+      setApp(await get<any>(`/api/cabinet/applications/${id}`));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка загрузки');
+    }
   }
+
   useEffect(() => { void load(); }, [id]);
 
   async function runPrecheck() {
-    setBusy(true); setError('');
-    try { await post(`/api/cabinet/applications/${id}/precheck`, {}); await load(); }
-    catch (e) { setError(e instanceof Error ? e.message : 'Ошибка'); }
-    finally { setBusy(false); }
+    setBusy('check'); setError(''); setMessage('');
+    try {
+      const result = await post<any>(`/api/cabinet/applications/${id}/precheck`, {});
+      setMessage(result.can_submit ? 'Предпроверка пройдена: комплект данных достаточен для отправки.' : `Предпроверка выявила замечания: ${result.errors.join('; ')}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка предпроверки');
+    } finally { setBusy(''); }
   }
+
   async function submit() {
-    setBusy(true); setError('');
-    try { await post(`/api/cabinet/applications/${id}/submit`, {}); await load(); }
-    catch (e) { setError(e instanceof Error ? e.message : 'Ошибка'); }
-    finally { setBusy(false); }
+    setBusy('submit'); setError(''); setMessage('');
+    try {
+      await post(`/api/cabinet/applications/${id}/submit`, {});
+      await load();
+      setMessage('Заявка отправлена в МПИН.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка отправки');
+    } finally { setBusy(''); }
   }
 
-  if (error && !app) return <div className="notice notice-err">{error}</div>;
-  if (!app) return <div className="page-loading">Загрузка…</div>;
+  async function uploadExtra(file: File | null) {
+    if (!file) return;
+    setBusy('upload'); setError('');
+    try {
+      await upload(`/api/cabinet/applications/${id}/files?doc_type=other`, file);
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка загрузки файла');
+    } finally { setBusy(''); }
+  }
 
-  const statusSteps = ['DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'APPROVED_FOR_SED', 'ACT_SIGNED'];
-  const currentIdx = statusSteps.indexOf(app.status);
+  function downloadExtract() {
+    if (!app) return;
+    const lines = [
+      `Выписка по заявке ${app.public_number}`,
+      `Статус: ${app.status_label}`,
+      `Организация: ${app.enterprise_name || ''}`,
+      `Специалист: ${app.specialist_name || ''}`,
+      `Профессия/разряд: ${app.profession_title || ''} ${app.qualification_grade || ''}`.trim(),
+      `Основание: ${app.award_type_label || app.contest_nomination_title || ''}`,
+      `Отраслевой стаж: ${app.tenure_summary_years != null ? `${app.tenure_summary_years} лет` : '—'}`,
+      `Реквизиты: ${app.petition_number || ''} от ${formatDateRu(app.petition_date)}`,
+      '',
+      'Сформировано в системе «Мастерство 48».',
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${app.public_number}-выписка.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  if (!app && !error) return <div className="page-loading">Загрузка…</div>;
+  if (!app) return <div className="notice notice-err">{error || 'Заявка не найдена'}</div>;
+
+  const steps = [
+    { key: 'DRAFT', label: 'Черновик' },
+    { key: 'SUBMITTED', label: 'Отправлена' },
+    { key: 'UNDER_REVIEW', label: 'Проверка МПИН' },
+    { key: 'APPROVED_FOR_SED', label: 'Согласование / СЭД' },
+    { key: 'ACT_SIGNED', label: 'Решение / акт' },
+  ];
+  const order = ['DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'NEEDS_INFO', 'RETURNED', 'APPROVED_FOR_SED', 'SENT_TO_SED', 'ACT_SIGNED', 'REGISTERED', 'NOT_APPROVED'];
+  const currentIdx = Math.max(0, order.indexOf(app.status));
+  const stepState = (stepKey: string) => {
+    if (app.status === 'RETURNED' && stepKey === 'UNDER_REVIEW') return 'danger';
+    if (app.status === 'NOT_APPROVED' && stepKey === 'ACT_SIGNED') return 'danger';
+    const stepIdx = order.indexOf(stepKey);
+    if (stepIdx < currentIdx || (app.status === 'REGISTERED' && stepKey === 'ACT_SIGNED') || (app.status === 'ACT_SIGNED' && stepKey === 'ACT_SIGNED')) return 'done';
+    if (stepIdx === currentIdx || (app.status === 'NEEDS_INFO' && stepKey === 'UNDER_REVIEW') || (app.status === 'SENT_TO_SED' && stepKey === 'APPROVED_FOR_SED')) return 'active';
+    return '';
+  };
+  const canEdit = ['DRAFT', 'RETURNED', 'NEEDS_INFO'].includes(app.status);
+  const canSubmit = ['DRAFT', 'RETURNED', 'SUBMITTED', 'NEEDS_INFO'].includes(app.status);
 
   return (
     <section className="stack-lg">
       <div className="page-top">
         <div>
-          <button type="button" className="back-crumb" onClick={() => nav('/cabinet')}>← К списку моих заявок</button>
+          <button type="button" className="back-crumb" onClick={() => nav('/cabinet/applications')}>← К списку моих заявок</button>
           <h1 className="page-h1">Заявка {app.public_number}</h1>
-          <p className="page-sub">{app.flow === 'AWARD' ? (app.award_type_label || 'Региональная награда') : (app.contest_nomination_title || 'Конкурс «Лучший по профессии»')}</p>
+          <p className="page-sub">{app.award_type_label || app.contest_nomination_title || 'Заявка'} · {app.specialist_name || ''}</p>
         </div>
         <span className={`badge ${badgeClass(app.status)}`}>{app.status_label}</span>
       </div>
 
       <div className="step-track" aria-label="Этапы прохождения заявки">
-        {[
-          { key: 'DRAFT', label: 'Черновик' },
-          { key: 'SUBMITTED', label: 'Отправлено' },
-          { key: 'UNDER_REVIEW', label: 'Проверка МПИН' },
-          { key: 'APPROVED_FOR_SED', label: 'Согласование' },
-          { key: 'ACT_SIGNED', label: 'Решение' },
-        ].map((s, i) => {
-          const active = app.status === s.key || (currentIdx > i);
-          return (
-            <div key={s.key} className={`step ${active ? 'is-active' : ''}`}>
-              <div className="step-num">{i + 1}</div>
-              <div className="step-label">{s.label}</div>
-            </div>
-          );
-        })}
+        {steps.map((s, i) => (
+          <div key={s.key} className={`step ${stepState(s.key)}`.trim()}>
+            <span className="step-num">{i + 1}</span>
+            <span>{s.label}</span>
+          </div>
+        ))}
       </div>
 
-      {app.status === 'RETURNED' && app.rejection_reason && (
+      {app.status === 'RETURNED' && (
         <div className="notice notice-err">
-          <strong>Возвращено на доработку:</strong> {app.rejection_reason}
+          <strong>Возвращено на доработку.</strong> {app.last_return_comment || 'Проверьте комментарий проверяющего и уточните данные заявки.'}
         </div>
       )}
-
+      {app.status === 'NEEDS_INFO' && (
+        <div className="notice notice-warn">
+          <strong>Запрошены уточнения.</strong> {app.last_return_comment || 'Проверьте комплект документов и дополните сведения.'}
+        </div>
+      )}
       {error && <div className="notice notice-err">{error}</div>}
+      {message && <div className="notice notice-ok">{message}</div>}
 
       <section className="card">
         <div className="card-head">
           <h2 className="section-h2">Сведения о кандидате и представлении</h2>
+          {canEdit && <button type="button" className="btn btn-secondary" onClick={() => nav('/cabinet/new')}>Исправить в форме подачи</button>}
         </div>
         <dl className="dl-grid">
           <div><dt>Кандидат</dt><dd>{app.specialist_name || '—'}</dd></div>
           <div><dt>Организация-заявитель</dt><dd>{app.enterprise_name || '—'}</dd></div>
-          <div><dt>Профессия и разряд</dt><dd>{app.profession_title || '—'}{app.qualification_grade ? ` · ${app.qualification_grade} разряд` : ''}</dd></div>
+          <div><dt>Профессия и разряд</dt><dd>{[app.profession_title, app.qualification_grade ? `${app.qualification_grade} разряд` : null, app.is_mentor ? 'наставник' : null].filter(Boolean).join(' · ') || '—'}</dd></div>
           <div><dt>Награда / Номинация</dt><dd>{app.award_type_label || app.contest_nomination_title || '—'}</dd></div>
-          <div><dt>Письмо-ходатайство</dt><dd>{app.petition_number || '—'}</dd></div>
+          <div><dt>Письмо-ходатайство / Основание</dt><dd>{app.petition_number || '—'}{app.petition_date ? ` от ${formatDateRu(app.petition_date)}` : ''}</dd></div>
           <div><dt>Подтверждённый отраслевой стаж</dt><dd className="tabular">{app.tenure_summary_years != null ? `${Number(app.tenure_summary_years).toFixed(2)} лет` : '—'}</dd></div>
           <div className="col-span-2"><dt>Производственные показатели и заслуги</dt><dd>{app.achievements_text || '—'}</dd></div>
         </dl>
@@ -634,43 +714,53 @@ function ApplicationDetail() {
                     <td className="tabular">{formatDateRu(r.start_date)} — {r.end_date ? formatDateRu(r.end_date) : 'по н.в.'}</td>
                     <td>{r.organization_name}</td>
                     <td>{r.position_title || '—'}</td>
-                    <td>{r.is_industry ? 'Отраслевой' : 'Иной'}</td>
+                    <td>{r.is_industry ? 'Профильный / отраслевой' : 'Иной'}</td>
                     <td className="text-right tabular">{r.years != null ? Number(r.years).toFixed(2) : '—'}</td>
                   </tr>
                 ))}
-                {(!app.tenure_records || app.tenure_records.length === 0) && (
-                  <tr><td colSpan={6} style={{ padding: 16, color: 'var(--fg-muted)' }}>Периоды не указаны.</td></tr>
-                )}
+                {(!app.tenure_records || app.tenure_records.length === 0) && <tr><td colSpan={6} className="muted">Периоды стажа не указаны.</td></tr>}
               </tbody>
             </table>
           </div>
         </div>
+
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
+            <h3 className="section-h3" style={{ margin: 0 }}>Приложенные документы</h3>
+            <label className="btn-plus-icon" title="Доприкрепить документ" aria-label="Доприкрепить документ" style={{ cursor: busy ? 'wait' : 'pointer' }}>
+              +
+              <input type="file" hidden onChange={(e) => { const f = e.target.files?.[0] ?? null; void uploadExtra(f); e.currentTarget.value = ''; }} />
+            </label>
+          </div>
+          <div className="stack-md">
+            {(app.files || []).length === 0 && <div className="muted">Документы не прикреплены.</div>}
+            {(app.files || []).map((f: any) => (
+              <div key={f.id} className="upload-slot">
+                <div className="upload-slot-info">
+                  <div style={{ fontWeight: 600 }}>{f.original_name}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{f.doc_type_label || f.doc_type || 'Документ'}</div>
+                </div>
+                <span className="badge badge-neutral">{formatDateRu(f.created_at)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <section className="card">
-        <div className="card-head">
-          <h2 className="section-h2">Предпроверка и действия</h2>
+      <section className="card" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
+        <div style={{ fontSize: '0.875rem', color: 'var(--fg-secondary)' }}>
+          {app.status === 'REGISTERED' || app.status === 'ACT_SIGNED'
+            ? 'Решение по заявке принято. Можно скачать выписку по карточке.'
+            : app.status === 'RETURNED' || app.status === 'NEEDS_INFO'
+              ? 'Заявка возвращена на доработку. Уточните сведения и отправьте повторно.'
+              : 'Статус заявки обновляется автоматически при обработке в МПИН.'}
         </div>
-        <div className="stack-md">
-          {app.precheck && (
-            <div className={`notice ${app.precheck.can_submit ? 'notice-ok' : 'notice-warn'}`}>
-              <div style={{ fontWeight: 600, marginBottom: 6 }}>Результат предпроверки</div>
-              <ul style={{ margin: 0, paddingLeft: 18 }}>
-                {app.precheck.messages?.map((m: string, i: number) => <li key={i}>{m}</li>)}
-              </ul>
-            </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginLeft: 'auto' }}>
+          {canSubmit && <button type="button" className="btn btn-secondary" disabled={busy === 'check'} onClick={runPrecheck}>{busy === 'check' ? 'Проверка…' : 'Проверить комплект'}</button>}
+          {canSubmit && <button type="button" className="btn btn-primary" disabled={busy === 'submit'} onClick={submit}>{busy === 'submit' ? 'Отправка…' : 'Отправить в МПИН'}</button>}
+          {(app.status === 'REGISTERED' || app.status === 'ACT_SIGNED' || app.status === 'APPROVED_FOR_SED' || app.status === 'SENT_TO_SED') && (
+            <button type="button" className="btn btn-primary" onClick={downloadExtract}>Скачать выписку ↓</button>
           )}
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            {(app.status === 'DRAFT' || app.status === 'RETURNED') && (
-              <>
-                <button type="button" className="btn btn-secondary" disabled={busy} onClick={runPrecheck}>Проверить</button>
-                <button type="button" className="btn btn-primary" disabled={busy} onClick={submit}>Отправить в МПИН</button>
-              </>
-            )}
-            {app.status !== 'DRAFT' && app.status !== 'RETURNED' && (
-              <div className="muted">Заявка находится в работе. Отслеживайте статус на этой странице.</div>
-            )}
-          </div>
         </div>
       </section>
     </section>
@@ -679,64 +769,93 @@ function ApplicationDetail() {
 
 function ProfilePage() {
   const [profile, setProfile] = useState<any>(null);
+  const [specialists, setSpecialists] = useState<any[]>([]);
   const [error, setError] = useState('');
 
   useEffect(() => {
     void get<any>('/api/cabinet/profile').then(setProfile).catch((e) => setError(e instanceof Error ? e.message : 'Ошибка'));
+    void get<any[]>('/api/cabinet/specialists').then(setSpecialists).catch(() => {});
   }, []);
 
   if (error) return <div className="notice notice-err">{error}</div>;
   if (!profile) return <div className="page-loading">Загрузка…</div>;
 
   const e = profile.enterprise || {};
+  const year = new Date().getFullYear();
   return (
     <section className="stack-lg">
       <div className="page-top">
         <div>
-          <h1 className="page-h1">Организация и квота</h1>
-          <p className="page-sub">Сведения об организации, годовая квота и лимиты подачи представлений.</p>
+          <h1 className="page-h1">Профиль организации и наградная квота</h1>
+          <p className="page-sub">Реквизиты организации, расчёт годового лимита региональных наград и список специалистов.</p>
         </div>
       </div>
 
-      <div className="card">
+      <section className="card">
         <div className="card-head">
-          <h2 className="section-h2">Профиль организации</h2>
+          <h2 className="section-h2">Реквизиты организации</h2>
         </div>
         <dl className="dl-grid">
-          <div><dt>Организация</dt><dd>{e.full_name || e.short_name || '—'}</dd></div>
-          <div><dt>ИНН</dt><dd className="tabular">{e.inn || '—'}</dd></div>
-          <div><dt>Адрес</dt><dd>{e.address || '—'}</dd></div>
-          <div><dt>Среднесписочная численность</dt><dd className="tabular">{e.headcount ?? '—'}</dd></div>
-          <div><dt>Контактное лицо</dt><dd>{e.contact_name || '—'}</dd></div>
-          <div><dt>Телефон / e-mail</dt><dd>{[e.contact_phone, e.contact_email].filter(Boolean).join(' · ') || '—'}</dd></div>
+          <div><dt>Полное наименование</dt><dd>{e.full_name || e.short_name || '—'}</dd></div>
+          <div><dt>ИНН / ОГРН</dt><dd className="tabular">{[e.inn, e.ogrn].filter(Boolean).join(' / ') || '—'}</dd></div>
+          <div><dt>Отрасль ОКВЭД</dt><dd>{e.okved || '—'}</dd></div>
+          <div><dt>Адрес площадки</dt><dd>{e.address || '—'}</dd></div>
+          <div><dt>Штатная численность</dt><dd className="tabular">{e.headcount_staff ?? '—'}</dd></div>
+          <div><dt>Годовая квота региональных наград ({year})</dt><dd className="tabular">{e.annual_award_quota ?? '—'}</dd></div>
+          <div className="col-span-2"><dt>Ответственный представитель кадровой службы</dt><dd>{[e.contact_person, e.contact_phone, e.contact_email].filter(Boolean).join(' · ') || '—'}</dd></div>
         </dl>
+      </section>
+
+      <div className="form-grid-3 tabular">
+        <div className="card">
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Штат</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{e.headcount_staff ?? '—'}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>человек</div>
+        </div>
+        <div className="card">
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Использовано / лимит</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{e.used_award_quota_current_year ?? 0} / {e.annual_award_quota ?? '—'}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>наград в {year} году</div>
+        </div>
+        <div className="card">
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Остаток квоты</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{e.remaining_quota ?? '—'}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>доступно для подачи</div>
+        </div>
       </div>
 
-      <div className="card stack-md">
+      <section className="card">
         <div className="card-head">
-          <h2 className="section-h2">Годовая квота наград</h2>
+          <h2 className="section-h2">Специалисты и наставники организации</h2>
         </div>
-        <p style={{ margin: 0, color: 'var(--fg-secondary)', fontSize: '0.875rem' }}>
-          Квота рассчитывается автоматически по среднесписочной численности организации и типу награды. При подаче заявки проверка выполняется до отправки в МПИН.
-        </p>
-        <div className="form-grid-3">
-          <div className="card" style={{ background: 'var(--bg-muted)' }}>
-            <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Штат</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{e.headcount ?? '—'}</div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>человек</div>
-          </div>
-          <div className="card" style={{ background: 'var(--bg-muted)' }}>
-            <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Год</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{new Date().getFullYear()}</div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>текущий период</div>
-          </div>
-          <div className="card" style={{ background: 'var(--bg-muted)' }}>
-            <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Режим</div>
-            <div style={{ fontSize: '1rem', fontWeight: 700, margin: '8px 0 4px' }}>Автоматический расчёт</div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>при подаче заявки</div>
-          </div>
+        <div className="table-scroll">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>Специалист</th>
+                <th>Профессия и разряд</th>
+                <th className="text-right">Отраслевой стаж</th>
+                <th className="text-right">Ученики</th>
+                <th>Предыдущая награда</th>
+                <th className="text-right">Действие</th>
+              </tr>
+            </thead>
+            <tbody>
+              {specialists.map((s: any) => (
+                <tr key={s.id}>
+                  <td><strong>{s.full_name}</strong>{s.is_mentor ? <div style={{ fontSize: '0.75rem', color: 'var(--brand-600)' }}>наставник</div> : null}</td>
+                  <td>{s.profession || '—'}{s.qualification_grade ? ` · ${s.qualification_grade} разряд` : ''}</td>
+                  <td className="text-right tabular">{s.industry_tenure_years != null ? `${Number(s.industry_tenure_years).toFixed(2)} лет` : '—'}</td>
+                  <td className="text-right tabular">{s.apprentices_count ?? 0}</td>
+                  <td>{s.last_award_year ? `${s.last_award_year} г.` : '—'}</td>
+                  <td className="text-right"><Link to="/cabinet/new" className="link-btn">Подача</Link></td>
+                </tr>
+              ))}
+              {specialists.length === 0 && <tr><td colSpan={6} style={{ padding: 16, color: 'var(--fg-muted)' }}>Список специалистов пока пуст.</td></tr>}
+            </tbody>
+          </table>
         </div>
-      </div>
+      </section>
     </section>
   );
 }

@@ -20,8 +20,8 @@ test.describe('Внутренний контур МПИН', () => {
     await expect(page).toHaveURL(/\/internal/);
 
     await page.getByRole('link', { name: 'Открыть' }).first().click();
-    await expect(page.getByText('Сведения о кандидате и заявке')).toBeVisible();
-    await expect(page.getByText('Периоды стажа')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Предприятие и специалист' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '1.1 Периоды стажа' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Сформировать заключение' }).click();
     await expect(page.getByText(/Кандидат:/)).toBeVisible();
@@ -37,10 +37,10 @@ test.describe('Внутренний контур МПИН', () => {
     await expect(page.getByRole('heading', { name: 'Мониторинг' })).toBeVisible();
     await expect(page.getByText('Воронка по статусам')).toBeVisible();
 
-    await page.getByRole('link', { name: 'Реестр наград' }).click();
+    await page.getByRole('link', { name: 'Реестр актов' }).click();
     await expect(page.getByRole('heading', { name: 'Реестр награждённых' })).toBeVisible();
 
     await page.getByRole('link', { name: 'Предприятия' }).click();
-    await expect(page.getByRole('heading', { name: 'Предприятия и квоты' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Предприятия и наградные квоты' })).toBeVisible();
   });
 });

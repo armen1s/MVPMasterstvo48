@@ -44,3 +44,9 @@ export const put = <T,>(path: string, body?: unknown) =>
   api<T>(path, { method: 'PUT', body: JSON.stringify(body) });
 export const patch = <T,>(path: string, body?: unknown) =>
   api<T>(path, { method: 'PATCH', body: JSON.stringify(body) });
+
+export async function upload<T>(path: string, file: File): Promise<T> {
+  const form = new FormData();
+  form.append('file', file);
+  return post<T>(path, form);
+}
