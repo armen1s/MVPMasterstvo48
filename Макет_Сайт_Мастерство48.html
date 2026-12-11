@@ -31,8 +31,9 @@
         <a href="#directions" class="site-nav-link">Направления</a>
         <a href="#contests" class="site-nav-link">Конкурсы</a>
         <a href="#rating" class="site-nav-link">Рейтинг мастеров</a>
-        <a href="#order" class="site-nav-link">Порядок подачи</a>
+        <a href="#order" class="site-nav-link">Как подать</a>
         <a href="#docs" class="site-nav-link">Документы</a>
+        <a href="#check-status" class="site-nav-link">Статус заявки</a>
       </nav>
 
       <div class="site-actions">
@@ -47,8 +48,8 @@
        ====================================================================== -->
   <main id="portal-main" class="site-main">
 
-    <!-- 1. ПЕРВЫЙ ЭКРАН: Назначение портала на всю ширину -->
-    <section aria-labelledby="portal-h1">
+    <!-- 1. ПЕРВЫЙ ЭКРАН: Назначение портала + быстрые действия -->
+    <section aria-labelledby="portal-h1" class="hero-grid">
       <div class="hero-main">
         <div>
           <div class="hero-kicker">Министерство промышленности, инвестиций и науки Липецкой области</div>
@@ -56,14 +57,29 @@
             Профессиональные конкурсы, отраслевой рейтинг и региональные награды
           </h1>
           <p class="hero-lead">
-            Официальный портал для промышленных предприятий, колледжей СПО и специалистов региона: онлайн-подача наградных представлений, регистрация на областные конкурсы «Лучший по профессии» и открытая витрина лучших мастеров отрасли.
+            Официальный портал для промышленных предприятий, колледжей СПО и специалистов региона. Здесь можно подать представление к региональной награде, зарегистрировать участника конкурса «Лучший по профессии» и отследить рассмотрение документов в личном кабинете.
           </p>
+        </div>
+
+        <div class="hero-points" aria-label="Что доступно на портале">
+          <div class="hero-point">
+            <span class="hero-point-dot" aria-hidden="true"></span>
+            <span>Онлайн-подача без бумажной пересылки документов</span>
+          </div>
+          <div class="hero-point">
+            <span class="hero-point-dot" aria-hidden="true"></span>
+            <span>Проверка стажа, квоты предприятия и сроков до отправки заявки</span>
+          </div>
+          <div class="hero-point">
+            <span class="hero-point-dot" aria-hidden="true"></span>
+            <span>Статус рассмотрения и готовая выписка — в личном кабинете заявителя</span>
+          </div>
         </div>
 
         <div class="stack-md">
           <div class="hero-cta-row">
             <a href="Макет_Внешний_кабинет_Мастерство48.html#submit" class="btn btn-primary">Подать заявку онлайн →</a>
-            <a href="Макет_Внешний_кабинет_Мастерство48.html#login" class="btn btn-secondary">Открыть личный кабинет</a>
+            <a href="#contests" class="btn btn-secondary">Смотреть номинации</a>
           </div>
 
           <div class="hero-stats tabular">
@@ -77,11 +93,66 @@
             </div>
             <div>
               <div class="hero-stat-val">До 14 дней</div>
-              <div class="hero-stat-lbl">Рассмотрение комплекта документов</div>
+              <div class="hero-stat-lbl">Ориентир рассмотрения комплекта документов</div>
             </div>
           </div>
         </div>
       </div>
+
+      <aside class="hero-side" id="check-status" aria-label="Проверка статуса и вход в кабинет">
+        <div class="stack-md">
+          <div class="hero-side-top">
+            <div>
+              <div class="label" style="margin-bottom:4px;">Приёмная кампания 2026</div>
+              <h2 class="section-h2" style="margin:0;">Проверить статус заявки</h2>
+            </div>
+            <span class="badge badge-ok">Приём открыт</span>
+          </div>
+          <p style="margin:0;font-size:0.8125rem;color:var(--fg-muted);">
+            Введите регистрационный номер — портал покажет этап рассмотрения и ссылку для входа в личный кабинет.
+          </p>
+
+          <form id="status-check-form" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="inp-check-no" type="text" class="input tabular" style="flex:1;min-width:170px;" placeholder="Номер заявки" aria-label="Номер заявки">
+            <button type="submit" class="btn btn-secondary">Проверить</button>
+          </form>
+
+          <div id="status-check-result" class="notice notice-ok" style="font-size:0.8125rem;" hidden></div>
+        </div>
+
+        <div class="hero-side-divider"></div>
+
+        <div class="stack-md">
+          <div>
+            <h3 class="section-h3" style="margin:0;">Вход в личный кабинет</h3>
+            <p style="margin:4px 0 0;font-size:0.8125rem;color:var(--fg-muted);">Выберите тип заявителя — откроется страница авторизации.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="Макет_Внешний_кабинет_Мастерство48.html#role=hr_nlmk" class="doc-row-link" style="text-decoration:none;padding:8px 12px;">
+              <span>
+                <span style="display:block;font-weight:500;">Кадровая служба предприятия</span>
+                <span style="display:block;font-size:0.75rem;color:var(--fg-muted);margin-top:1px;">Наградные представления и выдвижение участников</span>
+              </span>
+              <span style="font-size:0.8125rem;font-weight:600;color:var(--brand-600);white-space:nowrap;">Войти →</span>
+            </a>
+            <a href="Макет_Внешний_кабинет_Мастерство48.html#role=spo_lmk" class="doc-row-link" style="text-decoration:none;padding:8px 12px;">
+              <span>
+                <span style="display:block;font-weight:500;">Колледж / техникум СПО</span>
+                <span style="display:block;font-size:0.75rem;color:var(--fg-muted);margin-top:1px;">Заявки студентов и площадки конкурсов</span>
+              </span>
+              <span style="font-size:0.8125rem;font-weight:600;color:var(--brand-600);white-space:nowrap;">Войти →</span>
+            </a>
+            <a href="Макет_Внешний_кабинет_Мастерство48.html#role=master_ip" class="doc-row-link" style="text-decoration:none;padding:8px 12px;">
+              <span>
+                <span style="display:block;font-weight:500;">ИП и самозанятые специалисты</span>
+                <span style="display:block;font-size:0.75rem;color:var(--fg-muted);margin-top:1px;">Участие в конкурсах профессионального мастерства</span>
+              </span>
+              <span style="font-size:0.8125rem;font-weight:600;color:var(--brand-600);white-space:nowrap;">Войти →</span>
+            </a>
+          </div>
+          <a href="Макет_Внешний_кабинет_Мастерство48.html#register" class="link-btn" style="padding-left:0;text-decoration:none;">Подключить организацию или участника →</a>
+        </div>
+      </aside>
     </section>
 
     <!-- 2. ДВА НАПРАВЛЕНИЯ ПОДАЧИ -->
@@ -243,47 +314,6 @@
       </div>
     </section>
 
-    <!-- 5.5. БЛОК ПРОВЕРКИ СТАТУСА ЗАЯВКИ И ВХОДА ПО ТИПУ ЗАЯВИТЕЛЯ (между порядком подачи и положениями) -->
-    <section id="check-status" class="section-block dir-grid" aria-label="Проверка статуса заявки и переход в кабинет">
-      <div class="card stack-md">
-        <div>
-          <h2 class="section-h2">Проверить статус поданной заявки</h2>
-          <p style="margin:4px 0 0;font-size:0.8125rem;color:var(--fg-muted);">
-            Введите регистрационный номер заявки для проверки этапа рассмотрения.
-          </p>
-        </div>
-
-        <form id="status-check-form" style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="inp-check-no" type="text" class="input tabular" style="flex:1;min-width:170px;" placeholder="Номер заявки" aria-label="Номер заявки">
-          <button type="submit" class="btn btn-secondary">Проверить</button>
-        </form>
-
-        <div id="status-check-result" class="notice notice-ok" style="font-size:0.8125rem;" hidden></div>
-      </div>
-
-      <div class="card stack-md">
-        <div>
-          <h2 class="section-h2">Вход в кабинет по типу заявителя</h2>
-          <p style="margin:4px 0 0;font-size:0.8125rem;color:var(--fg-muted);">
-            Переход на страницу авторизации личного кабинета.
-          </p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;">
-          <a href="Макет_Внешний_кабинет_Мастерство48.html#role=hr_nlmk" class="doc-row-link" style="text-decoration:none;padding:8px 12px;">
-            <span style="font-weight:500;">Кадровая служба предприятия</span>
-            <span style="font-size:0.8125rem;font-weight:600;color:var(--brand-600);">Войти →</span>
-          </a>
-          <a href="Макет_Внешний_кабинет_Мастерство48.html#role=spo_lmk" class="doc-row-link" style="text-decoration:none;padding:8px 12px;">
-            <span style="font-weight:500;">Колледж / техникум СПО</span>
-            <span style="font-size:0.8125rem;font-weight:600;color:var(--brand-600);">Войти →</span>
-          </a>
-          <a href="Макет_Внешний_кабинет_Мастерство48.html#role=master_ip" class="doc-row-link" style="text-decoration:none;padding:8px 12px;">
-            <span style="font-weight:500;">ИП и самозанятые специалисты</span>
-            <span style="font-size:0.8125rem;font-weight:600;color:var(--brand-600);">Войти →</span>
-          </a>
-        </div>
-      </div>
-    </section>
 
     <!-- 6. ПОЛОЖЕНИЯ, ТРЕБОВАНИЯ И БЛАНКИ -->
     <section id="docs" class="section-block stack-md">

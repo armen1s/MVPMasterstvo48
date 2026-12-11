@@ -242,6 +242,13 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 500);
   }
 
+  function focusStatusCheck() {
+    if ((window.location.hash || "") === "#check-status") {
+      const inp = document.getElementById("inp-check-no");
+      if (inp) inp.focus({ preventScroll: false });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderContests();
     renderRating();
@@ -251,6 +258,8 @@
       e.preventDefault();
       renderStatusCheck(document.getElementById("inp-check-no").value);
     });
+    window.addEventListener("hashchange", focusStatusCheck);
+    focusStatusCheck();
 
     document.getElementById("site-flt-contest").addEventListener("change", renderContests);
     document.getElementById("site-flt-prof").addEventListener("change", renderRating);

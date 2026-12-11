@@ -90,10 +90,10 @@
   gap: 32px;
 }
 
-/* Главный первый экран портала: текст слева, фотография в отдельной колонке справа без наездов */
+/* Главный первый экран портала: основной блок слева, действия справа */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
   gap: 20px;
   align-items: stretch;
 }
@@ -189,8 +189,48 @@
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 16px;
+  scroll-margin-top: 84px;
+}
+
+.hero-side-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-side-divider {
+  height: 1px;
+  background: var(--border-card);
+  width: 100%;
+}
+
+.hero-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--fg-secondary);
+  line-height: 1.45;
+}
+
+.hero-point-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--brand-600);
+  flex: 0 0 auto;
+  margin-top: 7px;
+  box-shadow: 0 0 0 4px var(--brand-50);
 }
 
 /* Две карточки направлений */

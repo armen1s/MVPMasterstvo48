@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Мастерство 48{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">48</span>
+        <span>Мастерство 48<small>региональные награды и конкурсы · Липецкая область</small></span>
+      </a>
+      <nav class="nav">
+        {% if user %}
+          {% if user.role == 'applicant' %}
+            <a href="/cabinet" class="{% if request.url.path.startswith('/cabinet') %}active{% endif %}">Мои заявки</a>
+            <a href="/cabinet/new" class="{% if request.url.path == '/cabinet/new' %}active{% endif %}">Подать заявку</a>
+          {% else %}
+            <a href="/staff" class="{% if request.url.path == '/staff' %}active{% endif %}">Поток заявок</a>
+            <a href="/staff/rating" class="{% if request.url.path == '/staff/rating' %}active{% endif %}">Рейтинг</a>
+            <a href="/staff/registry" class="{% if request.url.path == '/staff/registry' %}active{% endif %}">Реестр</a>
+            <a href="/staff/dashboard" class="{% if request.url.path == '/staff/dashboard' %}active{% endif %}">Мониторинг</a>
+          {% endif %}
+          <span class="muted" style="font-size:13px;padding:0 8px">{{ user.full_name }}</span>
+          <a class="btn btn-sm" href="/logout">Выйти</a>
+        {% else %}
+          <a href="/#nominations">Номинации</a>
+          <a href="/#how">Как это работает</a>
+          <a class="btn btn-sm" href="/login">Войти</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% if flash %}
+  <div class="wrap" style="margin-top:14px">
+    <div class="alert {% if flash.kind == 'err' %}alert-err{% elif flash.kind == 'warn' %}alert-warn{% else %}alert-ok{% endif %}">{{ flash.message }}</div>
+  </div>
+  {% endif %}
+
+  {% block body %}{% endblock %}
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>Министерство промышленности, инвестиций и науки Липецкой области · «Мастерство 48»</div>
+      <div>Служба поддержки: +7 (4742) 22-87-10</div>
+    </div>
+  </footer>
+</body>
+</html>

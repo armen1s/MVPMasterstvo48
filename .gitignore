@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+.playwright/
+playwright-report/
+test-results/
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime / local artifacts
+storage/
+*.log
+uvicorn.pid
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Archives
+*.zip
+*.tsbuildinfo

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Вход — Мастерство 48{% endblock %}
+{% block body %}
+<div class="login-shell">
+  <div class="panel login-box">
+    <div class="panel-body stack">
+      <div>
+        <div class="eyebrow">Доступ в систему</div>
+        <h2 class="panel-title" style="font-size:28px">Вход</h2>
+        <p class="panel-sub">Войдите как представитель организации или сотрудник МПИН.</p>
+      </div>
+      {% if error %}<div class="alert alert-err">{{ error }}</div>{% endif %}
+      <form method="post" action="/login" class="stack">
+        <div class="field">
+          <label for="login">Логин</label>
+          <input id="login" name="login" value="{{ login_value or '' }}" required>
+        </div>
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Войти</button>
+      </form>
+      <div class="divider"></div>
+      <div class="muted" style="font-size:13px">
+        <strong>Демо-доступ:</strong><br>
+        Заявитель: <code>hr_nlmk</code> / <code>hr123</code><br>
+        МПИН: <code>mpin</code> / <code>mpin123</code><br>
+        Руководитель: <code>minister</code> / <code>min123</code>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
