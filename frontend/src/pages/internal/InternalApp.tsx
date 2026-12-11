@@ -208,9 +208,9 @@ function ApplicationDetail() {
       <div className="card stack-md">
         <div className="card-head"><h2 className="section-h2">Действия по заявке</h2></div>
         <div className="form-grid-3">
-          <div><label className="label">Комментарий / причина возврата</label><input className="input" value={comment} onChange={(e) => setComment(e.target.value)} /></div>
-          <div><label className="label">Номер акта (для реестра)</label><input className="input" value={actNumber} onChange={(e) => setActNumber(e.target.value)} placeholder="Распоряжение № ..." /></div>
-          <div><label className="label">Дата акта</label><input className="input tabular" type="date" value={actDate} onChange={(e) => setActDate(e.target.value)} /></div>
+          <div><label className="label" htmlFor="internal_comment">Комментарий / причина возврата</label><input id="internal_comment" className="input" value={comment} onChange={(e) => setComment(e.target.value)} /></div>
+          <div><label className="label" htmlFor="internal_act_number">Номер акта (для реестра)</label><input id="internal_act_number" className="input" value={actNumber} onChange={(e) => setActNumber(e.target.value)} placeholder="Распоряжение № ..." /></div>
+          <div><label className="label" htmlFor="internal_act_date">Дата акта</label><input id="internal_act_date" className="input tabular" type="date" value={actDate} onChange={(e) => setActDate(e.target.value)} /></div>
         </div>
         <div className="form-actions" style={{justifyContent:'flex-start'}}>
           {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('UNDER_REVIEW')}>Взять в работу</button>}

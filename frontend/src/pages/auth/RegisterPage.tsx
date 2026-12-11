@@ -50,53 +50,53 @@ export function RegisterPage() {
         <form className="card stack-lg" onSubmit={onSubmit}>
           <div className="form-grid-2">
             <div>
-              <label className="label">Тип заявителя</label>
-              <select className="select" value={form.role} onChange={(e) => set('role', e.target.value)}>
+              <label className="label" htmlFor="reg_role">Тип заявителя</label>
+              <select id="reg_role" className="select" value={form.role} onChange={(e) => set('role', e.target.value)}>
                 <option value="HR_PLANT">Кадровая служба предприятия</option>
                 <option value="SPO">Колледж / техникум СПО</option>
                 <option value="SELF_EMPLOYED">ИП / самозанятый специалист</option>
               </select>
             </div>
             <div>
-              <label className="label">Логин *</label>
-              <input className="input" value={form.login} onChange={(e) => set('login', e.target.value)} required minLength={3} />
+              <label className="label" htmlFor="reg_login">Логин *</label>
+              <input id="reg_login" className="input" value={form.login} onChange={(e) => set('login', e.target.value)} required minLength={3} />
             </div>
           </div>
 
           <div className="form-grid-2">
             <div>
-              <label className="label">ФИО *</label>
-              <input className="input" value={form.full_name} onChange={(e) => set('full_name', e.target.value)} required />
+              <label className="label" htmlFor="reg_full_name">ФИО *</label>
+              <input id="reg_full_name" className="input" value={form.full_name} onChange={(e) => set('full_name', e.target.value)} required />
             </div>
             <div>
-              <label className="label">Должность</label>
-              <input className="input" value={form.position_title} onChange={(e) => set('position_title', e.target.value)} />
+              <label className="label" htmlFor="reg_position_title">Должность</label>
+              <input id="reg_position_title" className="input" value={form.position_title} onChange={(e) => set('position_title', e.target.value)} />
             </div>
           </div>
 
           <div className="form-grid-2">
             <div>
-              <label className="label">Организация / ИП *</label>
-              <input className="input" value={form.enterprise_name} onChange={(e) => set('enterprise_name', e.target.value)} required />
+              <label className="label" htmlFor="reg_enterprise_name">Организация / ИП *</label>
+              <input id="reg_enterprise_name" className="input" value={form.enterprise_name} onChange={(e) => set('enterprise_name', e.target.value)} required />
             </div>
             <div>
-              <label className="label">ИНН</label>
-              <input className="input tabular" value={form.inn} onChange={(e) => set('inn', e.target.value)} />
+              <label className="label" htmlFor="reg_inn">ИНН</label>
+              <input id="reg_inn" className="input tabular" value={form.inn} onChange={(e) => set('inn', e.target.value)} />
             </div>
           </div>
 
           <div className="form-grid-3">
             <div>
-              <label className="label">E-mail</label>
-              <input className="input" type="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
+              <label className="label" htmlFor="reg_email">E-mail</label>
+              <input id="reg_email" className="input" type="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
             </div>
             <div>
-              <label className="label">Телефон</label>
-              <input className="input" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+              <label className="label" htmlFor="reg_phone">Телефон</label>
+              <input id="reg_phone" className="input" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
             </div>
             <div>
-              <label className="label">Пароль *</label>
-              <input className="input" type="password" value={form.password} onChange={(e) => set('password', e.target.value)} required minLength={6} />
+              <label className="label" htmlFor="reg_password">Пароль *</label>
+              <input id="reg_password" className="input" type="password" value={form.password} onChange={(e) => set('password', e.target.value)} required minLength={6} />
             </div>
           </div>
 

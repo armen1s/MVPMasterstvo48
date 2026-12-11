@@ -187,8 +187,8 @@ function NewApplication() {
           </div>
           {form.flow === 'AWARD' ? (
             <div>
-              <label className="label">Вид награды</label>
-              <select className="select" value={form.award_type} onChange={(e) => set('award_type', e.target.value)}>
+              <label className="label" htmlFor="award_type">Вид награды</label>
+              <select id="award_type" className="select" value={form.award_type} onChange={(e) => set('award_type', e.target.value)}>
                 <option value="GOVERNOR_GRATITUDE">Благодарность Губернатора Липецкой области</option>
                 <option value="GOVERNOR_HONORARY">Почётная грамота Губернатора Липецкой области</option>
                 <option value="GOVERNMENT_LETTER">Благодарственное письмо Правительства Липецкой области</option>
@@ -199,8 +199,8 @@ function NewApplication() {
             </div>
           ) : (
             <div>
-              <label className="label">Номинация конкурса</label>
-              <select className="select" value={form.contest_nomination_id} onChange={(e) => set('contest_nomination_id', e.target.value)}>
+              <label className="label" htmlFor="contest_nomination_id">Номинация конкурса</label>
+              <select id="contest_nomination_id" className="select" value={form.contest_nomination_id} onChange={(e) => set('contest_nomination_id', e.target.value)}>
                 <option value="">Выберите номинацию…</option>
                 {nominations.map((n) => <option key={n.id} value={n.id}>{n.title}</option>)}
               </select>
@@ -210,28 +210,28 @@ function NewApplication() {
 
         <div className="form-grid-2">
           <div>
-            <label className="label">Заполнить из списка специалистов</label>
-            <select className="select" value={form.specialist_id} onChange={(e) => prefillSpecialist(e.target.value)}>
+            <label className="label" htmlFor="specialist_id">Заполнить из списка специалистов</label>
+            <select id="specialist_id" className="select" value={form.specialist_id} onChange={(e) => prefillSpecialist(e.target.value)}>
               <option value="">Новый кандидат</option>
               {specialists.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}
             </select>
           </div>
           <div>
-            <label className="label">ФИО кандидата *</label>
-            <input className="input" value={form.full_name} onChange={(e) => set('full_name', e.target.value)} required />
+            <label className="label" htmlFor="full_name">ФИО кандидата *</label>
+            <input id="full_name" className="input" value={form.full_name} onChange={(e) => set('full_name', e.target.value)} required />
           </div>
         </div>
 
         <div className="form-grid-3">
-          <div><label className="label">Дата рождения</label><input className="input tabular" type="date" value={form.birth_date} onChange={(e) => set('birth_date', e.target.value)} /></div>
-          <div><label className="label">Профессия</label><input className="input" value={form.profession} onChange={(e) => set('profession', e.target.value)} placeholder="Например: Электрогазосварщик" /></div>
-          <div><label className="label">Разряд</label><input className="input tabular" type="number" min={0} max={8} value={form.qualification_grade} onChange={(e) => set('qualification_grade', e.target.value)} /></div>
+          <div><label className="label" htmlFor="birth_date">Дата рождения</label><input id="birth_date" className="input tabular" type="date" value={form.birth_date} onChange={(e) => set('birth_date', e.target.value)} /></div>
+          <div><label className="label" htmlFor="profession">Профессия</label><input id="profession" className="input" value={form.profession} onChange={(e) => set('profession', e.target.value)} placeholder="Например: Электрогазосварщик" /></div>
+          <div><label className="label" htmlFor="qualification_grade">Разряд</label><input id="qualification_grade" className="input tabular" type="number" min={0} max={8} value={form.qualification_grade} onChange={(e) => set('qualification_grade', e.target.value)} /></div>
         </div>
 
         <div className="form-grid-3">
-          <div><label className="label">Должность / участок</label><input className="input" value={form.position_title} onChange={(e) => set('position_title', e.target.value)} /></div>
-          <div><label className="label">Число подготовленных учеников</label><input className="input tabular" type="number" min={0} value={form.apprentices_count} onChange={(e) => set('apprentices_count', e.target.value)} /></div>
-          <div><label className="label">Год предыдущей награды (если был)</label><input className="input tabular" type="number" min={1980} max={2026} value={form.last_award_year} onChange={(e) => set('last_award_year', e.target.value)} /></div>
+          <div><label className="label" htmlFor="position_title">Должность / участок</label><input id="position_title" className="input" value={form.position_title} onChange={(e) => set('position_title', e.target.value)} /></div>
+          <div><label className="label" htmlFor="apprentices_count">Число подготовленных учеников</label><input id="apprentices_count" className="input tabular" type="number" min={0} value={form.apprentices_count} onChange={(e) => set('apprentices_count', e.target.value)} /></div>
+          <div><label className="label" htmlFor="last_award_year">Год предыдущей награды (если был)</label><input id="last_award_year" className="input tabular" type="number" min={1980} max={2026} value={form.last_award_year} onChange={(e) => set('last_award_year', e.target.value)} /></div>
         </div>
 
         <label style={{display:'flex',gap:10,alignItems:'flex-start'}}>
@@ -267,12 +267,12 @@ function NewApplication() {
       <div className="card stack-md">
         <h2 className="section-h2">Документы и подтверждения</h2>
         <div className="form-grid-2">
-          <div><label className="label">Номер письма-ходатайства / заявки</label><input className="input" value={form.petition_number} onChange={(e) => set('petition_number', e.target.value)} placeholder="Исх. № ..." /></div>
-          <div><label className="label">Дата ходатайства</label><input className="input tabular" type="date" value={form.petition_date} onChange={(e) => set('petition_date', e.target.value)} /></div>
+          <div><label className="label" htmlFor="petition_number">Номер письма-ходатайства / заявки</label><input id="petition_number" className="input" value={form.petition_number} onChange={(e) => set('petition_number', e.target.value)} placeholder="Исх. № ..." /></div>
+          <div><label className="label" htmlFor="petition_date">Дата ходатайства</label><input id="petition_date" className="input tabular" type="date" value={form.petition_date} onChange={(e) => set('petition_date', e.target.value)} /></div>
         </div>
         <div>
-          <label className="label">Производственные достижения и показатели (за последние годы)</label>
-          <textarea className="textarea" rows={4} value={form.achievements_text} onChange={(e) => set('achievements_text', e.target.value)} placeholder="Укажите измеримые результаты труда, снижение брака, освоенные виды продукции, число подготовленных учеников…" />
+          <label className="label" htmlFor="achievements_text">Производственные достижения и показатели (за последние годы)</label>
+          <textarea id="achievements_text" className="textarea" rows={4} value={form.achievements_text} onChange={(e) => set('achievements_text', e.target.value)} placeholder="Укажите измеримые результаты труда, снижение брака, освоенные виды продукции, число подготовленных учеников…" />
         </div>
         <label style={{display:'flex',gap:10,alignItems:'flex-start'}}>
           <input type="checkbox" checked={form.consent_pd} onChange={(e) => set('consent_pd', e.target.checked)} style={{marginTop:3}} />
