@@ -264,6 +264,39 @@ async def internal_enterprises(user: InternalStaff, db: DbSession) -> list[dict]
     return result
 
 
+@router.post("/enterprises")
+async def create_enterprise(payload: dict, user: InternalManagers, db: DbSession) -> dict:
+    """Создаёт предприятие.
+
+    Args:
+        payload: Поля предприятия.
+        user: Руководитель/специалист МПИН.
+        db: Сессия БД.
+
+    Returns:
+        Созданное предприятие.
+    """
+    ent = Enterprise(
+        org_type=str(payload.get("org_type") or "enterprise"),
+        full_name=str(payload.get("full_name") or "").strip() or "Новое предприятие",
+        short_name=(str(payload.get("short_name") or "").strip() or None),
+        inn=(str(payload.get("inn") or "").strip() or None),
+        ogrn=(str(payload.get("ogrn") or "").strip() or None),
+        okved=(str(payload.get("okved") or "").strip() or None),
+        address=(str(payload.get("address") or "").strip() or None),
+        contact_person=(str(payload.get("contact_person") or "").strip() or None),
+        contact_email=(str(payload.get("contact_email") or "").strip() or None),
+        contact_phone=(str(payload.get("contact_phone") or "").strip() or None),
+        headcount_staff=int(payload.get("headcount_staff") or 0),
+        annual_award_quota=int(payload.get("annual_award_quota") or 0),
+        used_award_quota_current_year=int(payload.get("used_award_quota_current_year") or 0),
+    )
+    db.add(ent)
+    await db.commit()
+    await db.refresh(ent)
+    return {"id": ent.id, "full_name": ent.full_name}
+
+
 @router.put("/enterprises/{enterprise_id}")
 async def update_enterprise(enterprise_id: int, payload: dict, user: InternalManagers, db: DbSession) -> dict:
     """Обновляет карточку предприятия (в т.ч. квоту).
@@ -308,17 +341,97 @@ async def dashboard(user: InternalStaff, db: DbSession) -> dict:
     registry_count = (await db.execute(select(func.count()).select_from(AwardRegistryRecord))).scalar_one()
     enterprises_count = (await db.execute(select(func.count()).select_from(Enterprise))).scalar_one()
 
-    by_status = {str(status.value): count for status, count in by_status_rows}
+    by_status_map = {str(status.value): count for status, count in by_status_rows}
     by_flow = {str(flow.value): count for flow, count in by_flow_rows}
 
-    # Среднее время по завершённым (грубая оценка)
+    # Свод по предприятиям (количество заявок)
+    ent_rows = (
+        await db.execute(
+            select(Enterprise.short_name, Enterprise.full_name, func.count(AwardApplication.id))
+            .join(AwardApplication, AwardApplication.enterprise_id == Enterprise.id)
+            .group_by(Enterprise.id, Enterprise.short_name, Enterprise.full_name)
+            .order_by(func.count(AwardApplication.id).desc())
+        )
+    ).all()
+    by_enterprise = [
+        {"enterprise_name": (short or full or "—"), "count": count}
+        for short, full, count in ent_rows
+    ]
+
+    def _sum(*codes: str) -> int:
+        return sum(int(by_status_map.get(code, 0)) for code in codes)
+
+    in_review = _sum("SUBMITTED", "UNDER_REVIEW", "NEEDS_INFO")
+    in_sed = _sum("APPROVED_FOR_SED", "SENT_TO_SED")
+    signed = _sum("ACT_SIGNED", "REGISTERED")
+    returned = _sum("RETURNED")
+    awarded = signed
+
+    status_list = [
+        {
+            "status": code,
+            "label": STATUS_LABELS.get(ApplicationStatus(code), code),
+            "count": count,
+        }
+        for code, count in by_status_map.items()
+    ]
+    status_list.sort(key=lambda x: x["count"], reverse=True)
+
+    # По типам наград
+    from masterstvo48.domain.enums import AwardType
+    from masterstvo48.domain.labels import AWARD_TYPE_LABELS
+    award_rows = (
+        await db.execute(
+            select(AwardApplication.award_type, func.count())
+            .where(AwardApplication.award_type.is_not(None))
+            .group_by(AwardApplication.award_type)
+        )
+    ).all()
+    by_award_type = [
+        {"award_type": at.value, "label": AWARD_TYPE_LABELS.get(at, at.value), "count": count}
+        for at, count in award_rows
+    ]
+    by_award_type.sort(key=lambda x: x["count"], reverse=True)
+
+    # План по квотам
+    quota_rows = (
+        await db.execute(
+            select(
+                Enterprise.short_name,
+                Enterprise.full_name,
+                Enterprise.headcount_staff,
+                Enterprise.annual_award_quota,
+                Enterprise.used_award_quota_current_year,
+            ).order_by(Enterprise.full_name)
+        )
+    ).all()
+    quota_plan = [
+        {
+            "enterprise_name": short or full or "—",
+            "headcount_staff": headcount,
+            "annual_award_quota": quota,
+            "used_award_quota_current_year": used,
+            "remaining_quota": max((quota or 0) - (used or 0), 0),
+        }
+        for short, full, headcount, quota, used in quota_rows
+    ]
+
     return {
         "total_applications": total,
-        "by_status": by_status,
+        "by_status": status_list,
+        "by_status_map": by_status_map,
         "by_flow": by_flow,
+        "by_enterprise": by_enterprise,
+        "by_award_type": by_award_type,
+        "quota_plan": quota_plan,
         "registry_count": registry_count,
         "enterprises_count": enterprises_count,
-        "labels": {k: STATUS_LABELS.get(ApplicationStatus(k), k) for k in by_status.keys()},
+        "in_review": in_review,
+        "in_sed": in_sed,
+        "signed": signed,
+        "returned": returned,
+        "awarded": awarded,
+        "labels": {k: STATUS_LABELS.get(ApplicationStatus(k), k) for k in by_status_map.keys()},
     }
 
 
@@ -344,15 +457,23 @@ async def registry(user: InternalStaff, db: DbSession) -> list[dict]:
     for r in rows:
         specialist = (await db.execute(select(Specialist).options(selectinload(Specialist.profession), selectinload(Specialist.enterprise)).where(Specialist.id == r.specialist_id))).scalar_one_or_none() if r.specialist_id else None
         enterprise = (await db.execute(select(Enterprise).where(Enterprise.id == r.enterprise_id))).scalar_one_or_none() if r.enterprise_id else None
+        app = (await db.execute(select(AwardApplication).where(AwardApplication.id == r.application_id))).scalar_one_or_none() if r.application_id else None
+        award_type_label = None
+        if r.award_type:
+            from masterstvo48.domain.labels import AWARD_TYPE_LABELS
+            award_type_label = AWARD_TYPE_LABELS.get(r.award_type, r.award_type.value)
         result.append({
             "id": r.id,
             "application_id": r.application_id,
+            "public_number": app.public_number if app else None,
             "specialist_name": specialist.full_name if specialist else None,
             "profession": specialist.profession.title if specialist and specialist.profession else None,
-            "enterprise_name": enterprise.full_name if enterprise else None,
+            "enterprise_name": (enterprise.short_name or enterprise.full_name) if enterprise else None,
             "award_type": r.award_type.value if r.award_type else None,
+            "award_type_label": award_type_label,
             "act_number": r.act_number,
             "act_date": r.act_date.isoformat() if r.act_date else None,
+            "award_year": r.act_date.year if r.act_date else (r.created_at.year if r.created_at else None),
         })
     return result
 

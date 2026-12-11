@@ -35,7 +35,7 @@ test.describe('Внутренний контур МПИН', () => {
 
     await page.getByRole('link', { name: 'Мониторинг' }).click();
     await expect(page.getByRole('heading', { name: 'Мониторинг' })).toBeVisible();
-    await expect(page.getByText('Воронка по статусам')).toBeVisible();
+    await expect(page.getByText('По статусам')).toBeVisible();
 
     await page.getByRole('link', { name: 'Реестр актов' }).click();
     await expect(page.getByRole('heading', { name: 'Реестр награждённых' })).toBeVisible();

@@ -78,19 +78,15 @@ export function InternalApp() {
             </button>
 
             <nav className="app-nav" aria-label="Разделы системы">
-              <NavLink to="/internal" end style={({ isActive }) => ({ textDecoration: 'none' })}>
-                {({ isActive }) => (
-                  <span className="nav-item" style={{ fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined }}>
-                    Заявки
-                    <span className="nav-count tabular">{counts.apps}</span>
-                  </span>
-                )}
+              <NavLink to="/internal" end className="nav-item" style={{ textDecoration: 'none' }}>
+                Заявки
+                <span className="nav-count tabular">{counts.apps}</span>
               </NavLink>
-              <NavLink to="/internal/rating" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Рейтинг профессий</NavLink>
-              <NavLink to="/internal/enterprises" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Предприятия</NavLink>
-              <NavLink to="/internal/monitoring" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Мониторинг</NavLink>
-              <NavLink to="/internal/registry" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Реестр актов</NavLink>
-              <NavLink to="/internal/analytics" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Аналитика</NavLink>
+              <NavLink to="/internal/rating" className="nav-item" style={{ textDecoration: 'none' }}>Рейтинг профессий</NavLink>
+              <NavLink to="/internal/enterprises" className="nav-item" style={{ textDecoration: 'none' }}>Предприятия</NavLink>
+              <NavLink to="/internal/monitoring" className="nav-item" style={{ textDecoration: 'none' }}>Мониторинг</NavLink>
+              <NavLink to="/internal/registry" className="nav-item" style={{ textDecoration: 'none' }}>Реестр актов</NavLink>
+              <NavLink to="/internal/analytics" className="nav-item" style={{ textDecoration: 'none' }}>Аналитика</NavLink>
             </nav>
           </div>
 
@@ -227,6 +223,7 @@ function ApplicationDetail() {
   const [comment, setComment] = useState('');
   const [actNumber, setActNumber] = useState('');
   const [actDate, setActDate] = useState('');
+  const [actionNotice, setActionNotice] = useState('');
 
   async function load() {
     setError('');
@@ -236,8 +233,18 @@ function ApplicationDetail() {
   useEffect(() => { void load(); }, [id]);
 
   async function runAction(name: string, fn: () => Promise<any>) {
-    setBusy(name); setError('');
-    try { await fn(); await load(); }
+    setBusy(name); setError(''); setActionNotice('');
+    try {
+      const res = await fn();
+      if (res && typeof res === 'object') {
+        const messages = Array.isArray(res.messages) ? res.messages : Array.isArray(res?.extraction?.messages) ? res.extraction.messages : null;
+        if (messages) setActionNotice(messages.join(' '));
+        else if (res.message) setActionNotice(String(res.message));
+        else if (res.ai_brief_text) setActionNotice('Заключение по кандидату сформировано.');
+        else if (res.package_id || res.sed_package_id) setActionNotice('Пакет выгрузки для СЭД сформирован.');
+      }
+      await load();
+    }
     catch (e) { setError(e instanceof Error ? e.message : 'Ошибка'); }
     finally { setBusy(''); }
   }
@@ -266,6 +273,7 @@ function ApplicationDetail() {
       </div>
 
       {error && <div className="notice notice-err">{error}</div>}
+      {actionNotice && <div className="notice notice-ok">{actionNotice}</div>}
 
       <section className="card">
         <div className="card-head">
@@ -425,11 +433,14 @@ function ApplicationDetail() {
 
 function MonitoringPage() {
   const [data, setData] = useState<any>(null);
-  useEffect(() => { void get<any>('/api/internal/dashboard').then(setData).catch(() => {}); }, []);
+  async function load() { try { setData(await get<any>('/api/internal/dashboard')); } catch {} }
+  useEffect(() => { void load(); }, []);
   if (!data) return <div className="page-loading">Загрузка…</div>;
 
-  const byStatus = data.by_status || [];
-  const byEnterprise = data.by_enterprise || [];
+  const byStatus = Array.isArray(data.by_status) ? data.by_status : Object.entries(data.by_status || {}).map(([status, count]: any) => ({ status, label: (data.labels || {})[status] || status, count }));
+  const byEnterprise = Array.isArray(data.by_enterprise) ? data.by_enterprise : [];
+  const byAwardType = Array.isArray(data.by_award_type) ? data.by_award_type : [];
+  const quotaPlan = Array.isArray(data.quota_plan) ? data.quota_plan : [];
 
   return (
     <section className="stack-lg">
@@ -439,15 +450,16 @@ function MonitoringPage() {
           <p className="page-sub">Оперативная сводка по заявкам, статусам и предприятиям.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-secondary" onClick={() => void load()}>Сформировать свод</button>
           <button type="button" className="btn btn-secondary" onClick={() => window.print()}>Печатная форма</button>
           <button type="button" className="btn btn-secondary" onClick={() => {
-            const rows = (data.by_enterprise || []).map((e: any) => [e.enterprise_name || '—', e.count]);
+            const rows = byEnterprise.map((e: any) => [e.enterprise_name || '—', e.count]);
             downloadCsv('monitoring-masterstvo48.csv', ['Предприятие', 'Заявок'], rows);
           }}>Скачать отчёт</button>
         </div>
       </div>
 
-      <div className="form-grid-3 tabular">
+      <div className="form-grid-3 tabular" style={{ gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' }}>
         <div className="card">
           <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Всего заявок</div>
           <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{data.total_applications ?? 0}</div>
@@ -459,29 +471,56 @@ function MonitoringPage() {
           <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>требуют внимания</div>
         </div>
         <div className="card">
-          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>В реестре</div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{data.awarded ?? 0}</div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>акты подписаны</div>
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>В СЭД</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{data.in_sed ?? 0}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>выгрузка / согласование</div>
+        </div>
+        <div className="card">
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Актов подписано</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{data.signed ?? data.awarded ?? 0}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>внесено в реестр</div>
+        </div>
+        <div className="card">
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Возвраты / уточнения</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{data.returned ?? 0}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>ожидают реакции заявителя</div>
+        </div>
+      </div>
+
+      <div className="form-grid-2">
+        <div className="card stack-md">
+          <div className="card-head"><h2 className="section-h2">По статусам</h2></div>
+          <div className="table-scroll">
+            <table className="data">
+              <thead><tr><th>Статус</th><th className="text-right">Количество</th></tr></thead>
+              <tbody>
+                {byStatus.map((s: any) => (
+                  <tr key={s.status}><td>{s.label || s.status}</td><td className="tabular text-right"><strong>{s.count}</strong></td></tr>
+                ))}
+                {byStatus.length === 0 && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="card stack-md">
+          <div className="card-head"><h2 className="section-h2">По типам наград</h2></div>
+          <div className="table-scroll">
+            <table className="data">
+              <thead><tr><th>Награда</th><th className="text-right">Заявок</th></tr></thead>
+              <tbody>
+                {byAwardType.map((t: any) => (
+                  <tr key={t.award_type}><td>{t.label || t.award_type}</td><td className="tabular text-right"><strong>{t.count}</strong></td></tr>
+                ))}
+                {byAwardType.length === 0 && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       <div className="card stack-md">
-        <div className="card-head"><h2 className="section-h2">Воронка по статусам</h2></div>
-        <div className="table-scroll">
-          <table className="data">
-            <thead><tr><th>Статус</th><th className="text-right">Количество</th></tr></thead>
-            <tbody>
-              {byStatus.map((s: any) => (
-                <tr key={s.status}><td>{s.label || s.status}</td><td className="tabular text-right"><strong>{s.count}</strong></td></tr>
-              ))}
-              {byStatus.length === 0 && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="card stack-md">
-        <div className="card-head"><h2 className="section-h2">По предприятиям</h2></div>
+        <div className="card-head"><h2 className="section-h2">Свод по предприятиям</h2></div>
         <div className="table-scroll">
           <table className="data">
             <thead><tr><th>Предприятие</th><th className="text-right">Заявок</th></tr></thead>
@@ -490,6 +529,27 @@ function MonitoringPage() {
                 <tr key={i}><td>{e.enterprise_name || '—'}</td><td className="tabular text-right"><strong>{e.count}</strong></td></tr>
               ))}
               {byEnterprise.length === 0 && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="card stack-md">
+        <div className="card-head"><h2 className="section-h2">План по квотам наград по численности</h2></div>
+        <div className="table-scroll">
+          <table className="data">
+            <thead><tr><th>Предприятие</th><th className="text-right">Штат</th><th className="text-right">Квота</th><th className="text-right">Использовано</th><th className="text-right">Остаток</th></tr></thead>
+            <tbody>
+              {quotaPlan.map((q: any, i: number) => (
+                <tr key={i}>
+                  <td>{q.enterprise_name || '—'}</td>
+                  <td className="tabular text-right">{q.headcount_staff ?? '—'}</td>
+                  <td className="tabular text-right">{q.annual_award_quota ?? '—'}</td>
+                  <td className="tabular text-right">{q.used_award_quota_current_year ?? '—'}</td>
+                  <td className="tabular text-right"><strong>{q.remaining_quota ?? '—'}</strong></td>
+                </tr>
+              ))}
+              {quotaPlan.length === 0 && <tr><td colSpan={5} className="muted">Нет данных.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -567,10 +627,11 @@ function EnterprisesPage() {
     if (!editing) return;
     setBusy(true); setError('');
     try {
-      await put(`/api/internal/enterprises/${editing.id}`, {
+      const payload = {
         short_name: editing.short_name,
         full_name: editing.full_name,
         inn: editing.inn,
+        ogrn: editing.ogrn,
         okved: editing.okved,
         headcount_staff: Number(editing.headcount_staff || 0),
         annual_award_quota: Number(editing.annual_award_quota || 0),
@@ -579,7 +640,12 @@ function EnterprisesPage() {
         contact_email: editing.contact_email,
         contact_phone: editing.contact_phone,
         address: editing.address,
-      });
+      };
+      if (editing.id) {
+        await put(`/api/internal/enterprises/${editing.id}`, payload);
+      } else {
+        await post('/api/internal/enterprises', payload);
+      }
       setEditing(null);
       await load();
     } catch (err) {
@@ -595,6 +661,7 @@ function EnterprisesPage() {
           <p className="page-sub">База предприятий-участников, лимиты наград и контроль использования квот.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-primary" onClick={() => setEditing({ org_type: 'enterprise', full_name: '', short_name: '', inn: '', ogrn: '', okved: '', address: '', contact_person: '', contact_email: '', contact_phone: '', headcount_staff: 0, annual_award_quota: 0, used_award_quota_current_year: 0 })}>Добавить предприятие</button>
           <button type="button" className="btn btn-secondary" onClick={() => downloadCsv('predpriyatiya-masterstvo48.csv', ['Предприятие','ИНН','Штат','Годовая квота','Использовано','Остаток'], rows.map((r: any) => [r.short_name || r.full_name, r.inn, r.headcount_staff, r.annual_award_quota, r.used_award_quota_current_year, r.remaining_quota]))}>Скачать список</button>
         </div>
       </div>
@@ -655,15 +722,30 @@ function EnterprisesPage() {
 }
 
 function AnalyticsPage() {
-  const [query, setQuery] = useState('Покажи сводку по заявкам и рискам');
   const [answer, setAnswer] = useState<any>(null);
   const [busy, setBusy] = useState(false);
   async function run() {
     setBusy(true);
-    try { setAnswer(await post<any>('/api/internal/analytics', { query })); }
+    try { setAnswer(await get<any>('/api/internal/analytics')); }
     finally { setBusy(false); }
   }
   useEffect(() => { void run(); }, []);
+
+  const reportText = answer
+    ? [
+        answer.headline || '',
+        '',
+        `Специалистов: ${answer.total_specialists ?? 0}`,
+        `Предприятий: ${answer.total_enterprises ?? 0}`,
+        `Заявок всего: ${answer.applications_total ?? 0}`,
+        `Награды в работе: ${answer.awards_pipeline ?? 0}`,
+        `Конкурсы в работе: ${answer.contests_pipeline ?? 0}`,
+        '',
+        'Рекомендации:',
+        ...(answer.recommendations || []).map((r: string, i: number) => `${i + 1}. ${r}`),
+      ].join('\n')
+    : '';
+
   return (
     <section className="stack-lg">
       <div className="page-top">
@@ -672,33 +754,73 @@ function AnalyticsPage() {
           <p className="page-sub">Сводные показатели по заявкам, рейтингам и предприятиям. Сводка формируется по данным системы (только чтение).</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-secondary" disabled={!answer?.answer} onClick={() => {
-            const blob = new Blob([answer?.answer || ''], { type: 'text/plain;charset=utf-8' });
+          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void run()}>{busy ? 'Формирование…' : 'Сформировать сводку'}</button>
+          <button type="button" className="btn btn-secondary" disabled={!answer} onClick={() => {
+            const blob = new Blob([reportText], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a'); a.href = url; a.download = 'analitika-masterstvo48.txt'; a.click(); URL.revokeObjectURL(url);
           }}>Скачать отчёт</button>
         </div>
       </div>
 
-      <div className="card stack-md">
-        <div className="card-head">
-          <h2 className="section-h2">Аналитическая сводка</h2>
-        </div>
-        <div className="form-grid-2" style={{ alignItems: 'end' }}>
-          <div>
-            <label className="label" htmlFor="analytics-q">Запрос для сводки</label>
-            <input id="analytics-q" className="input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Например: какие заявки требуют внимания?" />
+      {answer && (
+        <>
+          <div className="form-grid-3 tabular" style={{ gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' }}>
+            <div className="card"><div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Специалисты</div><div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{answer.total_specialists ?? 0}</div></div>
+            <div className="card"><div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Предприятия</div><div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{answer.total_enterprises ?? 0}</div></div>
+            <div className="card"><div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Заявок всего</div><div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{answer.applications_total ?? 0}</div></div>
+            <div className="card"><div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Награды в работе</div><div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{answer.awards_pipeline ?? 0}</div></div>
+            <div className="card"><div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Конкурсы в работе</div><div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{answer.contests_pipeline ?? 0}</div></div>
           </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button className="btn btn-primary" disabled={busy} onClick={() => void run()}>{busy ? 'Формирование…' : 'Сформировать сводку'}</button>
+
+          <div className="card stack-md">
+            <div className="card-head"><h2 className="section-h2">Аналитическая сводка</h2></div>
+            <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.55, fontSize: '0.9375rem', padding: 14, border: '1px solid var(--border-table)', borderRadius: 'var(--radius-md)', background: 'var(--bg-subtle)' }}>
+              {answer.headline}
+            </div>
+            {(answer.recommendations || []).length > 0 && (
+              <div>
+                <div style={{ fontWeight: 600, marginBottom: 8 }}>Рекомендации</div>
+                <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--fg-secondary)' }}>
+                  {(answer.recommendations || []).map((r: string, i: number) => <li key={i} style={{ marginBottom: 6 }}>{r}</li>)}
+                </ul>
+              </div>
+            )}
           </div>
-        </div>
-        {answer && (
-          <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.55, fontSize: '0.9375rem', padding: 14, border: '1px solid var(--border-table)', borderRadius: 'var(--radius-md)', background: 'var(--bg-subtle)' }}>
-            {answer.answer}
+
+          <div className="form-grid-2">
+            <div className="card stack-md">
+              <div className="card-head"><h2 className="section-h2">Рейтинг предприятий по активности</h2></div>
+              <div className="table-scroll">
+                <table className="data">
+                  <thead><tr><th>Предприятие</th><th className="text-right">Заявок</th></tr></thead>
+                  <tbody>
+                    {(answer.enterprise_activity || []).map((e: any, i: number) => (
+                      <tr key={i}><td>{e.enterprise || '—'}</td><td className="tabular text-right"><strong>{e.applications ?? 0}</strong></td></tr>
+                    ))}
+                    {(!answer.enterprise_activity || answer.enterprise_activity.length === 0) && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="card stack-md">
+              <div className="card-head"><h2 className="section-h2">Профессии в системе</h2></div>
+              <div className="table-scroll">
+                <table className="data">
+                  <thead><tr><th>Профессия</th><th className="text-right">Специалистов</th></tr></thead>
+                  <tbody>
+                    {(answer.top_professions || []).map((p: any, i: number) => (
+                      <tr key={i}><td>{p.profession || '—'}</td><td className="tabular text-right"><strong>{p.specialists ?? 0}</strong></td></tr>
+                    ))}
+                    {(!answer.top_professions || answer.top_professions.length === 0) && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
-        )}
-      </div>
+        </>
+      )}
     </section>
   );
 }

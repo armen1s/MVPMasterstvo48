@@ -67,23 +67,13 @@ export function CabinetApp() {
 
             <nav className="app-nav" aria-label="Разделы личного кабинета">
               <Link to="/" className="nav-item" style={{ textDecoration: 'none' }}>← Портал</Link>
-              <NavLink to="/cabinet" end className={({ isActive }) => `nav-item${isActive ? '' : ''}`} style={({ isActive }) => isActive ? { textDecoration: 'none' } : { textDecoration: 'none' }}>
-                {({ isActive }) => (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined }}>
-                    Мои заявки
-                    <span className="nav-count tabular">{counts.apps}</span>
-                  </span>
-                )}
+              <NavLink to="/cabinet" end className="nav-item" style={{ textDecoration: 'none' }}>
+                Мои заявки
+                <span className="nav-count tabular">{counts.apps}</span>
               </NavLink>
-              <NavLink to="/cabinet/new" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>
-                Подать заявку
-              </NavLink>
-              <NavLink to="/cabinet/profile" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>
-                Организация и квота
-              </NavLink>
-              <NavLink to="/cabinet/rating" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>
-                Рейтинг профессий
-              </NavLink>
+              <NavLink to="/cabinet/new" className="nav-item" style={{ textDecoration: 'none' }}>Подать заявку</NavLink>
+              <NavLink to="/cabinet/profile" className="nav-item" style={{ textDecoration: 'none' }}>Организация и квота</NavLink>
+              <NavLink to="/cabinet/rating" className="nav-item" style={{ textDecoration: 'none' }}>Рейтинг профессий</NavLink>
             </nav>
           </div>
 
