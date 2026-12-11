@@ -1,121 +1,204 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../app/auth';
-import { get, patch, post, put } from '../../shared/lib/api';
+import { get, patch, post } from '../../shared/lib/api';
+
+type AppRow = {
+  id: number;
+  public_number: string;
+  flow: string;
+  status: string;
+  status_label: string;
+  specialist_name?: string | null;
+  enterprise_name?: string | null;
+  award_type_label?: string | null;
+  contest_nomination_title?: string | null;
+  updated_at?: string | null;
+};
 
 const STATUS_BADGE: Record<string, string> = {
-  DRAFT: 'badge-muted', PRECHECK_FAILED: 'badge-warn', SUBMITTED: 'badge-info', UNDER_REVIEW: 'badge-info',
-  RETURNED: 'badge-err', APPROVED_FOR_SED: 'badge-ok', SENT_TO_SED: 'badge-ok', IN_CIVIL_SERVICE: 'badge-info',
-  ACT_SIGNED: 'badge-ok', ADMITTED: 'badge-info', JURY_SCORING: 'badge-info', PROTOCOL_READY: 'badge-ok', REJECTED: 'badge-err',
+  DRAFT: 'badge-neutral',
+  SUBMITTED: 'badge-warn',
+  UNDER_REVIEW: 'badge-warn',
+  RETURNED: 'badge-danger',
+  APPROVED_FOR_SED: 'badge-info',
+  SENT_TO_SED: 'badge-info',
+  ACT_SIGNED: 'badge-ok',
+  REGISTERED: 'badge-ok',
+  REJECTED: 'badge-danger',
+  ADMITTED: 'badge-info',
+  JURY_SCORING: 'badge-info',
+  PROTOCOL_READY: 'badge-info',
 };
-function Badge({ status, label }: { status: string; label?: string }) {
-  return <span className={`badge ${STATUS_BADGE[status] || 'badge-muted'}`}>{label || status}</span>;
+function badgeClass(status: string) { return STATUS_BADGE[status] || 'badge-neutral'; }
+function formatDateRu(v?: string | null) {
+  if (!v) return '—';
+  const d = new Date(v);
+  if (Number.isNaN(d.getTime())) return v;
+  return d.toLocaleDateString('ru-RU');
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+export function InternalApp() {
   const { user, logout } = useAuth();
   const nav = useNavigate();
-  const isManager = user?.role === 'MPIN_MANAGER' || user?.role === 'ADMIN';
+  const [counts, setCounts] = useState({ apps: 0 });
+
+  useEffect(() => {
+    void get<AppRow[]>('/api/internal/applications').then((rows) => setCounts({ apps: rows.length })).catch(() => {});
+  }, []);
+
   return (
-    <div className="app-shell">
-      <aside className="app-sidebar">
-        <div className="app-sidebar-head">
-          <div className="brand-title">Мастерство 48</div>
-          <div className="brand-subtitle">Внутренний контур</div>
+    <div id="app-shell">
+      <header className="app-header">
+        <div className="app-header-inner">
+          <div className="header-left">
+            <button type="button" className="brand-title" onClick={() => nav('/internal')}>
+              <span className="brand-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2l2.4 5.4L20 8.2l-4.1 3.9 1.1 5.7L12 15l-5 2.8 1.1-5.7L4 8.2l5.6-.8L12 2z" />
+                </svg>
+              </span>
+              <span>Мастерство 48</span>
+            </button>
+
+            <nav className="app-nav" aria-label="Разделы системы">
+              <NavLink to="/internal" end style={({ isActive }) => ({ textDecoration: 'none' })}>
+                {({ isActive }) => (
+                  <span className="nav-item" style={{ fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined }}>
+                    Заявки
+                    <span className="nav-count tabular">{counts.apps}</span>
+                  </span>
+                )}
+              </NavLink>
+              <NavLink to="/internal/monitoring" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Мониторинг</NavLink>
+              <NavLink to="/internal/registry" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Реестр наград</NavLink>
+              <NavLink to="/internal/enterprises" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Предприятия</NavLink>
+              <NavLink to="/internal/analytics" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>Аналитика</NavLink>
+            </nav>
+          </div>
+
+          <div className="header-right">
+            <div className="user-meta">
+              <div className="user-name">{user?.full_name}</div>
+              <div className="user-role">{user?.role_label || 'Сотрудник МПИН'}</div>
+            </div>
+            <button type="button" className="btn btn-secondary btn-logout" onClick={() => { logout(); nav('/login/internal'); }}>Выйти</button>
+          </div>
         </div>
-        <nav className="app-nav" aria-label="Разделы системы">
-          <NavLink to="/internal" end className={({isActive}) => `nav-item ${isActive ? 'active' : ''}`}>Заявки</NavLink>
-          <NavLink to="/internal/rating" className={({isActive}) => `nav-item ${isActive ? 'active' : ''}`}>Рейтинг профессий</NavLink>
-          <NavLink to="/internal/enterprises" className={({isActive}) => `nav-item ${isActive ? 'active' : ''}`}>Предприятия</NavLink>
-          <NavLink to="/internal/dashboard" className={({isActive}) => `nav-item ${isActive ? 'active' : ''}`}>Мониторинг</NavLink>
-          <NavLink to="/internal/registry" className={({isActive}) => `nav-item ${isActive ? 'active' : ''}`}>Реестр наград</NavLink>
-          {isManager && <NavLink to="/internal/users" className={({isActive}) => `nav-item ${isActive ? 'active' : ''}`}>Пользователи</NavLink>}
-          <Link to="/" className="nav-item" style={{textDecoration:'none'}}>← Портал</Link>
-        </nav>
-        <div className="app-sidebar-foot">
-          <div className="user-name">{user?.full_name}</div>
-          <div className="user-role">{user?.role_label || user?.role}</div>
-          <button type="button" className="btn btn-secondary btn-logout" onClick={() => { logout(); nav('/'); }}>Выйти</button>
-        </div>
-      </aside>
-      <main className="app-main">{children}</main>
+      </header>
+
+      <main id="main-area" className="app-main">
+        <Routes>
+          <Route index element={<ApplicationsList onCount={(n) => setCounts({ apps: n })} />} />
+          <Route path="applications/:id" element={<ApplicationDetail />} />
+          <Route path="monitoring" element={<MonitoringPage />} />
+          <Route path="registry" element={<RegistryPage />} />
+          <Route path="enterprises" element={<EnterprisesPage />} />
+          <Route path="analytics" element={<AnalyticsPage />} />
+        </Routes>
+      </main>
     </div>
   );
 }
 
-function ApplicationsList() {
-  const [items, setItems] = useState<any[]>([]);
+function ApplicationsList({ onCount }: { onCount: (n: number) => void }) {
+  const [items, setItems] = useState<AppRow[]>([]);
   const [q, setQ] = useState('');
   const [flow, setFlow] = useState('');
   const [status, setStatus] = useState('');
+  const [loading, setLoading] = useState(true);
+
   async function load() {
-    const params = new URLSearchParams();
-    if (flow) params.set('flow', flow);
-    if (status) params.set('status', status);
-    if (q) params.set('q', q);
-    const qs = params.toString() ? `?${params.toString()}` : '';
-    setItems(await get<any[]>(`/api/internal/applications${qs}`));
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      if (flow) params.set('flow', flow);
+      if (status) params.set('status', status);
+      const rows = await get<AppRow[]>(`/api/internal/applications${params.toString() ? `?${params.toString()}` : ''}`);
+      setItems(rows);
+      onCount(rows.length);
+    } finally {
+      setLoading(false);
+    }
   }
-  useEffect(() => { void load(); }, [flow, status]);
+  useEffect(() => { void load(); }, []);
+
   return (
-    <div className="stack-lg">
+    <section className="stack-lg">
       <div className="page-top">
         <div>
           <h1 className="page-h1">Реестр заявок и представлений</h1>
-          <p className="page-sub">Единая очередь обработки наградных представлений и конкурсных заявок.</p>
+          <p className="page-sub">Поступившие из личных кабинетов предприятий, колледжей СПО и участников представления на награды и конкурсные заявки</p>
         </div>
       </div>
+
       <div className="card">
-        <div className="card-head">
-          <div className="filters-row" style={{width:'100%'}}>
-            <input className="input input-search" placeholder="Поиск по номеру или ФИО…" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void load()} />
-            <select className="select" style={{maxWidth:220}} value={flow} onChange={(e) => setFlow(e.target.value)}>
+        <div className="toolbar-row">
+          <div className="toolbar-filters">
+            <input type="search" className="input input-search" placeholder="Поиск по номеру, ФИО, предприятию…" aria-label="Поиск заявок" value={q} onChange={(e) => setQ(e.target.value)} />
+            <select className="select" style={{ maxWidth: 230 }} aria-label="Фильтр по потоку" value={flow} onChange={(e) => setFlow(e.target.value)}>
               <option value="">Все потоки</option>
               <option value="AWARD">Региональные награды</option>
               <option value="CONTEST">Конкурс «Лучший по профессии»</option>
             </select>
-            <select className="select" style={{maxWidth:240}} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <select className="select" style={{ maxWidth: 220 }} aria-label="Фильтр по статусу" value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">Все статусы</option>
-              <option value="SUBMITTED">Отправлено в МПИН</option>
+              <option value="SUBMITTED">Отправлено</option>
               <option value="UNDER_REVIEW">На проверке МПИН</option>
-              <option value="RETURNED">На доработке</option>
-              <option value="APPROVED_FOR_SED">Готово к выгрузке в СЭД</option>
+              <option value="RETURNED">Требуется доработка</option>
+              <option value="APPROVED_FOR_SED">Готово к выгрузке</option>
               <option value="SENT_TO_SED">Выгружено в СЭД</option>
-              <option value="ACT_SIGNED">Акт подписан / в реестре</option>
+              <option value="ACT_SIGNED">Акт подписан</option>
               <option value="ADMITTED">Допущен к конкурсу</option>
-              <option value="JURY_SCORING">Идёт оценка комиссии</option>
-              <option value="PROTOCOL_READY">Протокол сформирован</option>
+              <option value="JURY_SCORING">Оценка комиссии</option>
             </select>
             <button className="btn btn-secondary" onClick={() => void load()}>Найти</button>
           </div>
         </div>
+
         <div className="table-scroll">
           <table className="data">
-            <thead><tr><th>Номер</th><th>Кандидат</th><th>Организация</th><th>Поток / основание</th><th>Статус</th><th>Обновлено</th><th></th></tr></thead>
+            <thead>
+              <tr>
+                <th>Номер заявки</th>
+                <th>Поток</th>
+                <th>Специалист</th>
+                <th>Предприятие</th>
+                <th>Вид награды / Номинация</th>
+                <th>Статус</th>
+                <th>Обновлено</th>
+                <th className="text-right">Карточка</th>
+              </tr>
+            </thead>
             <tbody>
               {items.map((a) => (
                 <tr key={a.id}>
                   <td className="tabular"><strong>{a.public_number}</strong></td>
+                  <td>{a.flow === 'AWARD' ? 'Региональная награда' : 'Конкурс'}</td>
                   <td>{a.specialist_name || '—'}</td>
                   <td>{a.enterprise_name || '—'}</td>
-                  <td>{a.flow === 'AWARD' ? (a.award_type_label || 'Награда') : (a.contest_nomination_title || 'Конкурс')}</td>
-                  <td><Badge status={a.status} label={a.status_label} /></td>
-                  <td className="tabular">{a.updated_at ? new Date(a.updated_at).toLocaleDateString('ru-RU') : '—'}</td>
-                  <td><Link to={`/internal/applications/${a.id}`} className="link-btn">Открыть</Link></td>
+                  <td>{a.award_type_label || a.contest_nomination_title || '—'}</td>
+                  <td><span className={`badge ${badgeClass(a.status)}`}>{a.status_label}</span></td>
+                  <td className="tabular">{formatDateRu(a.updated_at)}</td>
+                  <td className="text-right"><Link to={`/internal/applications/${a.id}`} className="link-btn">Открыть</Link></td>
                 </tr>
               ))}
-              {items.length === 0 && <tr><td colSpan={7} className="muted">Заявки не найдены.</td></tr>}
+              {!loading && items.length === 0 && (
+                <tr><td colSpan={8} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Заявки по заданным условиям фильтрации не найдены.</td></tr>
+              )}
             </tbody>
           </table>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 function ApplicationDetail() {
   const { id } = useParams();
   const { user } = useAuth();
+  const nav = useNavigate();
   const [app, setApp] = useState<any>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
@@ -147,20 +230,22 @@ function ApplicationDetail() {
   const canManage = user?.role !== 'JURY';
 
   return (
-    <div className="stack-lg">
+    <section className="stack-lg">
       <div className="page-top">
         <div>
-          <Link to="/internal" className="back-crumb">← К реестру заявок</Link>
+          <button type="button" className="back-crumb" onClick={() => nav('/internal')}>← К реестру заявок</button>
           <h1 className="page-h1">Заявка {app.public_number}</h1>
           <p className="page-sub">{app.enterprise_name || '—'} · {app.specialist_name || '—'}</p>
         </div>
-        <Badge status={app.status} label={app.status_label} />
+        <span className={`badge ${badgeClass(app.status)}`}>{app.status_label}</span>
       </div>
 
       {error && <div className="notice notice-err">{error}</div>}
 
-      <div className="card stack-md">
-        <div className="card-head"><h2 className="section-h2">Сведения о кандидате и заявке</h2></div>
+      <section className="card">
+        <div className="card-head">
+          <h2 className="section-h2">Сведения о кандидате и заявке</h2>
+        </div>
         <dl className="dl-grid">
           <div><dt>Кандидат</dt><dd>{app.specialist_name || '—'}</dd></div>
           <div><dt>Профессия / разряд</dt><dd>{app.profession_title || '—'}{app.qualification_grade ? ` · ${app.qualification_grade} разряд` : ''}{app.is_mentor ? ' · наставник' : ''}</dd></div>
@@ -169,52 +254,73 @@ function ApplicationDetail() {
           <div><dt>Поток</dt><dd>{app.flow === 'AWARD' ? 'Региональная награда' : 'Конкурс «Лучший по профессии»'}</dd></div>
           <div><dt>Основание</dt><dd>{app.award_type_label || app.contest_nomination_title || '—'}</dd></div>
           <div><dt>Номер ходатайства</dt><dd>{app.petition_number || '—'}</dd></div>
-          <div><dt>Стаж (отраслевой)</dt><dd className="tabular">{app.tenure_summary_years != null ? `${Number(app.tenure_summary_years).toFixed(2)} лет` : '—'}</dd></div>
-          <div><dt>Квота / интервал / стаж</dt><dd>{app.quota_ok == null ? '—' : app.quota_ok ? 'Квота ОК' : 'Квота нет'} · {app.interval_ok == null ? '—' : app.interval_ok ? 'Интервал ОК' : 'Интервал нет'} · {app.tenure_ok == null ? '—' : app.tenure_ok ? 'Стаж ОК' : 'Стаж нет'}</dd></div>
-          <div><dt>Акт</dt><dd>{app.act_number || '—'} {app.act_date ? `(${app.act_date})` : ''}</dd></div>
-          <div className="col-span-2"><dt>Достижения</dt><dd>{app.achievements_text || '—'}</dd></div>
+          <div><dt>Отраслевой стаж (расчёт)</dt><dd className="tabular">{app.tenure_summary_years != null ? `${Number(app.tenure_summary_years).toFixed(2)} лет` : '—'}</dd></div>
+          <div className="col-span-2"><dt>Производственные показатели</dt><dd>{app.achievements_text || '—'}</dd></div>
         </dl>
-      </div>
+      </section>
 
-      <div className="card stack-md">
+      <section className="card stack-md">
         <div className="card-head">
           <h2 className="section-h2">Периоды стажа</h2>
-          {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void runAction('tenure', () => post(`/api/internal/applications/${id}/tenure/extract`, {}))}>{busy === 'tenure' ? 'Проверка…' : 'Проверить стаж'}</button>}
+          {canManage && (
+            <button className="btn btn-secondary" disabled={!!busy} onClick={() => void runAction('tenure', () => post(`/api/internal/applications/${id}/tenure/extract`, {}))}>
+              {busy === 'tenure' ? 'Извлечение…' : 'Проверить стаж'}
+            </button>
+          )}
         </div>
         <div className="table-scroll">
           <table className="data">
-            <thead><tr><th>Организация</th><th>Должность</th><th>Начало</th><th>Окончание</th><th>Отраслевой</th><th>Уверенность</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Организация</th>
+                <th>Должность</th>
+                <th>Период</th>
+                <th>Лет</th>
+                <th>Отраслевой</th>
+                <th>Источник</th>
+              </tr>
+            </thead>
             <tbody>
               {(app.tenure_records || []).map((r: any) => (
-                <tr key={r.id}><td>{r.organization_name}</td><td>{r.position_title || '—'}</td><td className="tabular">{r.start_date}</td><td className="tabular">{r.end_date || 'по н.в.'}</td><td>{r.is_industry ? 'Да' : 'Нет'}</td><td className="tabular">{r.confidence != null ? `${Math.round(r.confidence * 100)}%` : '—'}</td></tr>
+                <tr key={r.id}>
+                  <td>{r.organization_name}</td>
+                  <td>{r.position_title || '—'}</td>
+                  <td className="tabular">{formatDateRu(r.start_date)} — {r.end_date ? formatDateRu(r.end_date) : 'по н.в.'}</td>
+                  <td className="tabular">{r.years != null ? Number(r.years).toFixed(2) : '—'}</td>
+                  <td>{r.is_industry ? <span className="badge badge-ok">Да</span> : <span className="badge badge-neutral">Нет</span>}</td>
+                  <td>{r.source === 'AGENT' ? <span className="badge badge-info">извлечено</span> : <span className="badge badge-neutral">вручную</span>}</td>
+                </tr>
               ))}
               {(!app.tenure_records || app.tenure_records.length === 0) && <tr><td colSpan={6} className="muted">Периоды не указаны.</td></tr>}
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <div className="card stack-md">
-        <div className="card-head">
+      <section className="card stack-md">
+        <div className="card-head" style={{ marginBottom: 0 }}>
           <div>
-            <h2 className="section-h2">Краткое заключение</h2>
+            <h2 className="section-h2">Краткое заключение по кандидату</h2>
             <p className="page-sub">Подготовлено автоматически по данным карточки для ускорения рассмотрения.</p>
           </div>
           {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void runAction('brief', () => post(`/api/internal/applications/${id}/brief`, {}))}>{busy === 'brief' ? 'Подготовка…' : 'Сформировать заключение'}</button>}
         </div>
-        <div style={{whiteSpace:'pre-wrap', lineHeight:1.55, fontSize:'0.9375rem'}}>{app.ai_brief_text || 'Заключение ещё не сформировано.'}</div>
-      </div>
+        <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.55, fontSize: '0.9375rem' }}>{app.ai_brief_text || 'Заключение ещё не сформировано.'}</div>
+      </section>
 
-      <div className="card stack-md">
-        <div className="card-head"><h2 className="section-h2">Действия по заявке</h2></div>
+      <section className="card stack-md">
+        <div className="card-head">
+          <h2 className="section-h2">Решение</h2>
+          <span className={`badge ${badgeClass(app.status)}`}>{app.status_label}</span>
+        </div>
         <div className="form-grid-3">
           <div><label className="label" htmlFor="internal_comment">Комментарий / причина возврата</label><input id="internal_comment" className="input" value={comment} onChange={(e) => setComment(e.target.value)} /></div>
           <div><label className="label" htmlFor="internal_act_number">Номер акта (для реестра)</label><input id="internal_act_number" className="input" value={actNumber} onChange={(e) => setActNumber(e.target.value)} placeholder="Распоряжение № ..." /></div>
           <div><label className="label" htmlFor="internal_act_date">Дата акта</label><input id="internal_act_date" className="input tabular" type="date" value={actDate} onChange={(e) => setActDate(e.target.value)} /></div>
         </div>
-        <div className="form-actions" style={{justifyContent:'flex-start'}}>
+        <div className="form-actions" style={{ justifyContent: 'flex-start' }}>
           {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('UNDER_REVIEW')}>Взять в работу</button>}
-          {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('RETURNED')}>Вернуть на доработку</button>}
+          {canManage && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('RETURNED')}>На доработку</button>}
           {canManage && app.flow === 'AWARD' && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('APPROVED_FOR_SED')}>Готово к выгрузке</button>}
           {canManage && app.flow === 'AWARD' && <button className="btn btn-primary" disabled={!!busy} onClick={() => void runAction('sed', () => post(`/api/internal/applications/${id}/sed-export`, {}))}>Сформировать пакет для СЭД</button>}
           {canManage && <button className="btn btn-primary" disabled={!!busy} onClick={() => void setStatus('ACT_SIGNED')}>Внести акт / завершить</button>}
@@ -222,209 +328,107 @@ function ApplicationDetail() {
           {canManage && app.flow === 'CONTEST' && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('JURY_SCORING')}>На оценку комиссии</button>}
           {canManage && app.flow === 'CONTEST' && <button className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('PROTOCOL_READY')}>Протокол сформирован</button>}
         </div>
-      </div>
+      </section>
 
-      <div className="card stack-md">
+      <section className="card stack-md">
         <div className="card-head"><h2 className="section-h2">История статусов</h2></div>
         <div className="table-scroll">
           <table className="data">
-            <thead><tr><th>Дата</th><th>Статус</th><th>Комментарий</th></tr></thead>
+            <thead><tr><th>Когда</th><th>Статус</th><th>Комментарий</th></tr></thead>
             <tbody>
               {(app.status_history || []).map((h: any) => (
-                <tr key={h.id}><td className="tabular">{new Date(h.created_at).toLocaleString('ru-RU')}</td><td>{h.to_status}</td><td>{h.comment || '—'}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function RatingPage() {
-  const [rows, setRows] = useState<any[]>([]);
-  const [profession, setProfession] = useState('');
-  useEffect(() => { const q = profession ? `?profession=${encodeURIComponent(profession)}` : ''; void get<any[]>(`/api/internal/ratings${q}`).then(setRows).catch(() => setRows([])); }, [profession]);
-  const professions = useMemo(() => Array.from(new Set(rows.map((r) => r.profession))), [rows]);
-  return (
-    <div className="stack-lg">
-      <div className="page-top">
-        <div>
-          <h1 className="page-h1">Отраслевой рейтинг специалистов</h1>
-          <p className="page-sub">Сквозной рейтинг по профессиям для отбора лидеров и формирования наградных представлений.</p>
-        </div>
-        <select className="select" style={{width:260}} value={profession} onChange={(e) => setProfession(e.target.value)}>
-          <option value="">Все профессии</option>
-          {professions.map((p) => <option key={p} value={p}>{p}</option>)}
-        </select>
-      </div>
-      <div className="card">
-        <div className="table-scroll">
-          <table className="data">
-            <thead><tr><th className="text-center">Место</th><th>Специалист</th><th>Предприятие</th><th>Профессия</th><th>Стаж</th><th>Конкурс</th><th>Наставничество</th><th>Итог</th></tr></thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={`${r.profession}-${r.specialist_id}`}>
-                  <td className="tabular text-center"><strong>{r.place}</strong></td>
-                  <td><strong>{r.full_name}</strong>{r.is_mentor ? <span className="pill" style={{marginLeft:8}}>Наставник</span> : null}</td>
-                  <td>{r.enterprise_name}</td>
-                  <td>{r.profession}{r.grade_label ? ` · ${r.grade_label}` : ''}</td>
-                  <td className="tabular">{r.industry_years}</td>
-                  <td className="tabular">{r.contest_index}</td>
-                  <td className="tabular">{r.mentorship_index}</td>
-                  <td className="tabular"><strong>{r.total_score}</strong></td>
+                <tr key={h.id}>
+                  <td className="tabular">{formatDateRu(h.created_at)}</td>
+                  <td>{h.to_status_label || h.to_status}</td>
+                  <td>{h.comment || '—'}</td>
                 </tr>
               ))}
-              {rows.length === 0 && <tr><td colSpan={8} className="muted">Нет данных.</td></tr>}
+              {(!app.status_history || app.status_history.length === 0) && <tr><td colSpan={3} className="muted">История пуста.</td></tr>}
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 }
 
-function EnterprisesPage() {
-  const [items, setItems] = useState<any[]>([]);
-  const [editing, setEditing] = useState<any>(null);
-  const [msg, setMsg] = useState('');
-  async function load() { setItems(await get<any[]>('/api/internal/enterprises')); }
-  useEffect(() => { void load(); }, []);
-  async function save() {
-    if (!editing) return;
-    await put(`/api/internal/enterprises/${editing.id}`, editing);
-    setMsg('Сохранено.');
-    setEditing(null);
-    await load();
-  }
-  return (
-    <div className="stack-lg">
-      <div className="page-top">
-        <div>
-          <h1 className="page-h1">Предприятия и квоты</h1>
-          <p className="page-sub">Профили организаций, штатная численность и годовые квоты на наградные представления.</p>
-        </div>
-      </div>
-      {msg && <div className="notice notice-ok">{msg}</div>}
-      <div className="card">
-        <div className="table-scroll">
-          <table className="data">
-            <thead><tr><th>Организация</th><th>ИНН</th><th>Штат</th><th>Квота</th><th>Использовано</th><th>Остаток</th><th></th></tr></thead>
-            <tbody>
-              {items.map((e) => (
-                <tr key={e.id}>
-                  <td><strong>{e.full_name}</strong><div style={{fontSize:'0.75rem',color:'var(--fg-muted)'}}>{e.okved || '—'}</div></td>
-                  <td className="tabular">{e.inn || '—'}</td>
-                  <td className="tabular">{e.headcount_staff}</td>
-                  <td className="tabular">{e.annual_award_quota}</td>
-                  <td className="tabular">{e.used_award_quota_current_year}</td>
-                  <td className="tabular">{e.remaining_quota}</td>
-                  <td><button className="btn btn-secondary btn-small" onClick={() => setEditing({...e})}>Изменить</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {editing && (
-        <div className="modal-overlay" role="dialog" aria-modal="true" onClick={(ev) => { if (ev.target === ev.currentTarget) setEditing(null); }}>
-          <div className="modal-box stack-md">
-            <div className="card-head" style={{marginBottom:0}}>
-              <h2 className="section-h2">Карточка предприятия</h2>
-              <button className="btn btn-secondary" onClick={() => setEditing(null)}>Закрыть</button>
-            </div>
-            <div className="form-grid-2">
-              <div><label className="label">Наименование</label><input className="input" value={editing.full_name || ''} onChange={(e) => setEditing({...editing, full_name: e.target.value})} /></div>
-              <div><label className="label">ИНН</label><input className="input tabular" value={editing.inn || ''} onChange={(e) => setEditing({...editing, inn: e.target.value})} /></div>
-              <div><label className="label">Штатная численность</label><input className="input tabular" type="number" value={editing.headcount_staff} onChange={(e) => setEditing({...editing, headcount_staff: Number(e.target.value)})} /></div>
-              <div><label className="label">Годовая квота</label><input className="input tabular" type="number" value={editing.annual_award_quota} onChange={(e) => setEditing({...editing, annual_award_quota: Number(e.target.value)})} /></div>
-              <div><label className="label">Использовано в текущем году</label><input className="input tabular" type="number" value={editing.used_award_quota_current_year} onChange={(e) => setEditing({...editing, used_award_quota_current_year: Number(e.target.value)})} /></div>
-              <div><label className="label">Контакт</label><input className="input" value={editing.contact_person || ''} onChange={(e) => setEditing({...editing, contact_person: e.target.value})} /></div>
-            </div>
-            <div className="form-actions"><button className="btn btn-primary" onClick={() => void save()}>Сохранить</button></div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function DashboardPage() {
+function MonitoringPage() {
   const [data, setData] = useState<any>(null);
-  const [analytics, setAnalytics] = useState<any>(null);
-  useEffect(() => { void get<any>('/api/internal/dashboard').then(setData); }, []);
-  useEffect(() => { void get<any>('/api/internal/analytics').then(setAnalytics).catch(() => null); }, []);
+  useEffect(() => { void get<any>('/api/internal/dashboard').then(setData).catch(() => {}); }, []);
   if (!data) return <div className="page-loading">Загрузка…</div>;
-  const statusLabels: Record<string,string> = data.labels || {};
+
+  const byStatus = data.by_status || [];
+  const byEnterprise = data.by_enterprise || [];
+
   return (
-    <div className="stack-lg">
+    <section className="stack-lg">
       <div className="page-top">
         <div>
           <h1 className="page-h1">Мониторинг</h1>
-          <p className="page-sub">Сводка по очереди заявок, воронке статусов и кадровой активности предприятий.</p>
+          <p className="page-sub">Оперативная сводка по заявкам, статусам и предприятиям.</p>
         </div>
       </div>
-      <div className="kpi-grid">
-        <div className="card kpi-card"><div className="kpi-label">Всего заявок</div><div className="kpi-value tabular">{data.total_applications}</div></div>
-        <div className="card kpi-card"><div className="kpi-label">Записей в реестре наград</div><div className="kpi-value tabular">{data.registry_count}</div></div>
-        <div className="card kpi-card"><div className="kpi-label">Предприятий в системе</div><div className="kpi-value tabular">{data.enterprises_count}</div></div>
-        <div className="card kpi-card"><div className="kpi-label">Активных потоков</div><div className="kpi-value tabular">{Object.keys(data.by_flow || {}).length}</div></div>
+
+      <div className="form-grid-3 tabular">
+        <div className="card">
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>Всего заявок</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{data.total_applications ?? 0}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>по всем потокам</div>
+        </div>
+        <div className="card">
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>На рассмотрении</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{data.in_review ?? 0}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>требуют внимания</div>
+        </div>
+        <div className="card">
+          <div style={{ fontSize: '0.8125rem', color: 'var(--fg-muted)' }}>В реестре</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, margin: '4px 0' }}>{data.awarded ?? 0}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>акты подписаны</div>
+        </div>
       </div>
 
       <div className="card stack-md">
         <div className="card-head"><h2 className="section-h2">Воронка по статусам</h2></div>
         <div className="table-scroll">
           <table className="data">
-            <thead><tr><th>Статус</th><th>Количество</th></tr></thead>
+            <thead><tr><th>Статус</th><th className="text-right">Количество</th></tr></thead>
             <tbody>
-              {Object.entries(data.by_status || {}).map(([code, count]) => (
-                <tr key={code}><td>{statusLabels[code] || code}</td><td className="tabular">{String(count)}</td></tr>
+              {byStatus.map((s: any) => (
+                <tr key={s.status}><td>{s.label || s.status}</td><td className="tabular text-right"><strong>{s.count}</strong></td></tr>
               ))}
-              {Object.keys(data.by_status || {}).length === 0 && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
+              {byStatus.length === 0 && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
             </tbody>
           </table>
         </div>
       </div>
 
-      {analytics && (
-        <div className="card stack-md">
-          <div className="card-head">
-            <div>
-              <h2 className="section-h2">Кадровая аналитика</h2>
-              <p className="page-sub">Сводка по кадровому составу, активности предприятий и воронке заявок.</p>
-            </div>
-          </div>
-          <p style={{margin:0}}>{analytics.headline}</p>
-          <div className="form-grid-2">
-            <div>
-              <h3 className="section-h3">Профессии</h3>
-              <ul className="dir-list">{(analytics.top_professions || []).map((p: any) => <li key={p.profession}>{p.profession}: {p.specialists}</li>)}</ul>
-            </div>
-            <div>
-              <h3 className="section-h3">Активность предприятий</h3>
-              <ul className="dir-list">{(analytics.enterprise_activity || []).map((e: any) => <li key={e.enterprise}>{e.enterprise}: {e.applications} заявок</li>)}</ul>
-            </div>
-          </div>
-          <div>
-            <h3 className="section-h3">Рекомендации</h3>
-            <ul className="dir-list">{(analytics.recommendations || []).map((r: string, i: number) => <li key={i}>{r}</li>)}</ul>
-          </div>
+      <div className="card stack-md">
+        <div className="card-head"><h2 className="section-h2">По предприятиям</h2></div>
+        <div className="table-scroll">
+          <table className="data">
+            <thead><tr><th>Предприятие</th><th className="text-right">Заявок</th></tr></thead>
+            <tbody>
+              {byEnterprise.map((e: any, i: number) => (
+                <tr key={i}><td>{e.enterprise_name || '—'}</td><td className="tabular text-right"><strong>{e.count}</strong></td></tr>
+              ))}
+              {byEnterprise.length === 0 && <tr><td colSpan={2} className="muted">Нет данных.</td></tr>}
+            </tbody>
+          </table>
         </div>
-      )}
-    </div>
+      </div>
+    </section>
   );
 }
 
 function RegistryPage() {
   const [rows, setRows] = useState<any[]>([]);
-  useEffect(() => { void get<any[]>('/api/internal/registry').then(setRows); }, []);
+  useEffect(() => { void get<any[]>('/api/internal/registry').then(setRows).catch(() => {}); }, []);
   return (
-    <div className="stack-lg">
+    <section className="stack-lg">
       <div className="page-top">
         <div>
           <h1 className="page-h1">Реестр награждённых</h1>
-          <p className="page-sub">Единый реестр по результатам подписанных актов и завершённых наградных процедур.</p>
+          <p className="page-sub">Подтверждённые записи по подписанным актам.</p>
         </div>
       </div>
       <div className="card">
@@ -432,73 +436,90 @@ function RegistryPage() {
           <table className="data">
             <thead><tr><th>Кандидат</th><th>Профессия</th><th>Организация</th><th>Награда</th><th>Акт</th><th>Дата</th></tr></thead>
             <tbody>
-              {rows.map((r) => (
+              {rows.map((r: any) => (
                 <tr key={r.id}>
-                  <td><strong>{r.specialist_name || '—'}</strong></td>
-                  <td>{r.profession || '—'}</td>
+                  <td><strong>{r.specialist_name}</strong></td>
+                  <td>{r.profession_title || '—'}</td>
                   <td>{r.enterprise_name || '—'}</td>
-                  <td>{r.award_type || '—'}</td>
+                  <td>{r.award_type_label || '—'}</td>
                   <td>{r.act_number || '—'}</td>
-                  <td className="tabular">{r.act_date || '—'}</td>
+                  <td className="tabular">{formatDateRu(r.act_date)}</td>
                 </tr>
               ))}
-              {rows.length === 0 && <tr><td colSpan={6} className="muted">Записей пока нет.</td></tr>}
+              {rows.length === 0 && <tr><td colSpan={6} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Записей пока нет.</td></tr>}
             </tbody>
           </table>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-function UsersPage() {
+function EnterprisesPage() {
   const [rows, setRows] = useState<any[]>([]);
-  async function load() { setRows(await get<any[]>('/api/internal/users')); }
-  useEffect(() => { void load(); }, []);
-  async function approve(id: number) { await patch(`/api/internal/users/${id}/approve`, {}); await load(); }
+  useEffect(() => { void get<any[]>('/api/internal/enterprises').then(setRows).catch(() => {}); }, []);
   return (
-    <div className="stack-lg">
+    <section className="stack-lg">
       <div className="page-top">
         <div>
-          <h1 className="page-h1">Пользователи</h1>
-          <p className="page-sub">Учётные записи и подтверждение доступа для внешних кабинетов.</p>
+          <h1 className="page-h1">Предприятия и квоты</h1>
+          <p className="page-sub">Организации-участники, численность и использование квот.</p>
         </div>
       </div>
       <div className="card">
         <div className="table-scroll">
           <table className="data">
-            <thead><tr><th>ФИО</th><th>Логин</th><th>Роль</th><th>Организация</th><th>Доступ</th><th></th></tr></thead>
+            <thead><tr><th>Предприятие</th><th>ИНН</th><th className="text-right">Штат</th><th>Отрасль</th></tr></thead>
             <tbody>
-              {rows.map((u) => (
-                <tr key={u.id}>
-                  <td><strong>{u.full_name}</strong></td>
-                  <td className="tabular">{u.login}</td>
-                  <td>{u.role_label}</td>
-                  <td>{u.enterprise_name || '—'}</td>
-                  <td>{u.is_approved ? <span className="badge badge-ok">Подтверждён</span> : <span className="badge badge-warn">Ожидает</span>}</td>
-                  <td>{!u.is_approved && <button className="btn btn-secondary btn-small" onClick={() => void approve(u.id)}>Подтвердить</button>}</td>
+              {rows.map((e: any) => (
+                <tr key={e.id}>
+                  <td><strong>{e.short_name || e.full_name}</strong><div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{e.full_name}</div></td>
+                  <td className="tabular">{e.inn || '—'}</td>
+                  <td className="tabular text-right">{e.headcount ?? '—'}</td>
+                  <td>{e.industry || '—'}</td>
                 </tr>
               ))}
+              {rows.length === 0 && <tr><td colSpan={4} style={{ padding: 36, textAlign: 'center', color: 'var(--fg-muted)' }}>Нет данных.</td></tr>}
             </tbody>
           </table>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-export function InternalApp() {
+function AnalyticsPage() {
+  const [query, setQuery] = useState('Покажи сводку по заявкам и рискам');
+  const [answer, setAnswer] = useState<any>(null);
+  const [busy, setBusy] = useState(false);
+  async function run() {
+    setBusy(true);
+    try { setAnswer(await post<any>('/api/internal/analytics', { query })); }
+    finally { setBusy(false); }
+  }
+  useEffect(() => { void run(); }, []);
   return (
-    <Shell>
-      <Routes>
-        <Route index element={<ApplicationsList />} />
-        <Route path="applications/:id" element={<ApplicationDetail />} />
-        <Route path="rating" element={<RatingPage />} />
-        <Route path="enterprises" element={<EnterprisesPage />} />
-        <Route path="dashboard" element={<DashboardPage />} />
-        <Route path="registry" element={<RegistryPage />} />
-        <Route path="users" element={<UsersPage />} />
-      </Routes>
-    </Shell>
+    <section className="stack-lg">
+      <div className="page-top">
+        <div>
+          <h1 className="page-h1">Аналитика</h1>
+          <p className="page-sub">Сводка по данным системы (только чтение).</p>
+        </div>
+      </div>
+      <div className="card stack-md">
+        <div className="form-grid-2" style={{ alignItems: 'end' }}>
+          <div>
+            <label className="label" htmlFor="analytics-q">Запрос</label>
+            <input id="analytics-q" className="input" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </div>
+          <div>
+            <button className="btn btn-primary" disabled={busy} onClick={() => void run()}>{busy ? 'Формирование…' : 'Сформировать сводку'}</button>
+          </div>
+        </div>
+        {answer && (
+          <div className="notice notice-ok" style={{ whiteSpace: 'pre-wrap' }}>{answer.answer}</div>
+        )}
+      </div>
+    </section>
   );
 }

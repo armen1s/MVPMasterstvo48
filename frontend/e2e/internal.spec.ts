@@ -5,7 +5,7 @@ test.describe('Внутренний контур МПИН', () => {
     await page.goto('/login/internal');
     await page.getByLabel('Логин').fill('mpin');
     await page.getByLabel('Пароль').fill('mpin123');
-    await page.getByRole('button', { name: 'Войти' }).click();
+    await page.getByRole('button', { name: 'Войти в систему' }).click();
 
     await expect(page).toHaveURL(/\/internal/);
     await expect(page.getByRole('heading', { name: 'Реестр заявок и представлений' })).toBeVisible();
@@ -16,7 +16,7 @@ test.describe('Внутренний контур МПИН', () => {
     await page.goto('/login/internal');
     await page.getByLabel('Логин').fill('mpin');
     await page.getByLabel('Пароль').fill('mpin123');
-    await page.getByRole('button', { name: 'Войти' }).click();
+    await page.getByRole('button', { name: 'Войти в систему' }).click();
     await expect(page).toHaveURL(/\/internal/);
 
     await page.getByRole('link', { name: 'Открыть' }).first().click();
@@ -31,7 +31,7 @@ test.describe('Внутренний контур МПИН', () => {
     await page.goto('/login/internal');
     await page.getByLabel('Логин').fill('minister');
     await page.getByLabel('Пароль').fill('min123');
-    await page.getByRole('button', { name: 'Войти' }).click();
+    await page.getByRole('button', { name: 'Войти в систему' }).click();
 
     await page.getByRole('link', { name: 'Мониторинг' }).click();
     await expect(page.getByRole('heading', { name: 'Мониторинг' })).toBeVisible();
