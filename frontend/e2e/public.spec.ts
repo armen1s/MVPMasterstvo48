@@ -4,9 +4,9 @@ test.describe('Публичный портал', () => {
   test('главная страница отображает ключевые блоки и переход в кабинет', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: /Профессиональные конкурсы, отраслевой рейтинг и региональные награды/ })).toBeVisible();
-    await expect(page.getByText('Направления работы портала')).toBeVisible();
-    await expect(page.getByText('Номинации конкурса «Лучший по профессии»')).toBeVisible();
-    await expect(page.getByText('Отраслевой рейтинг специалистов региона')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Направления работы портала' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Номинации конкурса «Лучший по профессии»' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Отраслевой рейтинг специалистов региона' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Войти в кабинет →' })).toBeVisible();
   });
 
@@ -14,7 +14,7 @@ test.describe('Публичный портал', () => {
     await page.goto('/');
     await page.getByLabel('Номер заявки').fill('REQ-2026-0418');
     await page.getByRole('button', { name: 'Проверить' }).click();
-    await expect(page.getByText(/REQ-2026-0418/)).toBeVisible();
+    await expect(page.getByText(/REQ-2026-0418:/)).toBeVisible();
   });
 
   test('переход к авторизации заявителя', async ({ page }) => {
