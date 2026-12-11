@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мастерство 48 — Личный кабинет заявителя</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#ext-main">Перейти к рабочей области</a>
+
+  <!-- ======================================================================
+       ЭКРАН ВХОДА ВНЕШНЕГО ЗАЯВИТЕЛЯ
+       ====================================================================== -->
+  <div id="ext-screen-login" class="auth-shell" hidden>
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 5.4L20 8.2l-4.1 3.9 1.1 5.7L12 15l-5 2.8 1.1-5.7L4 8.2l5.6-.8L12 2z"/>
+          </svg>
+        </span>
+        <h1 style="margin:0;font-size:1.25rem;font-weight:700;color:var(--brand-700);">Мастерство 48 · Личный кабинет</h1>
+      </div>
+      <p style="margin:0 0 18px;color:var(--fg-muted);font-size:0.875rem;">
+        Подача представлений на региональные награды и заявок на конкурс «Лучший по профессии»
+      </p>
+
+      <form id="ext-login-form" class="stack-md">
+        <div>
+          <label class="label" for="ext-inp-login">Логин</label>
+          <input id="ext-inp-login" class="input" type="text" autocomplete="username" placeholder="Введите логин" required>
+        </div>
+        <div>
+          <label class="label" for="ext-inp-pass">Пароль</label>
+          <input id="ext-inp-pass" class="input" type="password" autocomplete="current-password" placeholder="Введите пароль" required>
+        </div>
+        <div id="ext-login-err" class="notice notice-err" hidden></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Войти в кабинет</button>
+      </form>
+
+      <p style="margin:14px 0 0;text-align:center;font-size:0.84375rem;color:var(--fg-secondary);">
+        Нет учётной записи?
+        <button type="button" id="ext-go-register" class="link-btn" style="min-height:36px;padding:4px;">Подключить организацию / участника</button>
+      </p>
+
+      <div class="demo-accounts">
+        <div style="font-size:0.75rem;font-weight:600;color:var(--fg-secondary);margin-bottom:4px;">
+          Тестовые учётные записи:
+        </div>
+        <button type="button" class="demo-acc-btn" data-ext-demo="hr_nlmk">
+          <span><strong>hr_nlmk</strong> / hr123</span><span class="badge badge-neutral">ПАО «НЛМК»</span>
+        </button>
+        <button type="button" class="demo-acc-btn" data-ext-demo="hr_lmz">
+          <span><strong>hr_lmz</strong> / lmz123</span><span class="badge badge-neutral">Лебедянский машзавод</span>
+        </button>
+        <button type="button" class="demo-acc-btn" data-ext-demo="spo_lmk">
+          <span><strong>spo_lmk</strong> / spo123</span><span class="badge badge-neutral">Колледж СПО</span>
+        </button>
+        <button type="button" class="demo-acc-btn" data-ext-demo="master_ip">
+          <span><strong>master_ip</strong> / ip123</span><span class="badge badge-neutral">ИП / Самозанятый</span>
+        </button>
+      </div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-card);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <a href="Макет_Сайт_Мастерство48.html" class="link-btn" style="min-height:36px;text-decoration:none;">← На сайт портала</a>
+        <a href="Макет_Единая_ИС_Мастерство48.html" class="link-btn" style="min-height:36px;text-decoration:none;">Внутренний контур МПИН →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ЭКРАН ПОДКЛЮЧЕНИЯ ЛИЧНОГО КАБИНЕТА
+       ====================================================================== -->
+  <div id="ext-screen-register" style="min-height:100vh;padding:32px 16px;" hidden>
+    <div style="max-width:760px;margin:0 auto;" class="stack-lg">
+      <div class="page-top">
+        <div>
+          <h1 class="page-h1">Подключение личного кабинета заявителя</h1>
+          <p class="page-sub">Для кадровых служб предприятий, колледжей СПО, индивидуальных предпринимателей и самозанятых специалистов.</p>
+        </div>
+        <button type="button" id="ext-back-login" class="btn btn-secondary">← На экран входа</button>
+      </div>
+
+      <form id="ext-register-form" class="stack-lg">
+        <section class="card stack-md">
+          <h2 class="section-h2">Тип заявителя и учётная запись</h2>
+          <div class="form-grid-2">
+            <div>
+              <label class="label" for="ext-reg-kind">Категория заявителя *</label>
+              <select id="ext-reg-kind" class="select">
+                <option value="PLANT">Промышленное предприятие (юридическое лицо)</option>
+                <option value="SPO">Профессиональная образовательная организация (СПО)</option>
+                <option value="SELF">Индивидуальный предприниматель / самозанятый</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="ext-reg-login">Желаемый логин *</label>
+              <input id="ext-reg-login" class="input" required placeholder="Например: hr_svsokol">
+            </div>
+          </div>
+        </section>
+
+        <section class="card stack-md">
+          <h2 class="section-h2">Сведения об организации и представителе</h2>
+          <div class="form-grid-3">
+            <div><label class="label" for="ext-reg-last">Фамилия *</label><input id="ext-reg-last" class="input" required></div>
+            <div><label class="label" for="ext-reg-first">Имя *</label><input id="ext-reg-first" class="input" required></div>
+            <div><label class="label" for="ext-reg-patr">Отчество</label><input id="ext-reg-patr" class="input"></div>
+          </div>
+          <div class="form-grid-2">
+            <div><label class="label" for="ext-reg-org">Наименование организации / ИП *</label><input id="ext-reg-org" class="input" required placeholder="АО «ЛМЗ „Свободный сокол“»"></div>
+            <div><label class="label" for="ext-reg-inn">ИНН *</label><input id="ext-reg-inn" class="input tabular" required placeholder="4825072670"></div>
+            <div><label class="label" for="ext-reg-pos">Должность</label><input id="ext-reg-pos" class="input" placeholder="Начальник отдела кадров"></div>
+            <div><label class="label" for="ext-reg-contact">Рабочий телефон и E-mail *</label><input id="ext-reg-contact" class="input" required placeholder="+7 (4742) … · hr@plant.ru"></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">Отправить заявку на подключение</button>
+          </div>
+        </section>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ОСНОВНАЯ ОБОЛОЧКА ВНЕШНЕГО КАБИНЕТА
+       ====================================================================== -->
+  <div id="ext-shell">
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="header-left">
+          <button type="button" id="ext-brand-home" class="brand-title">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 5.4L20 8.2l-4.1 3.9 1.1 5.7L12 15l-5 2.8 1.1-5.7L4 8.2l5.6-.8L12 2z"/>
+              </svg>
+            </span>
+            <span>Мастерство 48</span>
+          </button>
+
+          <nav class="app-nav" aria-label="Разделы личного кабинета">
+            <a href="Макет_Сайт_Мастерство48.html" class="nav-item" style="text-decoration:none;">← Портал</a>
+            <button type="button" class="nav-item" data-ext-nav="my-apps" aria-current="page">
+              Мои заявки
+              <span id="ext-cnt-apps" class="nav-count tabular">3</span>
+            </button>
+            <button type="button" class="nav-item" data-ext-nav="submit">Подать заявку</button>
+            <button type="button" id="ext-nav-org" class="nav-item" data-ext-nav="org">Организация и квота</button>
+            <button type="button" class="nav-item" data-ext-nav="ratings">Рейтинг профессий</button>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <div class="user-meta">
+            <div id="ext-hdr-name" class="user-name">Смирнова Ольга Викторовна</div>
+            <div id="ext-hdr-org" class="user-role">ПАО «НЛМК» · Кадровая служба</div>
+          </div>
+          <button type="button" id="ext-btn-logout" class="btn btn-secondary btn-logout">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="ext-main" class="app-main">
+
+      <!-- ==================================================================
+           1. МОИ ЗАЯВКИ (список заявок своей организации / участника)
+           ================================================================== -->
+      <section data-ext-page="my-apps" class="stack-lg">
+        <div class="page-top">
+          <div>
+            <h1 id="ext-apps-h1" class="page-h1">Заявки организации</h1>
+            <p id="ext-apps-sub" class="page-sub">
+              Подача представлений на региональные награды, заявок на конкурс «Лучший по профессии» и получение выписок.
+            </p>
+          </div>
+          <button type="button" id="ext-btn-new-app" class="btn btn-primary">+ Подать заявку</button>
+        </div>
+
+        <!-- Краткая сводка по квоте и заявкам своей организации -->
+        <div id="ext-summary-cards" class="form-grid-3 tabular">
+          <div id="ext-card-quota" class="card">
+            <div style="font-size:0.8125rem;color:var(--fg-muted);">Доступная квота наград на 2026 год</div>
+            <div id="ext-kpi-quota" style="font-size:1.5rem;font-weight:700;margin:4px 0;">4 из 12</div>
+            <div id="ext-kpi-quota-sub" style="font-size:0.75rem;color:var(--fg-muted);">Использовано: 8 · Штат: 26 400 чел.</div>
+          </div>
+          <div class="card">
+            <div style="font-size:0.8125rem;color:var(--fg-muted);">На рассмотрении и в работе</div>
+            <div id="ext-kpi-active" style="font-size:1.5rem;font-weight:700;margin:4px 0;">2</div>
+            <div style="font-size:0.75rem;color:var(--fg-muted);">Отслеживание этапов в реальном времени</div>
+          </div>
+          <div class="card">
+            <div style="font-size:0.8125rem;color:var(--fg-muted);">Подписано актов и протоколов</div>
+            <div id="ext-kpi-done" style="font-size:1.5rem;font-weight:700;margin:4px 0;">1</div>
+            <div style="font-size:0.75rem;color:var(--fg-muted);">Выписки доступны для скачивания</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <input id="ext-flt-search" type="search" class="input input-search" placeholder="Поиск по ФИО или номеру…" aria-label="Поиск своих заявок">
+              <select id="ext-flt-flow" class="select" style="max-width:230px;" aria-label="Фильтр по потоку">
+                <option value="">Все потоки</option>
+                <option value="AWARD">Региональные награды</option>
+                <option value="CONTEST">Конкурс «Лучший по профессии»</option>
+              </select>
+              <select id="ext-flt-status" class="select" style="max-width:220px;" aria-label="Фильтр по статусу">
+                <option value="">Все статусы</option>
+                <option value="DRAFT">Черновик</option>
+                <option value="NEED_FIX">Требуется доработка</option>
+                <option value="READY_MPIN">На проверке МПИН</option>
+                <option value="JURY_SCORING">Оценка комиссии</option>
+                <option value="SENT_SED">Согласование акта</option>
+                <option value="AWARD_DONE">Акт подписан</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Номер</th>
+                  <th>Поток</th>
+                  <th>Кандидат</th>
+                  <th>Награда / Номинация</th>
+                  <th>Дата подачи</th>
+                  <th>Статус</th>
+                  <th class="text-right">Действие</th>
+                </tr>
+              </thead>
+              <tbody id="ext-apps-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="ext-apps-empty" style="padding:36px 16px;text-align:center;color:var(--fg-muted);" hidden>
+            <p style="margin:0 0 12px;">Заявки не найдены.</p>
+            <button type="button" id="ext-btn-empty-create" class="btn btn-primary">+ Подать первую заявку</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           2. ПОЛНОЦЕННАЯ ОНЛАЙН-ПОДАЧА ЗАЯВКИ (секционные карточки)
+           ================================================================== -->
+      <section data-ext-page="submit" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <button type="button" id="ext-sub-back" class="back-crumb">← К списку моих заявок</button>
+            <h1 id="ext-submit-h1" class="page-h1">Онлайн-подача заявки</h1>
+            <p class="page-sub">Заполните сведения о кандидате и прикрепите документы — проверка стажа и лимитов выполняется автоматически до отправки.</p>
+          </div>
+        </div>
+
+        <form id="ext-submit-form" class="stack-lg" novalidate>
+          <!-- Карточка 1: Направление подачи -->
+          <section class="card stack-md">
+            <h2 class="section-h2">1. Направление подачи</h2>
+            <div class="form-grid-2">
+              <div>
+                <label class="label" for="sub-flow">Поток подачи *</label>
+                <select id="sub-flow" class="select">
+                  <option value="AWARD" id="opt-flow-award">Региональная награда</option>
+                  <option value="CONTEST">Областной конкурс «Лучший по профессии»</option>
+                </select>
+              </div>
+
+              <div id="wrap-sub-award">
+                <label class="label" for="sub-award-kind">Вид награды / поощрения *</label>
+                <select id="sub-award-kind" class="select">
+                  <option value="Почётная грамота Губернатора Липецкой области" data-norm="15">Почётная грамота Губернатора Липецкой области (стаж ≥ 15 лет)</option>
+                  <option value="Знак отличия Липецкой области «Почётный наставник»" data-norm="15">Знак отличия «Почётный наставник» (стаж ≥ 15 лет)</option>
+                  <option value="Благодарность Губернатора Липецкой области" data-norm="10">Благодарность Губернатора Липецкой области (стаж ≥ 10 лет)</option>
+                  <option value="Благодарственное письмо Правительства Липецкой области" data-norm="5">Благодарственное письмо Правительства ЛО (стаж ≥ 5 лет)</option>
+                  <option value="Юбилейная медаль «Во славу земли Липецкой»" data-norm="15">Юбилейная медаль «Во славу земли Липецкой» (стаж ≥ 15 лет)</option>
+                </select>
+              </div>
+
+              <div id="wrap-sub-nomination" hidden>
+                <label class="label" for="sub-nomination">Конкурсная номинация *</label>
+                <select id="sub-nomination" class="select">
+                  <option value="Областной конкурс «Лучший по профессии» — Оператор станков с ЧПУ">Операторы станков с ЧПУ</option>
+                  <option value="Областной конкурс «Лучший по профессии» — Электрогазосварщик">Электрогазосварщики</option>
+                  <option value="Областной конкурс «Лучший по профессии» — Токарь-универсал">Токари-универсалы</option>
+                  <option value="Областной конкурс «Лучший по профессии» — Электромонтер">Электромонтеры</option>
+                  <option value="Областной конкурс «Лучший по профессии» — Слесарь КИПиА">Слесари КИПиА</option>
+                </select>
+              </div>
+
+              <div id="wrap-sub-petition">
+                <label class="label" for="sub-petition">Реквизиты письма-ходатайства организации *</label>
+                <input id="sub-petition" class="input" type="text" placeholder="Исх. № НЛМК-48/1945 от 11.12.2026">
+              </div>
+
+              <div id="wrap-sub-participant-cat" hidden>
+                <label class="label" for="sub-part-cat">Категория участника конкурса *</label>
+                <select id="sub-part-cat" class="select">
+                  <option value="Работник предприятия">Работник промышленного предприятия</option>
+                  <option value="Студент СПО">Студент профессиональной образовательной организации (СПО)</option>
+                  <option value="ИП / Самозанятый">Индивидуальный предприниматель / самозанятый</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Карточка 2: Сведения о кандидате -->
+          <section class="card stack-md">
+            <div class="card-head" style="margin-bottom:0;">
+              <h2 class="section-h2">2. Сведения о кандидате</h2>
+              <div id="wrap-prefill-emp" style="min-width:260px;">
+                <select id="sub-prefill-emp" class="select" aria-label="Заполнить из списка сотрудников">
+                  <option value="">Новый кандидат — заполнить вручную</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="col-span-2">
+                <label class="label" for="sub-fio">Фамилия, имя, отчество кандидата *</label>
+                <input id="sub-fio" class="input" type="text" required placeholder="Лукин Сергей Петрович">
+              </div>
+              <div>
+                <label class="label" for="sub-birth">Дата рождения *</label>
+                <input id="sub-birth" class="input tabular" type="date" value="1983-02-18" required>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div>
+                <label class="label" for="sub-prof">Рабочая профессия *</label>
+                <select id="sub-prof" class="select">
+                  <option value="Операторы станков с ЧПУ">Операторы станков с ЧПУ</option>
+                  <option value="Электрогазосварщики">Электрогазосварщики</option>
+                  <option value="Токари-универсалы">Токари-универсалы</option>
+                  <option value="Электромонтеры">Электромонтеры</option>
+                  <option value="Слесари КИПиА">Слесари КИПиА</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="sub-grade">Квалификационный разряд / курс</label>
+                <input id="sub-grade" class="input" type="text" value="6 разряд" placeholder="6 разряд">
+              </div>
+              <div>
+                <label class="label" for="sub-pos">Цех / подразделение и должность *</label>
+                <input id="sub-pos" class="input" type="text" required placeholder="Котельно-монтажный цех, электрогазосварщик">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="label" for="sub-apprentices">Подготовлено молодых специалистов (учеников)</label>
+                <input id="sub-apprentices" class="input tabular" type="number" min="0" max="200" value="0">
+              </div>
+              <div>
+                <label class="label" for="sub-last-award">Год предыдущей региональной награды (если была)</label>
+                <input id="sub-last-award" class="input tabular" type="number" min="1980" max="2026" placeholder="Не награждался">
+              </div>
+            </div>
+          </section>
+
+          <!-- Карточка 3: Документы и трудовой стаж -->
+          <section class="card stack-md">
+            <h2 class="section-h2">3. Документы и трудовой стаж</h2>
+
+            <div class="stack-md">
+              <div class="upload-slot">
+                <div class="upload-slot-info">
+                  <div style="font-weight:600;">Копия трудовой книжки или выписка СТД-СФР *</div>
+                  <div id="slot-tk-status" style="font-size:0.75rem;color:var(--fg-muted);">PDF, JPG или PNG — периоды стажа заполняются в таблицу автоматически</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" id="btn-view-slot-tk" class="link-btn" hidden>Просмотр</button>
+                  <label class="btn btn-secondary" style="cursor:pointer;">
+                    <span id="lbl-slot-tk">Выбрать файл</span>
+                    <input id="inp-slot-tk" type="file" accept=".pdf,.jpg,.jpeg,.png,.txt" hidden>
+                  </label>
+                </div>
+              </div>
+
+              <div class="upload-slot">
+                <div class="upload-slot-info">
+                  <div id="slot-pet-title" style="font-weight:600;">Письмо-ходатайство руководителя организации *</div>
+                  <div id="slot-pet-status" style="font-size:0.75rem;color:var(--fg-muted);">Скан подписанного представления или конкурсной анкеты</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" id="btn-view-slot-pet" class="link-btn" hidden>Просмотр</button>
+                  <label class="btn btn-secondary" style="cursor:pointer;">
+                    <span id="lbl-slot-pet">Выбрать файл</span>
+                    <input id="inp-slot-pet" type="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.txt" hidden>
+                  </label>
+                </div>
+              </div>
+
+              <div class="upload-slot">
+                <div class="upload-slot-info">
+                  <div style="font-weight:600;">Согласие кандидата на обработку персональных данных *</div>
+                  <div id="slot-pdn-status" style="font-size:0.75rem;color:var(--fg-muted);">Подписанное согласие кандидата</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" id="btn-view-slot-pdn" class="link-btn" hidden>Просмотр</button>
+                  <label class="btn btn-secondary" style="cursor:pointer;">
+                    <span id="lbl-slot-pdn">Выбрать файл</span>
+                    <input id="inp-slot-pdn" type="file" accept=".pdf,.jpg,.jpeg,.png,.txt" hidden>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:6px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
+                <h3 class="section-h3" style="margin:0;">Периоды трудовой деятельности</h3>
+                <button type="button" id="btn-sub-add-tenure" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;">+ Добавить период</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data compact">
+                  <thead>
+                    <tr>
+                      <th style="width:44px;">№</th>
+                      <th style="min-width:145px;">Период</th>
+                      <th style="min-width:210px;">Организация и цех</th>
+                      <th style="min-width:190px;">Должность и разряд</th>
+                      <th style="min-width:185px;">Вид стажа</th>
+                      <th style="width:100px;" class="text-right">Лет</th>
+                      <th style="width:44px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="sub-tenure-tbody"></tbody>
+                </table>
+              </div>
+              <div id="sub-tenure-summary" class="tabular" style="margin-top:8px;font-size:0.84375rem;color:var(--fg-secondary);"></div>
+            </div>
+          </section>
+
+          <!-- Карточка 4: Производственные заслуги -->
+          <section class="card stack-md">
+            <h2 class="section-h2">4. Производственные результаты за последние 3 года</h2>
+            <div>
+              <label class="label" for="sub-merits">Конкретные показатели, рационализаторские предложения, наставничество *</label>
+              <textarea id="sub-merits" class="textarea" rows="4" required placeholder="Укажите измеримые результаты труда, снижение брака, освоенные виды продукции, число подготовленных учеников…"></textarea>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.84375rem;color:var(--fg-secondary);">
+              <input id="sub-confirm-cb" type="checkbox" checked style="width:18px;height:18px;margin-top:2px;accent-color:var(--brand-600);flex-shrink:0;">
+              <span>Подтверждаю достоверность представленных сведений, соответствие копий подлинникам кадровых документов и наличие письменного согласия кандидата на обработку персональных данных.</span>
+            </label>
+          </section>
+
+          <!-- Карточка 5: Лаконичная панель предпроверки и отправки -->
+          <section class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2 class="section-h2">Отправка</h2>
+              <span id="sub-gate-badge" class="badge badge-ok">Готово к отправке</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;">
+              <button type="button" id="btn-save-draft" class="btn btn-secondary">Сохранить черновик</button>
+              <button type="submit" id="btn-submit-mpin" class="btn btn-primary">Отправить в МПИН</button>
+            </div>
+          </section>
+        </form>
+      </section>
+
+      <!-- ==================================================================
+           3. КАРТОЧКА ПОДАННОЙ ЗАЯВКИ ГЛАЗАМИ ЗАЯВИТЕЛЯ (статус, доработка, выписка)
+           ================================================================== -->
+      <section data-ext-page="app-view" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <button type="button" id="ext-view-back" class="back-crumb">← К списку моих заявок</button>
+            <h1 id="ext-view-h1" class="page-h1">Заявка REQ-2026-0418</h1>
+            <p id="ext-view-meta" class="page-sub"></p>
+          </div>
+          <span id="ext-view-badge" class="badge badge-warn">На проверке МПИН</span>
+        </div>
+
+        <!-- Горизонтальный трекер этапов -->
+        <div id="ext-step-track" class="step-track" aria-label="Этапы прохождения заявки"></div>
+
+        <!-- Замечание при возврате на доработку -->
+        <div id="ext-rework-box" class="notice notice-err" hidden></div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-h2">Сведения о кандидате и представлении</h2>
+            <button type="button" id="ext-btn-edit-rework" class="btn btn-secondary" hidden>Исправить в форме подачи</button>
+          </div>
+          <dl class="dl-grid">
+            <div><dt>Кандидат</dt><dd id="ext-v-fio"></dd></div>
+            <div><dt>Организация-заявитель</dt><dd id="ext-v-org"></dd></div>
+            <div><dt>Профессия и разряд</dt><dd id="ext-v-prof"></dd></div>
+            <div><dt>Награда / Номинация</dt><dd id="ext-v-award"></dd></div>
+            <div><dt>Письмо-ходатайство / Основание</dt><dd id="ext-v-pet"></dd></div>
+            <div><dt>Подтверждённый отраслевой стаж</dt><dd id="ext-v-tenure" class="tabular"></dd></div>
+            <div class="col-span-2"><dt>Производственные показатели и заслуги</dt><dd id="ext-v-merits"></dd></div>
+          </dl>
+        </section>
+
+        <section class="card stack-lg">
+          <div>
+            <h2 class="section-h2" style="margin-bottom:10px;">Периоды трудового стажа</h2>
+            <div class="table-scroll">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>№</th>
+                    <th>Период</th>
+                    <th>Организация и подразделение</th>
+                    <th>Должность / разряд</th>
+                    <th>Вид стажа</th>
+                    <th class="text-right">Лет</th>
+                  </tr>
+                </thead>
+                <tbody id="ext-v-tenure-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+              <h3 class="section-h3" style="margin:0;">Приложенные документы</h3>
+              <label id="ext-lbl-add-doc" for="ext-inp-add-doc" class="btn-plus-icon" title="Доприкрепить документ" aria-label="Доприкрепить документ">+</label>
+              <input id="ext-inp-add-doc" type="file" multiple hidden>
+            </div>
+            <div id="ext-v-files" class="stack-md"></div>
+          </div>
+        </section>
+
+        <!-- Нижняя строка действий заявителя (доотправка или скачивание выписки) -->
+        <section id="ext-view-footer" class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+          <div id="ext-footer-info" style="font-size:0.875rem;color:var(--fg-secondary);"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;">
+            <button type="button" id="ext-btn-resubmit" class="btn btn-primary" hidden>Отправить в МПИН</button>
+            <button type="button" id="ext-btn-dl-extract" class="btn btn-primary" hidden>Скачать выписку ↓</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           4. ПРОФИЛЬ ОРГАНИЗАЦИИ, КВОТА И КАРТОТЕКА СОТРУДНИКОВ
+           ================================================================== -->
+      <section data-ext-page="org" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <h1 class="page-h1">Профиль организации и наградная квота</h1>
+            <p class="page-sub">Реквизиты организации, расчёт годового лимита региональных наград и список специалистов.</p>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-h2">Реквизиты организации</h2>
+          </div>
+          <dl class="dl-grid">
+            <div><dt>Полное наименование</dt><dd id="org-v-name"></dd></div>
+            <div><dt>ИНН / ОГРН</dt><dd id="org-v-inn" class="tabular"></dd></div>
+            <div><dt>Отрасль ОКВЭД</dt><dd id="org-v-okved"></dd></div>
+            <div><dt>Адрес площадки</dt><dd id="org-v-addr"></dd></div>
+            <div><dt>Штатная численность</dt><dd id="org-v-staff" class="tabular"></dd></div>
+            <div><dt>Годовая квота региональных наград (2026)</dt><dd id="org-v-quota" class="tabular"></dd></div>
+            <div class="col-span-2"><dt>Ответственный представитель кадровой службы</dt><dd id="org-v-contact"></dd></div>
+          </dl>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-h2">Специалисты и наставники организации</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Специалист</th>
+                  <th>Профессия и разряд</th>
+                  <th class="text-right">Отраслевой стаж</th>
+                  <th class="text-right">Ученики</th>
+                  <th class="text-right">Рейтинг</th>
+                  <th>Предыдущая награда</th>
+                  <th class="text-right">Подача</th>
+                </tr>
+              </thead>
+              <tbody id="org-emp-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           5. РЕЙТИНГ ПРОФЕССИЙ (отраслевая витрина для предприятий и участников)
+           ================================================================== -->
+      <section data-ext-page="ratings" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <h1 class="page-h1">Отраслевой рейтинг по рабочим профессиям</h1>
+            <p class="page-sub">Позиции специалистов промышленных предприятий области по итогам профконкурсов, стажа и наставничества.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar-row">
+            <h2 class="section-h2">Ранжированный список специалистов</h2>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <label for="ext-flt-prof" style="font-size:0.84375rem;color:var(--fg-secondary);font-weight:600;">Профессия:</label>
+              <select id="ext-flt-prof" class="select" style="width:260px;">
+                <option value="">Все рабочие профессии</option>
+                <option value="Операторы станков с ЧПУ">Операторы станков с ЧПУ</option>
+                <option value="Электрогазосварщики">Электрогазосварщики</option>
+                <option value="Токари-универсалы">Токари-универсалы</option>
+                <option value="Электромонтеры">Электромонтеры</option>
+                <option value="Слесари КИПиА">Слесари КИПиА</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th class="text-center">Место</th>
+                  <th>Специалист</th>
+                  <th>Предприятие</th>
+                  <th>Профессия</th>
+                  <th class="text-right">Конкурс</th>
+                  <th class="text-right">Стаж</th>
+                  <th class="text-right">Ученики</th>
+                  <th class="text-right">Индекс</th>
+                  <th>Рекомендация</th>
+                  <th class="text-right">Действие</th>
+                </tr>
+              </thead>
+              <tbody id="ext-ratings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Модальное окно просмотра документа -->
+  <div id="ext-modal-doc" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ext-doc-title" hidden>
+    <div class="modal-box stack-md">
+      <div class="card-head" style="margin-bottom:0;">
+        <div>
+          <h2 id="ext-doc-title" class="section-h2">Документ</h2>
+          <div id="ext-doc-kind" style="font-size:0.75rem;color:var(--fg-muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="btn btn-secondary" data-ext-close-doc>Закрыть</button>
+      </div>
+      <div id="ext-doc-body" style="padding:16px;border:1px solid var(--border-table);border-radius:var(--radius-md);background:var(--bg-subtle);font-size:0.84375rem;line-height:1.55;white-space:pre-wrap;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="ext-btn-dl-doc" class="btn btn-primary">Скачать копию</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Виджет обратной связи -->
+  <button type="button" id="ext-complaint-fab" class="complaint-fab" title="Обратиться в техподдержку">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>Сообщить о проблеме</span>
+  </button>
+
+  <div id="ext-complaint-popover" class="complaint-popover" role="dialog" aria-labelledby="ext-cmp-title" hidden>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <h3 id="ext-cmp-title" style="margin:0;font-size:0.9375rem;font-weight:700;">Сообщить о проблеме</h3>
+      <button type="button" id="ext-cmp-close" class="link-btn" style="min-height:36px;" aria-label="Закрыть окно обращения">✕</button>
+    </div>
+    <div id="ext-cmp-sent" class="notice notice-ok" hidden>
+      Обращение зарегистрировано и направлено в службу поддержки.
+    </div>
+    <form id="ext-cmp-form" class="stack-md">
+      <div>
+        <label class="label" for="ext-cmp-text">Описание вопроса</label>
+        <textarea id="ext-cmp-text" class="textarea" placeholder="Опишите вопрос по подаче заявки или документам…"></textarea>
+      </div>
+      <div>
+        <label class="label" for="ext-cmp-contact">Контакт для ответа (телефон / e-mail)</label>
+        <input id="ext-cmp-contact" class="input" type="text" placeholder="+7 (4742) …">
+      </div>
+      <div id="ext-cmp-err" style="font-size:0.75rem;color:var(--danger-fg);"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Отправить</button>
+    </form>
+  </div>
+
+  <div id="ext-toast-box" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script src="assets/external.js"></script>
+</body>
+</html>

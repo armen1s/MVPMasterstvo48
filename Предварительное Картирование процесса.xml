@@ -1,0 +1,1159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram name="1. AS-IS (Как есть — 1135 ч/г)" id="EvdphnOR0IyICec-RS5f">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="930" width="3212" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontStyle=1;fontSize=13;" value="Карта потока создания ценности AS-IS (Награды стр. 155 и Профконкурсы стр. 81)" vertex="1">
+          <mxGeometry height="930" width="30" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_etap" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="44" width="3182" x="190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_etap_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=9;fontStyle=1;" value="Этапы" vertex="1">
+          <mxGeometry height="44" width="30" x="190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_src" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="96" width="3182" x="190" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_src_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Входы" vertex="1">
+          <mxGeometry height="96" width="30" x="190" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_zav" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="130" width="3182" x="190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_zav_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Завод/СПО" vertex="1">
+          <mxGeometry height="130" width="30" x="190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sed" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="110" width="3182" x="190" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sed_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Канц./СЭД" vertex="1">
+          <mxGeometry height="110" width="30" x="190" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mpin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="145" width="3182" x="190" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mpin_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Отд. ПИ" vertex="1">
+          <mxGeometry height="145" width="30" x="190" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ruk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f8f8;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="95" width="3182" x="190" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ruk_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Рук-ль" vertex="1">
+          <mxGeometry height="95" width="30" x="190" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_jury" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="3182" x="190" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_jury_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Жюри/СУЗ" vertex="1">
+          <mxGeometry height="125" width="30" x="190" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ugs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="130" width="3182" x="190" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ugs_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="УпрГС ЛО" vertex="1">
+          <mxGeometry height="130" width="30" x="190" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_time" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="55" width="3182" x="190" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_time_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Время" vertex="1">
+          <mxGeometry height="55" width="30" x="190" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="et1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" value="Этап 1. Сбор бумаг на заводе" vertex="1">
+          <mxGeometry height="38" width="310" x="220" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="3–5 дн (завод)" vertex="1">
+          <mxGeometry height="43" width="310" x="220" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" value="Этап 2. Подача и СЭД ДЕЛО" vertex="1">
+          <mxGeometry height="38" width="300" x="534" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="1–2 дн | Тр: 10 мин" vertex="1">
+          <mxGeometry height="43" width="300" x="534" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" value="Этап 3. Ручная проверка и стаж" vertex="1">
+          <mxGeometry height="38" width="430" x="838" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et3" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="3–5 дн | Тр: 55 мин" vertex="1">
+          <mxGeometry height="43" width="430" x="838" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" value="Этап 4. Возвраты (брак 30–40%)" vertex="1">
+          <mxGeometry height="38" width="310" x="1272" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et4" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="+5–10 дн (возвраты)" vertex="1">
+          <mxGeometry height="43" width="310" x="1272" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" value="Этап 5. Вычитка и перепечатка" vertex="1">
+          <mxGeometry height="38" width="310" x="1586" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et5" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="2–3 дн | Тр: 45 мин" vertex="1">
+          <mxGeometry height="43" width="310" x="1586" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=1;" value="Этап 6. Развилка: Конкурс / Награда" vertex="1">
+          <mxGeometry height="38" width="440" x="1900" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et6" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="5–10 дн | Конкурс: 200 ч/г" vertex="1">
+          <mxGeometry height="43" width="440" x="1900" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=1;" value="Этап 7. Экспертиза УпрГосслужбы" vertex="1">
+          <mxGeometry height="38" width="390" x="2344" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et7" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="10–15 дн (УпрГС)" vertex="1">
+          <mxGeometry height="43" width="390" x="2344" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" value="Этап 8. Правовой акт / Приказ" vertex="1">
+          <mxGeometry height="38" width="300" x="2738" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et8" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="3–5 дн | Тр: 5 мин" vertex="1">
+          <mxGeometry height="43" width="300" x="2738" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" value="Этап 9. Выписка и локальный Excel" vertex="1">
+          <mxGeometry height="38" width="330" x="3042" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et9" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="Тр: 17 мин | ИТОГО: 2,2 ч/пак (1135 ч/г), 30–45 дн" vertex="1">
+          <mxGeometry height="43" width="330" x="3042" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="a_src1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Ходатайство на награду (стр. 155)" vertex="1">
+          <mxGeometry height="24" width="250" x="250" y="109" as="geometry" />
+        </mxCell>
+        <mxCell id="a_src2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Заявка Лучший по профессии (стр. 81)" vertex="1">
+          <mxGeometry height="24" width="250" x="250" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="0_PbIeG8-HOFfftzcr6P-2" edge="1" parent="1" source="a_src3" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="a_t1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_src3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Бумажная копия трудовой и заслуги" vertex="1">
+          <mxGeometry height="24" width="250" x="250" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э1. Ручной сбор бумажного пакета, поиск бланков Word, сбор подписей на заводе" vertex="1">
+          <mxGeometry height="84" width="200" x="275" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э2. Курьерская доставка папки в МПИН / отправка скана письма" vertex="1">
+          <mxGeometry height="80" width="190" x="589" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э2. Регистрация письма в СЭД «ДЕЛО» (немашиночитаемый PDF без БД)" vertex="1">
+          <mxGeometry height="76" width="190" x="589" y="347" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э3. Сверка комплекта, квот завода и прошлых наград по разным Excel" vertex="1">
+          <mxGeometry height="92" width="175" x="863" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э3. Ручной подсчет общего и отраслевого стажа по страницам трудовой (~55 мин)" vertex="1">
+          <mxGeometry height="92" width="175" x="1068" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="a_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э4. Ошибки в квоте, бланке или стаже?" vertex="1">
+          <mxGeometry height="96" width="160" x="1347" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="a_err1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="Э4. Звонки кадровику, возврат и повторная досылка бумаг (30–40% заявок)" vertex="1">
+          <mxGeometry height="86" width="200" x="1327" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э5. Вычитка текста заслуг, ручная перепечатка представления / ведомостей (~45 мин)" vertex="1">
+          <mxGeometry height="92" width="200" x="1641" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э5. Визирование наградного представления / списков у руководства МПИН" vertex="1">
+          <mxGeometry height="66" width="200" x="1641" y="599" as="geometry" />
+        </mxCell>
+        <mxCell id="a_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э6. Поток?" vertex="1">
+          <mxGeometry height="84" width="125" x="1925" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Э6. Очно-практический этап конкурса, бумажные листы жюри и СУЗов" vertex="1">
+          <mxGeometry height="88" width="180" x="1896" y="698" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э6. Ручной свод баллов жюри в Excel и верстка протокола премии" vertex="1">
+          <mxGeometry height="88" width="180" x="2135" y="698" as="geometry" />
+        </mxCell>
+        <mxCell id="a_n1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э6. Передача бумажного представления и пакета в УпрГосслужбы ЛО" vertex="1">
+          <mxGeometry height="76" width="190" x="2120" y="347" as="geometry" />
+        </mxCell>
+        <mxCell id="a_u1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Э7. Проверка наградного листа и текста заслуг в УпрГосслужбы" vertex="1">
+          <mxGeometry height="86" width="175" x="2364" y="827" as="geometry" />
+        </mxCell>
+        <mxCell id="a_d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э7. Возврат УпрГС?" vertex="1">
+          <mxGeometry height="90" width="140" x="2569" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="a_err2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="Э7. Возврат из-за общих фраз в заслугах -&gt; переделка с заводом" vertex="1">
+          <mxGeometry height="86" width="175" x="2551.5" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="a_u2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Э8. Правовой акт Губернатора / Правительства ЛО о награждении" vertex="1">
+          <mxGeometry height="84" width="190" x="2793" y="828" as="geometry" />
+        </mxCell>
+        <mxCell id="a_r2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э8. Утверждение приказа о выплате премии победителям конкурса" vertex="1">
+          <mxGeometry height="66" width="190" x="2793" y="599" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э9. Ручной набор выписки из акта, рассылка писем, запись в локальный Excel" vertex="1">
+          <mxGeometry height="92" width="210" x="3102" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;dashed=1;" value="Э9. Итог AS-IS: нет единой БД, нет сквозного рейтинга профессий, 935+200 ч/г рутины" vertex="1">
+          <mxGeometry height="84" width="210" x="3102" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_1_2" edge="1" parent="1" source="a_t1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_2_3" edge="1" parent="1" source="a_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_3_4" edge="1" parent="1" source="a_t3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_t4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_4_5" edge="1" parent="1" source="a_t4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_5_d1" edge="1" parent="1" source="a_t5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_d1_err" edge="1" parent="1" source="a_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="a_err1" value="да (брак)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_err_loop" edge="1" parent="1" source="a_err1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_t4" value="повторно">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea_d1_6" edge="1" parent="1" source="a_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t6" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_6_7" edge="1" parent="1" source="a_t6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_7_d2" edge="1" parent="1" source="a_t7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_d2_n1" edge="1" parent="1" source="a_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_n1" value="Награда (155)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_d2_c1" edge="1" parent="1" source="a_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_c1" value="Конкурс (81)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_c1_c2" edge="1" parent="1" source="a_c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_n1_u1" edge="1" parent="1" source="a_n1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_u1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_u1_d3" edge="1" parent="1" source="a_u1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_d3_err2" edge="1" parent="1" source="a_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="a_err2" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_err2_back" edge="1" parent="1" source="a_err2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="a_err1" value="переделка">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2626" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea_d3_u2" edge="1" parent="1" source="a_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_u2" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_c2_r2" edge="1" parent="1" source="a_c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_u2_f1" edge="1" parent="1" source="a_u2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="a_f1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_r2_f1" edge="1" parent="1" source="a_r2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="a_f1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_f1_f2" edge="1" parent="1" source="a_f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_leg_t" parent="1" style="text;html=1;align=left;fontStyle=1;fontSize=12;" value="Обозначения:" vertex="1">
+          <mxGeometry height="22" width="140" x="220" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Бумага / Ручной труд" vertex="1">
+          <mxGeometry height="28" width="145" x="220" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="СЭД ДЕЛО (сканы)" vertex="1">
+          <mxGeometry height="28" width="130" x="379" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Очный этап / Поле" vertex="1">
+          <mxGeometry height="28" width="130" x="523" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Решение" vertex="1">
+          <mxGeometry height="38" width="105" x="667" y="1045" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Внешн. орган (УпрГС)" vertex="1">
+          <mxGeometry height="28" width="145" x="786" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="Потери / Возврат" vertex="1">
+          <mxGeometry height="28" width="135" x="945" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_leg_d" parent="1" style="text;html=1;align=left;fontSize=10;fontColor=#555555;" value="Завод/СПО — Кадровая служба завода, ИП или колледжа  |  Канц./СЭД — Делопроизводство (СЭД «ДЕЛО»)  |  Отд. ПИ — Отдел промышленности и инноваций МПИН  |  Рук-ль — Начальник отдела / Министр  |  Жюри/СУЗ — Конкурсная комиссия и эксперты СУЗов  |  УпрГС ЛО — Управление госслужбы и кадровой работы Правительства ЛО" vertex="1">
+          <mxGeometry height="22" width="2100" x="220" y="1091" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2. TO-BE (Единая ИС + Рейтинг + ИИ)" id="JhU-R-8e9IMDQe3qTyAG">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="965" width="3342" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontStyle=1;fontSize=13;" value="Карта потока создания ценности TO-BE (Единая ИС + Рейтинг профессий + ИИ-агенты 1, 3, 4)" vertex="1">
+          <mxGeometry height="965" width="30" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_etap" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="44" width="3312" x="190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_etap_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=9;fontStyle=1;" value="Этапы" vertex="1">
+          <mxGeometry height="44" width="30" x="190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_src" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="96" width="3312" x="190" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_src_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Входы" vertex="1">
+          <mxGeometry height="96" width="30" x="190" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_zav" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="3312" x="190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_zav_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Завод/СПО" vertex="1">
+          <mxGeometry height="125" width="30" x="190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_is" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="145" width="3312" x="190" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_is_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Единая ИС" vertex="1">
+          <mxGeometry height="145" width="30" x="190" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ai" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f7f8;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="135" width="3312" x="190" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ai_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="ИИ (1,3,4)" vertex="1">
+          <mxGeometry height="135" width="30" x="190" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mpin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f8f8;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="3312" x="190" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mpin_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="МПИН ЛО" vertex="1">
+          <mxGeometry height="125" width="30" x="190" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_jury" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="115" width="3312" x="190" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_jury_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Жюри/СУЗ" vertex="1">
+          <mxGeometry height="115" width="30" x="190" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sed" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="3312" x="190" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sed_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="СЭД/УпрГС" vertex="1">
+          <mxGeometry height="125" width="30" x="190" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_time" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="55" width="3312" x="190" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_time_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Время" vertex="1">
+          <mxGeometry height="55" width="30" x="190" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="tb1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" value="Этап 1. Вход и онлайн-подача" vertex="1">
+          <mxGeometry height="38" width="320" x="220" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="15 мин (онлайн завод)" vertex="1">
+          <mxGeometry height="43" width="320" x="220" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" value="Этап 2. Автоконтроль БД и квот" vertex="1">
+          <mxGeometry height="38" width="310" x="544" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="1 сек (авто БД) | Тр: 0" vertex="1">
+          <mxGeometry height="43" width="310" x="544" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Этап 3. ИИ-Агент 1 (стаж) и шлюз" vertex="1">
+          <mxGeometry height="38" width="430" x="858" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb3" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="10 сек (ИИ-1) | 0 возвратов" vertex="1">
+          <mxGeometry height="43" width="430" x="858" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Этап 4. ИИ-Агент 3 и верификация МПИН" vertex="1">
+          <mxGeometry height="38" width="340" x="1292" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb4" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="1–2 дн | Тр МПИН: 15 мин" vertex="1">
+          <mxGeometry height="43" width="340" x="1292" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" value="Этап 5. Конкурс и эл. оценка жюри" vertex="1">
+          <mxGeometry height="38" width="430" x="1636" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb5" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="Онлайн жюри | Автосвод: 1 мин" vertex="1">
+          <mxGeometry height="43" width="430" x="1636" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" value="Этап 6. Сквозной Рейтинг профессий" vertex="1">
+          <mxGeometry height="38" width="370" x="2070" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb6" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="Онлайн пересчет рейтинга" vertex="1">
+          <mxGeometry height="43" width="370" x="2070" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" value="Этап 7. Автопакет наград и шлюз СЭД" vertex="1">
+          <mxGeometry height="38" width="350" x="2444" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb7" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="5–7 дн | Тр МПИН: 3 мин" vertex="1">
+          <mxGeometry height="43" width="350" x="2444" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" value="Этап 8. Правовой акт и Реестр наград" vertex="1">
+          <mxGeometry height="38" width="340" x="2798" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb8" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="1 дн | Автовыписка: 0 мин" vertex="1">
+          <mxGeometry height="43" width="340" x="2798" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Этап 9. Мониторинг SLA и ИИ-Агент 4" vertex="1">
+          <mxGeometry height="38" width="360" x="3142" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb9" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="ИТОГО: ~18 мин/пак (экономия ~895 ч/г), 7–14 дн" vertex="1">
+          <mxGeometry height="43" width="360" x="3142" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="b_src1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Автоподтяжка завода по ИНН (ЕГРЮЛ)" vertex="1">
+          <mxGeometry height="24" width="260" x="250" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="b_src2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Паспорт специалиста из Единой БД (п.1.3)" vertex="1">
+          <mxGeometry height="24" width="260" x="250" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="b_src3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Скан трудовой книжки / файл СТД-СФР" vertex="1">
+          <mxGeometry height="24" width="260" x="250" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="b_t1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э1. Вход в ролевой кабинет (п.1.1), выбор потока (Награда / Конкурс) и веб-подача (п.2.1)" vertex="1">
+          <mxGeometry height="84" width="220" x="270" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="b_t2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э2. Автопроверка БД (без ИИ): поля, ПДн, годовая квота от штата завода, межмедальный срок (п.2.2, 3.1)" vertex="1">
+          <mxGeometry height="96" width="220" x="589" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ai1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Э3. [ИИ-Агент 1, п.5.1] OCR+LLM трудовой книжки: сверка ФИО и расчет общего/отраслевого стажа" vertex="1">
+          <mxGeometry height="92" width="195" x="878" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="b_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э3. Умный шлюз (п.2.3): всё ОК?" vertex="1">
+          <mxGeometry height="96" width="155" x="1103" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="b_fix" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Э3. Подсветка недочетов кадровику на экране ДО отправки в МПИН" vertex="1">
+          <mxGeometry height="80" width="190" x="1078" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ai3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Э4. [ИИ-Агент 3, п.5.3] Сводное резюме кандидата (5–7 строк + светофор проверок)" vertex="1">
+          <mxGeometry height="88" width="230" x="1347" y="493" as="geometry" />
+        </mxCell>
+        <mxCell id="b_m1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э4. Экспертная верификация в МПИН в 1 клик по светофору и ссылкам на скан (~15 мин)" vertex="1">
+          <mxGeometry height="86" width="230" x="1347" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="b_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э5. Поток заявки?" vertex="1">
+          <mxGeometry height="90" width="145" x="1656" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="b_j1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Э5. Электронный оценочный лист жюри и экспертов СУЗов: теория + практика (п.4.2)" vertex="1">
+          <mxGeometry height="82" width="185" x="1661" y="746" as="geometry" />
+        </mxCell>
+        <mxCell id="b_j2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э5. Автоподсчет баллов, генерация протокола комиссии и ведомости на премию" vertex="1">
+          <mxGeometry height="92" width="190" x="1856" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="b_rt1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Э6. Автопересчет Сквозного рейтинга по каждой профессии: сварщик, ЧПУ, токарь и др. (п.4.3)" vertex="1">
+          <mxGeometry height="102" width="165" x="2090" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="b_rt2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э6. Автосвязка: Топ рейтинга / наставник -&gt; предзаполнение на награду в 1 клик (п.4.4)" vertex="1">
+          <mxGeometry height="86" width="165" x="2260" y="219" as="geometry" />
+        </mxCell>
+        <mxCell id="b_aw1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э7. Автосборка наградного листа, представления МПИН и XML/JSON карточки (п.3.3)" vertex="1">
+          <mxGeometry height="92" width="240" x="2499" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sed1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э7. Пакетная выгрузка в СЭД «ДЕЛО» (п.6.3) и согласование в УпрГосслужбы без тех. брака" vertex="1">
+          <mxGeometry height="86" width="240" x="2499" y="864" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sed2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Э8. Подписание правового акта о награждении и фиксация реквизитов акта в Единой БД" vertex="1">
+          <mxGeometry height="86" width="230" x="2853" y="864" as="geometry" />
+        </mxCell>
+        <mxCell id="b_aw2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э8. Автовыписка заводу в кабинет (п.3.2) и запись в Цифровой реестр наград (п.3.4)" vertex="1">
+          <mxGeometry height="92" width="230" x="2853" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ai4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Э9. [ИИ-Агент 4, п.5.4] Аналитика кадровых трендов, дефицитных профессий и заводов" vertex="1">
+          <mxGeometry height="88" width="250" x="3197" y="493" as="geometry" />
+        </mxCell>
+        <mxCell id="b_mon" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э9. Панель SLA-мониторинга руководства МПИН (п.6.1–6.2) + индекс кадров для ЭКГ" vertex="1">
+          <mxGeometry height="86" width="250" x="3197" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_s1" edge="1" parent="1" source="b_src3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_1_2" edge="1" parent="1" source="b_t1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_2_ai1" edge="1" parent="1" source="b_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_ai1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_ai1_d1" edge="1" parent="1" source="b_ai1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b_d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_d1_fix" edge="1" parent="1" source="b_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b_fix" value="есть пробел">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_fix_t2" edge="1" parent="1" source="b_fix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_t2" value="правка черновика">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="699" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb_d1_ai3" edge="1" parent="1" source="b_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_ai3" value="чистый пакет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_ai3_m1" edge="1" parent="1" source="b_ai3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_m1_d2" edge="1" parent="1" source="b_m1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_d2_j1" edge="1" parent="1" source="b_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_j1" value="Конкурс (81)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_j1_j2" edge="1" parent="1" source="b_j1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b_j2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_j2_rt1" edge="1" parent="1" source="b_j2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_rt1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_rt1_rt2" edge="1" parent="1" source="b_rt1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b_rt2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_rt2_aw1" edge="1" parent="1" source="b_rt2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#0e8088;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_aw1" value="в награду (1 клик)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_d2_aw1" edge="1" parent="1" source="b_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="b_aw1" value="Награда (155)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="337" />
+              <mxPoint x="2464" y="337" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb_aw1_sed1" edge="1" parent="1" source="b_aw1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_sed1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_sed1_sed2" edge="1" parent="1" source="b_sed1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_sed2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_sed2_aw2" edge="1" parent="1" source="b_sed2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_aw2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_aw2_rt1" edge="1" parent="1" source="b_aw2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#0e8088;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_rt1" value="учет награды в БД">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2968" y="333" />
+              <mxPoint x="2172" y="333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb_aw2_ai4" edge="1" parent="1" source="b_aw2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_ai4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_ai4_mon" edge="1" parent="1" source="b_ai4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_mon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_leg_t" parent="1" style="text;html=1;align=left;fontStyle=1;fontSize=12;" value="Обозначения:" vertex="1">
+          <mxGeometry height="22" width="140" x="220" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Единая ИС и своя БД" vertex="1">
+          <mxGeometry height="28" width="145" x="220" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="ИИ-Агенты (1, 3, 4)" vertex="1">
+          <mxGeometry height="28" width="145" x="379" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Рейтинг профессий / Оценка" vertex="1">
+          <mxGeometry height="28" width="165" x="538" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Шлюз СЭД ДЕЛО" vertex="1">
+          <mxGeometry height="28" width="125" x="717" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Шлюз / Решение" vertex="1">
+          <mxGeometry height="38" width="115" x="856" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Правовой акт УпрГС" vertex="1">
+          <mxGeometry height="28" width="140" x="985" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_leg_d" parent="1" style="text;html=1;align=left;fontSize=10;fontColor=#555555;" value="Завод/СПО — Веб-кабинет предприятия или СПО  |  Единая ИС — Ядро БД PostgreSQL+S3 (квоты, шаблоны, Рейтинг профессий)  |  ИИ (1,3,4) — Агент 1 (OCR стажа), Агент 3 (Выжимка 5–7 строк), Агент 4 (Кадровая аналитика)  |  МПИН ЛО — Специалист и руководство МПИН  |  Жюри/СУЗ — Конкурсная комиссия  |  СЭД/УпрГС — Пакетный обмен СЭД «ДЕЛО» с УпрГосслужбы ЛО" vertex="1">
+          <mxGeometry height="22" width="2300" x="220" y="1126" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="1. AS-IS (Как есть — 1135 ч/г)" id="vgGtnA5bmJ0uRGj9P6FO">
+    <mxGraphModel dx="2526" dy="1219" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="930" width="3212" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontStyle=1;fontSize=13;" value="Карта потока создания ценности AS-IS (Награды стр. 155 и Профконкурсы стр. 81)" vertex="1">
+          <mxGeometry height="930" width="30" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_etap" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="44" width="3182" x="190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_etap_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=9;fontStyle=1;" value="Этапы" vertex="1">
+          <mxGeometry height="44" width="30" x="190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_src" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="96" width="3182" x="190" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_src_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Входы" vertex="1">
+          <mxGeometry height="96" width="30" x="190" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_zav" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="130" width="3182" x="190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_zav_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Завод/СПО" vertex="1">
+          <mxGeometry height="130" width="30" x="190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sed" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="110" width="3182" x="190" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sed_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Канц./СЭД" vertex="1">
+          <mxGeometry height="110" width="30" x="190" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mpin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="145" width="3182" x="190" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mpin_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Отд. ПИ" vertex="1">
+          <mxGeometry height="145" width="30" x="190" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ruk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f8f8;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="95" width="3182" x="190" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ruk_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Рук-ль" vertex="1">
+          <mxGeometry height="95" width="30" x="190" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_jury" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="3182" x="190" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_jury_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Жюри/СУЗ" vertex="1">
+          <mxGeometry height="125" width="30" x="190" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ugs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="130" width="3182" x="190" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ugs_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="УпрГС ЛО" vertex="1">
+          <mxGeometry height="130" width="30" x="190" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_time" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="55" width="3182" x="190" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_time_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Время" vertex="1">
+          <mxGeometry height="55" width="30" x="190" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="et1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" value="Этап 1. Сбор бумаг на заводе" vertex="1">
+          <mxGeometry height="38" width="310" x="220" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="3–5 дн (завод)" vertex="1">
+          <mxGeometry height="43" width="310" x="220" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" value="Этап 2. Подача и СЭД ДЕЛО" vertex="1">
+          <mxGeometry height="38" width="300" x="534" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="1–2 дн | Тр: 10 мин" vertex="1">
+          <mxGeometry height="43" width="300" x="534" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" value="Этап 3. Ручная проверка и стаж" vertex="1">
+          <mxGeometry height="38" width="430" x="838" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et3" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="3–5 дн | Тр: 55 мин" vertex="1">
+          <mxGeometry height="43" width="430" x="838" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" value="Этап 4. Возвраты (брак 30–40%)" vertex="1">
+          <mxGeometry height="38" width="310" x="1272" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et4" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="+5–10 дн (возвраты)" vertex="1">
+          <mxGeometry height="43" width="310" x="1272" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" value="Этап 5. Вычитка и перепечатка" vertex="1">
+          <mxGeometry height="38" width="310" x="1586" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et5" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="2–3 дн | Тр: 45 мин" vertex="1">
+          <mxGeometry height="43" width="310" x="1586" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=1;" value="Этап 6. Развилка: Конкурс / Награда" vertex="1">
+          <mxGeometry height="38" width="440" x="1900" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et6" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="5–10 дн | Конкурс: 200 ч/г" vertex="1">
+          <mxGeometry height="43" width="440" x="1900" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=1;" value="Этап 7. Экспертиза УпрГосслужбы" vertex="1">
+          <mxGeometry height="38" width="390" x="2344" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et7" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="10–15 дн (УпрГС)" vertex="1">
+          <mxGeometry height="43" width="390" x="2344" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" value="Этап 8. Правовой акт / Приказ" vertex="1">
+          <mxGeometry height="38" width="300" x="2738" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et8" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="3–5 дн | Тр: 5 мин" vertex="1">
+          <mxGeometry height="43" width="300" x="2738" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="et9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" value="Этап 9. Выписка и локальный Excel" vertex="1">
+          <mxGeometry height="38" width="330" x="3042" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_et9" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="Тр: 17 мин | ИТОГО: 2,2 ч/пак (1135 ч/г), 30–45 дн" vertex="1">
+          <mxGeometry height="43" width="330" x="3042" y="941" as="geometry" />
+        </mxCell>
+        <mxCell id="a_src1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Ходатайство на награду (стр. 155)" vertex="1">
+          <mxGeometry height="24" width="250" x="250" y="109" as="geometry" />
+        </mxCell>
+        <mxCell id="a_src2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Заявка Лучший по профессии (стр. 81)" vertex="1">
+          <mxGeometry height="24" width="250" x="250" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="0_PbIeG8-HOFfftzcr6P-2" edge="1" parent="1" source="a_src3" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="a_t1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_src3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Бумажная копия трудовой и заслуги" vertex="1">
+          <mxGeometry height="24" width="250" x="250" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э1. Ручной сбор бумажного пакета, поиск бланков Word, сбор подписей на заводе" vertex="1">
+          <mxGeometry height="84" width="200" x="275" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э2. Курьерская доставка папки в МПИН / отправка скана письма" vertex="1">
+          <mxGeometry height="80" width="190" x="589" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э2. Регистрация письма в СЭД «ДЕЛО» (немашиночитаемый PDF без БД)" vertex="1">
+          <mxGeometry height="76" width="190" x="589" y="347" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э3. Сверка комплекта, квот завода и прошлых наград по разным Excel" vertex="1">
+          <mxGeometry height="92" width="175" x="863" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э3. Ручной подсчет общего и отраслевого стажа по страницам трудовой (~55 мин)" vertex="1">
+          <mxGeometry height="92" width="175" x="1068" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="a_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э4. Ошибки в квоте, бланке или стаже?" vertex="1">
+          <mxGeometry height="96" width="160" x="1347" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="a_err1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="Э4. Звонки кадровику, возврат и повторная досылка бумаг (30–40% заявок)" vertex="1">
+          <mxGeometry height="86" width="200" x="1327" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э5. Вычитка текста заслуг, ручная перепечатка представления / ведомостей (~45 мин)" vertex="1">
+          <mxGeometry height="92" width="200" x="1641" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="a_t7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э5. Визирование наградного представления / списков у руководства МПИН" vertex="1">
+          <mxGeometry height="66" width="200" x="1641" y="599" as="geometry" />
+        </mxCell>
+        <mxCell id="a_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э6. Поток?" vertex="1">
+          <mxGeometry height="84" width="125" x="1925" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Э6. Очно-практический этап конкурса, бумажные листы жюри и СУЗов" vertex="1">
+          <mxGeometry height="88" width="180" x="1896" y="698" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э6. Ручной свод баллов жюри в Excel и верстка протокола премии" vertex="1">
+          <mxGeometry height="88" width="180" x="2135" y="698" as="geometry" />
+        </mxCell>
+        <mxCell id="a_n1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э6. Передача бумажного представления и пакета в УпрГосслужбы ЛО" vertex="1">
+          <mxGeometry height="76" width="190" x="2120" y="347" as="geometry" />
+        </mxCell>
+        <mxCell id="a_u1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Э7. Проверка наградного листа и текста заслуг в УпрГосслужбы" vertex="1">
+          <mxGeometry height="86" width="175" x="2364" y="827" as="geometry" />
+        </mxCell>
+        <mxCell id="a_d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э7. Возврат УпрГС?" vertex="1">
+          <mxGeometry height="90" width="140" x="2569" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="a_err2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="Э7. Возврат из-за общих фраз в заслугах -&gt; переделка с заводом" vertex="1">
+          <mxGeometry height="86" width="175" x="2551.5" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="a_u2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Э8. Правовой акт Губернатора / Правительства ЛО о награждении" vertex="1">
+          <mxGeometry height="84" width="190" x="2793" y="828" as="geometry" />
+        </mxCell>
+        <mxCell id="a_r2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э8. Утверждение приказа о выплате премии победителям конкурса" vertex="1">
+          <mxGeometry height="66" width="190" x="2793" y="599" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Э9. Ручной набор выписки из акта, рассылка писем, запись в локальный Excel" vertex="1">
+          <mxGeometry height="92" width="210" x="3102" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;dashed=1;" value="Э9. Итог AS-IS: нет единой БД, нет сквозного рейтинга профессий, 935+200 ч/г рутины" vertex="1">
+          <mxGeometry height="84" width="210" x="3102" y="223" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_1_2" edge="1" parent="1" source="a_t1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_2_3" edge="1" parent="1" source="a_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_3_4" edge="1" parent="1" source="a_t3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_t4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_4_5" edge="1" parent="1" source="a_t4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_5_d1" edge="1" parent="1" source="a_t5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_d1_err" edge="1" parent="1" source="a_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="a_err1" value="да (брак)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_err_loop" edge="1" parent="1" source="a_err1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_t4" value="повторно">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea_d1_6" edge="1" parent="1" source="a_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t6" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_6_7" edge="1" parent="1" source="a_t6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_t7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_7_d2" edge="1" parent="1" source="a_t7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_d2_n1" edge="1" parent="1" source="a_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_n1" value="Награда (155)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_d2_c1" edge="1" parent="1" source="a_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a_c1" value="Конкурс (81)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_c1_c2" edge="1" parent="1" source="a_c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_n1_u1" edge="1" parent="1" source="a_n1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_u1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_u1_d3" edge="1" parent="1" source="a_u1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_d3_err2" edge="1" parent="1" source="a_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="a_err2" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_err2_back" edge="1" parent="1" source="a_err2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="a_err1" value="переделка">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2626" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea_d3_u2" edge="1" parent="1" source="a_d3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_u2" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_c2_r2" edge="1" parent="1" source="a_c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_u2_f1" edge="1" parent="1" source="a_u2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="a_f1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_r2_f1" edge="1" parent="1" source="a_r2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="a_f1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_f1_f2" edge="1" parent="1" source="a_f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="a_f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_leg_t" parent="1" style="text;html=1;align=left;fontStyle=1;fontSize=12;" value="Обозначения:" vertex="1">
+          <mxGeometry height="22" width="140" x="220" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" value="Бумага / Ручной труд" vertex="1">
+          <mxGeometry height="28" width="145" x="220" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="СЭД ДЕЛО (сканы)" vertex="1">
+          <mxGeometry height="28" width="130" x="379" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Очный этап / Поле" vertex="1">
+          <mxGeometry height="28" width="130" x="523" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Решение" vertex="1">
+          <mxGeometry height="38" width="105" x="667" y="1045" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Внешн. орган (УпрГС)" vertex="1">
+          <mxGeometry height="28" width="145" x="786" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="Потери / Возврат" vertex="1">
+          <mxGeometry height="28" width="135" x="945" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="a_leg_d" parent="1" style="text;html=1;align=left;fontSize=10;fontColor=#555555;" value="Завод/СПО — Кадровая служба завода, ИП или колледжа  |  Канц./СЭД — Делопроизводство (СЭД «ДЕЛО»)  |  Отд. ПИ — Отдел промышленности и инноваций МПИН  |  Рук-ль — Начальник отдела / Министр  |  Жюри/СУЗ — Конкурсная комиссия и эксперты СУЗов  |  УпрГС ЛО — Управление госслужбы и кадровой работы Правительства ЛО" vertex="1">
+          <mxGeometry height="22" width="2100" x="220" y="1091" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2. TO-BE (Единая ИС + Рейтинг + ИИ)" id="2ec8UsIIOREKXBx-6PyX">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="965" width="3342" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pool_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontStyle=1;fontSize=13;" value="Карта потока создания ценности TO-BE (Единая ИС + Рейтинг профессий + ИИ-агенты 1, 3, 4)" vertex="1">
+          <mxGeometry height="965" width="30" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_etap" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="44" width="3312" x="190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_etap_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=9;fontStyle=1;" value="Этапы" vertex="1">
+          <mxGeometry height="44" width="30" x="190" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_src" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="96" width="3312" x="190" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_src_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Входы" vertex="1">
+          <mxGeometry height="96" width="30" x="190" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_zav" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="3312" x="190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_zav_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Завод/СПО" vertex="1">
+          <mxGeometry height="125" width="30" x="190" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_is" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="145" width="3312" x="190" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_is_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Единая ИС" vertex="1">
+          <mxGeometry height="145" width="30" x="190" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ai" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f7f8;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="135" width="3312" x="190" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ai_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="ИИ (1,3,4)" vertex="1">
+          <mxGeometry height="135" width="30" x="190" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mpin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f8f8;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="3312" x="190" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mpin_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="МПИН ЛО" vertex="1">
+          <mxGeometry height="125" width="30" x="190" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_jury" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="115" width="3312" x="190" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_jury_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Жюри/СУЗ" vertex="1">
+          <mxGeometry height="115" width="30" x="190" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sed" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="125" width="3312" x="190" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sed_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="СЭД/УпрГС" vertex="1">
+          <mxGeometry height="125" width="30" x="190" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_time" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="55" width="3312" x="190" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_time_title" parent="1" style="text;html=1;align=center;verticalAlign=middle;horizontal=0;fontSize=10;fontStyle=1;" value="Время" vertex="1">
+          <mxGeometry height="55" width="30" x="190" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="tb1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" value="Этап 1. Вход и онлайн-подача" vertex="1">
+          <mxGeometry height="38" width="320" x="220" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="15 мин (онлайн завод)" vertex="1">
+          <mxGeometry height="43" width="320" x="220" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" value="Этап 2. Автоконтроль БД и квот" vertex="1">
+          <mxGeometry height="38" width="310" x="544" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="1 сек (авто БД) | Тр: 0" vertex="1">
+          <mxGeometry height="43" width="310" x="544" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Этап 3. ИИ-Агент 1 (стаж) и шлюз" vertex="1">
+          <mxGeometry height="38" width="430" x="858" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb3" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="10 сек (ИИ-1) | 0 возвратов" vertex="1">
+          <mxGeometry height="43" width="430" x="858" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Этап 4. ИИ-Агент 3 и верификация МПИН" vertex="1">
+          <mxGeometry height="38" width="340" x="1292" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb4" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="1–2 дн | Тр МПИН: 15 мин" vertex="1">
+          <mxGeometry height="43" width="340" x="1292" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" value="Этап 5. Конкурс и эл. оценка жюри" vertex="1">
+          <mxGeometry height="38" width="430" x="1636" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb5" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="Онлайн жюри | Автосвод: 1 мин" vertex="1">
+          <mxGeometry height="43" width="430" x="1636" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" value="Этап 6. Сквозной Рейтинг профессий" vertex="1">
+          <mxGeometry height="38" width="370" x="2070" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb6" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="Онлайн пересчет рейтинга" vertex="1">
+          <mxGeometry height="43" width="370" x="2070" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" value="Этап 7. Автопакет наград и шлюз СЭД" vertex="1">
+          <mxGeometry height="38" width="350" x="2444" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb7" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="5–7 дн | Тр МПИН: 3 мин" vertex="1">
+          <mxGeometry height="43" width="350" x="2444" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" value="Этап 8. Правовой акт и Реестр наград" vertex="1">
+          <mxGeometry height="38" width="340" x="2798" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb8" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="1 дн | Автовыписка: 0 мин" vertex="1">
+          <mxGeometry height="43" width="340" x="2798" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="tb9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Этап 9. Мониторинг SLA и ИИ-Агент 4" vertex="1">
+          <mxGeometry height="38" width="360" x="3142" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="tm_tb9" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" value="ИТОГО: ~18 мин/пак (экономия ~895 ч/г), 7–14 дн" vertex="1">
+          <mxGeometry height="43" width="360" x="3142" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="b_src1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Автоподтяжка завода по ИНН (ЕГРЮЛ)" vertex="1">
+          <mxGeometry height="24" width="260" x="250" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="b_src2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Паспорт специалиста из Единой БД (п.1.3)" vertex="1">
+          <mxGeometry height="24" width="260" x="250" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="b_src3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=10;" value="Э1. Скан трудовой книжки / файл СТД-СФР" vertex="1">
+          <mxGeometry height="24" width="260" x="250" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="b_t1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э1. Вход в ролевой кабинет (п.1.1), выбор потока (Награда / Конкурс) и веб-подача (п.2.1)" vertex="1">
+          <mxGeometry height="84" width="220" x="270" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="b_t2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э2. Автопроверка БД (без ИИ): поля, ПДн, годовая квота от штата завода, межмедальный срок (п.2.2, 3.1)" vertex="1">
+          <mxGeometry height="96" width="220" x="589" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ai1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Э3. [ИИ-Агент 1, п.5.1] OCR+LLM трудовой книжки: сверка ФИО и расчет общего/отраслевого стажа" vertex="1">
+          <mxGeometry height="92" width="195" x="878" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="b_d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э3. Умный шлюз (п.2.3): всё ОК?" vertex="1">
+          <mxGeometry height="96" width="155" x="1103" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="b_fix" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Э3. Подсветка недочетов кадровику на экране ДО отправки в МПИН" vertex="1">
+          <mxGeometry height="80" width="190" x="1078" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ai3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Э4. [ИИ-Агент 3, п.5.3] Сводное резюме кандидата (5–7 строк + светофор проверок)" vertex="1">
+          <mxGeometry height="88" width="230" x="1347" y="493" as="geometry" />
+        </mxCell>
+        <mxCell id="b_m1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э4. Экспертная верификация в МПИН в 1 клик по светофору и ссылкам на скан (~15 мин)" vertex="1">
+          <mxGeometry height="86" width="230" x="1347" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="b_d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=9;fontStyle=1;" value="Э5. Поток заявки?" vertex="1">
+          <mxGeometry height="90" width="145" x="1656" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="b_j1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Э5. Электронный оценочный лист жюри и экспертов СУЗов: теория + практика (п.4.2)" vertex="1">
+          <mxGeometry height="82" width="185" x="1661" y="746" as="geometry" />
+        </mxCell>
+        <mxCell id="b_j2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э5. Автоподсчет баллов, генерация протокола комиссии и ведомости на премию" vertex="1">
+          <mxGeometry height="92" width="190" x="1856" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="b_rt1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Э6. Автопересчет Сквозного рейтинга по каждой профессии: сварщик, ЧПУ, токарь и др. (п.4.3)" vertex="1">
+          <mxGeometry height="102" width="165" x="2090" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="b_rt2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э6. Автосвязка: Топ рейтинга / наставник -&gt; предзаполнение на награду в 1 клик (п.4.4)" vertex="1">
+          <mxGeometry height="86" width="165" x="2260" y="219" as="geometry" />
+        </mxCell>
+        <mxCell id="b_aw1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э7. Автосборка наградного листа, представления МПИН и XML/JSON карточки (п.3.3)" vertex="1">
+          <mxGeometry height="92" width="240" x="2499" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sed1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Э7. Пакетная выгрузка в СЭД «ДЕЛО» (п.6.3) и согласование в УпрГосслужбы без тех. брака" vertex="1">
+          <mxGeometry height="86" width="240" x="2499" y="864" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sed2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Э8. Подписание правового акта о награждении и фиксация реквизитов акта в Единой БД" vertex="1">
+          <mxGeometry height="86" width="230" x="2853" y="864" as="geometry" />
+        </mxCell>
+        <mxCell id="b_aw2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э8. Автовыписка заводу в кабинет (п.3.2) и запись в Цифровой реестр наград (п.3.4)" vertex="1">
+          <mxGeometry height="92" width="230" x="2853" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ai4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="Э9. [ИИ-Агент 4, п.5.4] Аналитика кадровых трендов, дефицитных профессий и заводов" vertex="1">
+          <mxGeometry height="88" width="250" x="3197" y="493" as="geometry" />
+        </mxCell>
+        <mxCell id="b_mon" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Э9. Панель SLA-мониторинга руководства МПИН (п.6.1–6.2) + индекс кадров для ЭКГ" vertex="1">
+          <mxGeometry height="86" width="250" x="3197" y="624" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_s1" edge="1" parent="1" source="b_src3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_1_2" edge="1" parent="1" source="b_t1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_2_ai1" edge="1" parent="1" source="b_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_ai1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_ai1_d1" edge="1" parent="1" source="b_ai1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b_d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_d1_fix" edge="1" parent="1" source="b_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b_fix" value="есть пробел">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_fix_t2" edge="1" parent="1" source="b_fix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_t2" value="правка черновика">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="699" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb_d1_ai3" edge="1" parent="1" source="b_d1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_ai3" value="чистый пакет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_ai3_m1" edge="1" parent="1" source="b_ai3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_m1_d2" edge="1" parent="1" source="b_m1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_d2_j1" edge="1" parent="1" source="b_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_j1" value="Конкурс (81)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_j1_j2" edge="1" parent="1" source="b_j1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b_j2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_j2_rt1" edge="1" parent="1" source="b_j2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_rt1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_rt1_rt2" edge="1" parent="1" source="b_rt1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="b_rt2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_rt2_aw1" edge="1" parent="1" source="b_rt2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#0e8088;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_aw1" value="в награду (1 клик)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_d2_aw1" edge="1" parent="1" source="b_d2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="b_aw1" value="Награда (155)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1728" y="337" />
+              <mxPoint x="2464" y="337" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb_aw1_sed1" edge="1" parent="1" source="b_aw1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_sed1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_sed1_sed2" edge="1" parent="1" source="b_sed1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_sed2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_sed2_aw2" edge="1" parent="1" source="b_sed2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_aw2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_aw2_rt1" edge="1" parent="1" source="b_aw2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#0e8088;fontSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="b_rt1" value="учет награды в БД">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2968" y="333" />
+              <mxPoint x="2172" y="333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eb_aw2_ai4" edge="1" parent="1" source="b_aw2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="b_ai4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb_ai4_mon" edge="1" parent="1" source="b_ai4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=9;" target="b_mon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_leg_t" parent="1" style="text;html=1;align=left;fontStyle=1;fontSize=12;" value="Обозначения:" vertex="1">
+          <mxGeometry height="22" width="140" x="220" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" value="Единая ИС и своя БД" vertex="1">
+          <mxGeometry height="28" width="145" x="220" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=10;fontStyle=1;" value="ИИ-Агенты (1, 3, 4)" vertex="1">
+          <mxGeometry height="28" width="145" x="379" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" value="Рейтинг профессий / Оценка" vertex="1">
+          <mxGeometry height="28" width="165" x="538" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" value="Шлюз СЭД ДЕЛО" vertex="1">
+          <mxGeometry height="28" width="125" x="717" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Шлюз / Решение" vertex="1">
+          <mxGeometry height="38" width="115" x="856" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="b_l6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" value="Правовой акт УпрГС" vertex="1">
+          <mxGeometry height="28" width="140" x="985" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="b_leg_d" parent="1" style="text;html=1;align=left;fontSize=10;fontColor=#555555;" value="Завод/СПО — Веб-кабинет предприятия или СПО  |  Единая ИС — Ядро БД PostgreSQL+S3 (квоты, шаблоны, Рейтинг профессий)  |  ИИ (1,3,4) — Агент 1 (OCR стажа), Агент 3 (Выжимка 5–7 строк), Агент 4 (Кадровая аналитика)  |  МПИН ЛО — Специалист и руководство МПИН  |  Жюри/СУЗ — Конкурсная комиссия  |  СЭД/УпрГС — Пакетный обмен СЭД «ДЕЛО» с УпрГосслужбы ЛО" vertex="1">
+          <mxGeometry height="22" width="2300" x="220" y="1126" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

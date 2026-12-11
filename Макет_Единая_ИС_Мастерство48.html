@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мастерство 48 — Единая ИС наград и профконкурсов МПИН Липецкой области</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-area">Перейти к рабочей области</a>
+
+  <!-- ======================================================================
+       ЭКРАН ВХОДА
+       ====================================================================== -->
+  <div id="screen-login" class="auth-shell" hidden>
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 5.4L20 8.2l-4.1 3.9 1.1 5.7L12 15l-5 2.8 1.1-5.7L4 8.2l5.6-.8L12 2z"/>
+          </svg>
+        </span>
+        <h1 style="margin:0;font-size:1.25rem;font-weight:700;color:var(--brand-700);">Мастерство 48 · МПИН ЛО</h1>
+      </div>
+      <p style="margin:0 0 18px;color:var(--fg-muted);font-size:0.875rem;">
+        Единая система профессиональных конкурсов, рейтингов и региональных наград
+      </p>
+
+      <form id="login-form" class="stack-md">
+        <div>
+          <label class="label" for="inp-login">Логин</label>
+          <input id="inp-login" class="input" type="text" autocomplete="username" placeholder="Введите логин" required>
+        </div>
+        <div>
+          <label class="label" for="inp-pass">Пароль</label>
+          <input id="inp-pass" class="input" type="password" autocomplete="current-password" placeholder="Введите пароль" required>
+        </div>
+        <div id="login-err" class="notice notice-err" hidden></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Войти в систему</button>
+      </form>
+
+      <p style="margin:14px 0 0;text-align:center;font-size:0.84375rem;color:var(--fg-secondary);">
+        Эксперт конкурсной комиссии?
+        <button type="button" id="go-register" class="link-btn" style="min-height:36px;padding:4px;">Запрос доступа в комиссию</button>
+      </p>
+
+      <div class="demo-accounts">
+        <div style="font-size:0.75rem;font-weight:600;color:var(--fg-secondary);margin-bottom:4px;">
+          Тестовые учётные записи:
+        </div>
+        <button type="button" class="demo-acc-btn" data-demo-login="minister">
+          <span><strong>minister</strong> / min123</span><span class="badge badge-neutral">Замминистра</span>
+        </button>
+        <button type="button" class="demo-acc-btn" data-demo-login="mpin">
+          <span><strong>mpin</strong> / mpin123</span><span class="badge badge-neutral">Специалист МПИН</span>
+        </button>
+        <button type="button" class="demo-acc-btn" data-demo-login="jury">
+          <span><strong>jury</strong> / jury123</span><span class="badge badge-neutral">Эксперт комиссии</span>
+        </button>
+        <button type="button" class="demo-acc-btn" data-demo-login="ugs">
+          <span><strong>ugs</strong> / ugs123</span><span class="badge badge-neutral">УпрГосслужбы ЛО</span>
+        </button>
+      </div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-card);text-align:center;">
+        <a href="Макет_Внешний_кабинет_Мастерство48.html" class="link-btn" style="min-height:36px;text-decoration:none;">Открыть внешний кабинет заявителя →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ЭКРАН РЕГИСТРАЦИИ КАБИНЕТА
+       ====================================================================== -->
+  <div id="screen-register" style="min-height:100vh;padding:32px 16px;" hidden>
+    <div style="max-width:760px;margin:0 auto;" class="stack-lg">
+      <div class="page-top">
+        <div>
+          <h1 class="page-h1">Заявка на подключение личного кабинета</h1>
+          <p class="page-sub">Для кадровых служб промышленных предприятий, колледжей СПО и экспертов конкурсных комиссий.</p>
+        </div>
+        <button type="button" id="back-to-login" class="btn btn-secondary">← На экран входа</button>
+      </div>
+
+      <form id="register-form" class="stack-lg">
+        <section class="card stack-md">
+          <h2 class="section-h2">Учётная запись</h2>
+          <div class="form-grid-2">
+            <div>
+              <label class="label" for="reg-login">Желаемый логин *</label>
+              <input id="reg-login" class="input" required placeholder="Например: hr_energia">
+            </div>
+            <div>
+              <label class="label" for="reg-role">Роль *</label>
+              <select id="reg-role" class="select">
+                <option value="HR_PLANT">Кадровая служба предприятия / СПО</option>
+                <option value="JURY">Член конкурсной комиссии / Эксперт СУЗа</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="card stack-md">
+          <h2 class="section-h2">Сведения о представителе и организации</h2>
+          <div class="form-grid-3">
+            <div><label class="label" for="reg-last">Фамилия *</label><input id="reg-last" class="input" required></div>
+            <div><label class="label" for="reg-first">Имя *</label><input id="reg-first" class="input" required></div>
+            <div><label class="label" for="reg-patr">Отчество</label><input id="reg-patr" class="input"></div>
+          </div>
+          <div class="form-grid-2">
+            <div><label class="label" for="reg-org">Предприятие / Учебное заведение *</label><input id="reg-org" class="input" required placeholder="АО «ЛМЗ „Свободный сокол“»"></div>
+            <div><label class="label" for="reg-pos">Должность *</label><input id="reg-pos" class="input" required placeholder="Начальник отдела кадров"></div>
+            <div><label class="label" for="reg-phone">Рабочий телефон</label><input id="reg-phone" class="input" type="tel"></div>
+            <div><label class="label" for="reg-email">Служебный E-mail</label><input id="reg-email" class="input" type="email"></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">Отправить заявку в МПИН</button>
+          </div>
+        </section>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       РАБОЧАЯ ОБОЛОЧКА СИСТЕМЫ
+       ====================================================================== -->
+  <div id="app-shell">
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="header-left">
+          <button type="button" id="brand-home" class="brand-title">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 5.4L20 8.2l-4.1 3.9 1.1 5.7L12 15l-5 2.8 1.1-5.7L4 8.2l5.6-.8L12 2z"/>
+              </svg>
+            </span>
+            <span>Мастерство 48</span>
+          </button>
+
+          <nav class="app-nav" aria-label="Разделы системы">
+            <button type="button" class="nav-item" data-nav="applications" aria-current="page">
+              Заявки
+              <span id="cnt-apps" class="nav-count tabular">2</span>
+            </button>
+            <button type="button" class="nav-item" data-nav="ratings">Рейтинг профессий</button>
+            <button type="button" id="nav-enterprises" class="nav-item" data-nav="enterprises">Предприятия</button>
+            <button type="button" class="nav-item" data-nav="monitoring">Мониторинг</button>
+            <button type="button" class="nav-item" data-nav="registry">
+              Реестр актов
+              <span id="cnt-reg" class="nav-count tabular">1</span>
+            </button>
+            <button type="button" id="nav-rights" class="nav-item" data-nav="rights">Права</button>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <div class="user-meta">
+            <div id="hdr-user-name" class="user-name">Заместитель министра ПИН ЛО</div>
+            <div id="hdr-user-role" class="user-role">Руководитель МПИН</div>
+          </div>
+          <button type="button" id="btn-logout" class="btn btn-secondary btn-logout">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-area" class="app-main">
+
+      <!-- ==================================================================
+           1. РЕЕСТР ЗАЯВОК И ПРЕДСТАВЛЕНИЙ
+           ================================================================== -->
+      <section data-page="applications" class="stack-lg">
+        <div class="page-top">
+          <div>
+            <h1 class="page-h1">Реестр заявок и представлений</h1>
+            <p class="page-sub">
+              Поступившие из личных кабинетов предприятий, колледжей СПО и участников представления на награды и конкурсные заявки
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <input id="flt-app-search" type="search" class="input input-search" placeholder="Поиск по номеру, ФИО, заводу…" aria-label="Поиск заявок">
+              <select id="flt-app-flow" class="select" style="max-width:230px;" aria-label="Фильтр по потоку">
+                <option value="">Все потоки</option>
+                <option value="AWARD">Региональные награды</option>
+                <option value="CONTEST">Конкурс «Лучший по профессии»</option>
+              </select>
+              <select id="flt-app-status" class="select" style="max-width:220px;" aria-label="Фильтр по статусу">
+                <option value="">Все статусы</option>
+                <option value="READY_MPIN">На проверке МПИН</option>
+                <option value="NEED_FIX">Требуется доработка</option>
+                <option value="JURY_SCORING">Оценка комиссии</option>
+                <option value="SENT_SED">Выгружено в СЭД «ДЕЛО»</option>
+                <option value="AWARD_DONE">Акт подписан</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Номер заявки</th>
+                  <th>Поток</th>
+                  <th>Специалист</th>
+                  <th>Предприятие и квота</th>
+                  <th>Вид награды / Номинация</th>
+                  <th>Стаж</th>
+                  <th class="text-center">Полнота</th>
+                  <th>Статус</th>
+                  <th class="text-right">Карточка</th>
+                </tr>
+              </thead>
+              <tbody id="apps-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="apps-empty" style="padding:36px 16px;text-align:center;color:var(--fg-muted);" hidden>
+            <p style="margin:0 0 12px;">Заявки по заданным условиям фильтрации не найдены.</p>
+            <button type="button" id="btn-reset-app-flt" class="btn btn-secondary">Сбросить фильтры</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           2. СВОДНАЯ КАРТОЧКА ЗАЯВКИ
+           ================================================================== -->
+      <section data-page="app-detail" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <button type="button" id="det-back-btn" class="back-crumb">← К реестру заявок</button>
+            <h1 id="det-h1" class="page-h1">Заявка REQ-2026-0418</h1>
+            <p id="det-meta" class="page-sub"></p>
+          </div>
+          <span id="det-status-badge" class="badge badge-warn">На проверке МПИН</span>
+        </div>
+
+        <!-- Секция 1: Предприятие и специалист -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-h2">Предприятие и специалист</h2>
+          </div>
+          <dl class="dl-grid">
+            <div><dt>Предприятие-заявитель</dt><dd id="det-ent-name"></dd></div>
+            <div><dt>Годовая наградная квота</dt><dd id="det-ent-quota" class="tabular"></dd></div>
+            <div><dt>Базовая профессия и разряд</dt><dd id="det-sp-prof"></dd></div>
+            <div><dt>Сквозной рейтинг по профессии</dt><dd id="det-sp-rating" class="tabular"></dd></div>
+            <div><dt>Межмедальный интервал</dt><dd id="det-sp-interval"></dd></div>
+            <div><dt>Адрес и отрасль ОКВЭД</dt><dd id="det-ent-addr"></dd></div>
+          </dl>
+        </section>
+
+        <!-- Секция 2: Параметры представления -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="section-h2">Параметры представления и заслуги</h2>
+            <button type="button" id="btn-edit-app-meta" class="btn btn-secondary">Редактировать</button>
+          </div>
+
+          <dl id="det-meta-view" class="dl-grid">
+            <div><dt>Вид награды / Номинация конкурса</dt><dd id="det-v-award"></dd></div>
+            <div><dt>Реквизиты письма-ходатайства / заявки</dt><dd id="det-v-pet"></dd></div>
+            <div class="col-span-2"><dt>Нормативное требование к стажу</dt><dd id="det-v-norm" class="tabular"></dd></div>
+            <div class="col-span-2"><dt>Производственные показатели, рацпредложения и наставничество (за 3 года)</dt><dd id="det-v-merits"></dd></div>
+          </dl>
+
+          <div id="det-meta-edit" class="stack-md" hidden>
+            <div class="form-grid-2">
+              <div>
+                <label class="label" for="inp-e-award">Вид награды / Номинация</label>
+                <input id="inp-e-award" class="input" type="text">
+              </div>
+              <div>
+                <label class="label" for="inp-e-pet">Реквизиты ходатайства завода</label>
+                <input id="inp-e-pet" class="input" type="text">
+              </div>
+              <div>
+                <label class="label" for="inp-e-norm">Норматив отраслевого стажа, лет</label>
+                <input id="inp-e-norm" class="input tabular" type="number" min="0" max="50">
+              </div>
+              <div class="col-span-2">
+                <label class="label" for="inp-e-merits">Производственные показатели за 3 года</label>
+                <textarea id="inp-e-merits" class="textarea"></textarea>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" id="btn-cancel-app-meta" class="btn btn-secondary">Отмена</button>
+              <button type="button" id="btn-save-app-meta" class="btn btn-primary">Сохранить</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Секция 3: Досье кандидата (стаж, оценки, кликабельные документы + кнопка +) -->
+        <section class="card stack-lg">
+          <h2 class="section-h2">Сводка досье</h2>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+              <h3 class="section-h3" style="margin:0;">1.1 Трудовой стаж</h3>
+              <button type="button" id="btn-open-form-tenure" class="link-btn" style="min-height:32px;padding:2px 6px;">Изменить записи</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>№</th>
+                    <th>Период работы</th>
+                    <th>Предприятие и цех</th>
+                    <th>Должность / разряд</th>
+                    <th>Вид стажа</th>
+                    <th class="text-right">Лет</th>
+                    <th>Основание</th>
+                  </tr>
+                </thead>
+                <tbody id="prev-tenure-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+              <h3 class="section-h3" style="margin:0;">1.2 Оценки конкурсной комиссии</h3>
+              <button type="button" id="btn-open-form-jury" class="link-btn" style="min-height:32px;padding:2px 6px;">Оценочный лист</button>
+            </div>
+            <p id="prev-jury-empty" style="margin:0;font-style:italic;color:var(--fg-muted);" hidden>
+              Конкурсные оценки по данной карточке не вносились.
+            </p>
+            <div id="prev-jury-wrap" class="table-scroll">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>№</th>
+                    <th>Этап / критерий оценки</th>
+                    <th>Эксперт комиссии / СУЗа</th>
+                    <th class="text-right">Вес</th>
+                    <th class="text-right">Фактический балл</th>
+                  </tr>
+                </thead>
+                <tbody id="prev-jury-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+              <h3 class="section-h3" style="margin:0;">1.3 Приложенные документы</h3>
+              <label for="inp-attach-doc" class="btn-plus-icon" title="Добавить документ" aria-label="Добавить документ">+</label>
+              <input id="inp-attach-doc" type="file" multiple hidden>
+            </div>
+            <div id="det-files-list" class="stack-md"></div>
+          </div>
+        </section>
+
+        <!-- Секция 4: Сводное резюме по кандидату -->
+        <section class="card stack-md">
+          <div class="card-head" style="margin-bottom:0;">
+            <h2 class="section-h2">Краткое заключение по кандидату</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-regen-brief" class="btn btn-secondary">Обновить</button>
+              <button type="button" id="btn-save-brief" class="btn btn-secondary">Сохранить</button>
+            </div>
+          </div>
+          <textarea id="txt-ai-brief" class="textarea" rows="6" aria-label="Краткое заключение по кандидату"></textarea>
+        </section>
+
+        <!-- Секция 5: Лаконичный блок решения и выгрузки -->
+        <section class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <h2 class="section-h2">Решение</h2>
+            <span id="det-export-check" class="badge badge-ok">Готово к выгрузке</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;">
+            <button type="button" id="btn-send-to-mpin" class="btn btn-primary" hidden>Отправить в МПИН</button>
+            <button type="button" id="btn-return-rework" class="btn btn-secondary">На доработку</button>
+            <button type="button" id="btn-export-sed" class="btn btn-primary">Выгрузить в СЭД «ДЕЛО»</button>
+            <button type="button" id="btn-sign-act" class="btn btn-primary" hidden>Внести акт в реестр</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           3. ВЛОЖЕННЫЕ ТАБЛИЧНЫЕ ФОРМЫ (стаж / оценочный лист)
+           ================================================================== -->
+      <section data-page="app-form" class="stack-lg" hidden>
+        <div>
+          <button type="button" id="subform-back" class="back-crumb">← К карточке заявки</button>
+          <h1 id="subform-h1" class="page-h1">Трудовой стаж кандидата</h1>
+          <p id="subform-sub" class="page-sub"></p>
+        </div>
+
+        <!-- Подформа А: Периоды трудовой деятельности -->
+        <div id="subform-tenure-box" class="stack-lg">
+          <section class="card stack-md">
+            <h2 class="section-h2">Периоды трудовой деятельности</h2>
+            <div class="table-scroll">
+              <table class="data compact">
+                <thead>
+                  <tr>
+                    <th style="width:44px;">№</th>
+                    <th style="min-width:150px;">Период</th>
+                    <th style="min-width:220px;">Организация и цех</th>
+                    <th style="min-width:200px;">Должность и разряд</th>
+                    <th style="min-width:190px;">Вид стажа</th>
+                    <th style="width:105px;" class="text-right">Лет</th>
+                    <th style="width:120px;">Основание</th>
+                    <th style="width:48px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="form-tenure-tbody"></tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+              <button type="button" id="btn-add-tenure-row" class="btn btn-secondary">+ Добавить запись</button>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+                <span id="tenure-live-total" class="tabular" style="font-size:0.84375rem;"></span>
+                <span class="saved-ts" style="font-size:0.75rem;color:var(--ok-fg);font-weight:600;"></span>
+                <button type="button" class="btn btn-primary" data-save-subform>Сохранить</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Подформа Б: Электронный оценочный лист жюри -->
+        <div id="subform-jury-box" class="stack-lg" hidden>
+          <section class="card stack-md">
+            <h2 class="section-h2">Ведомость оценок конкурсной комиссии</h2>
+            <div class="table-scroll">
+              <table class="data compact">
+                <thead>
+                  <tr>
+                    <th style="width:44px;">№</th>
+                    <th style="min-width:240px;">Этап / испытание</th>
+                    <th style="min-width:200px;">Член комиссии / СУЗ</th>
+                    <th style="width:105px;" class="text-right">Макс. балл</th>
+                    <th style="width:105px;" class="text-right">Вес этапа</th>
+                    <th style="width:120px;" class="text-right">Факт балл</th>
+                    <th style="width:48px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="form-jury-tbody"></tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+              <button type="button" id="btn-add-jury-row" class="btn btn-secondary">+ Добавить этап</button>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+                <span id="jury-live-total" class="tabular" style="font-size:0.84375rem;"></span>
+                <span class="saved-ts" style="font-size:0.75rem;color:var(--ok-fg);font-weight:600;"></span>
+                <button type="button" class="btn btn-primary" data-save-subform>Сохранить протокол</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           4. СКВОЗНОЙ РЕЙТИНГ СПЕЦИАЛИСТОВ ПО КАЖДОЙ ПРОФЕССИИ
+           ================================================================== -->
+      <section data-page="ratings" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <h1 class="page-h1">Сквозной рейтинг по каждой профессии</h1>
+            <p class="page-sub">
+              Итоговый балл формируется из результатов профконкурсов (80%), отраслевого стажа (10%) и наставничества (10%).
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar-row">
+            <h2 class="section-h2">
+              Ранжированный список специалистов
+              <span id="rating-count-lbl" style="font-weight:400;color:var(--fg-muted);">(5)</span>
+            </h2>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <label for="flt-rating-prof" style="font-size:0.84375rem;color:var(--fg-secondary);font-weight:600;">Профессия:</label>
+              <select id="flt-rating-prof" class="select" style="width:260px;">
+                <option value="">Все рабочие профессии</option>
+                <option value="Операторы станков с ЧПУ">Операторы станков с ЧПУ</option>
+                <option value="Электрогазосварщики">Электрогазосварщики</option>
+                <option value="Токари-универсалы">Токари-универсалы</option>
+                <option value="Электромонтеры">Электромонтеры</option>
+                <option value="Слесари КИПиА">Слесари КИПиА</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th class="text-center">Место</th>
+                  <th>Специалист</th>
+                  <th>Предприятие</th>
+                  <th>Профессия</th>
+                  <th class="text-right">Конкурс (Т/П)</th>
+                  <th class="text-right">Стаж отрасли</th>
+                  <th class="text-right">Ученики</th>
+                  <th class="text-right">Индекс (100)</th>
+                  <th>Рекомендация</th>
+                  <th class="text-right">Действие</th>
+                </tr>
+              </thead>
+              <tbody id="ratings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           5. СПРАВОЧНИК ПРЕДПРИЯТИЙ И КВОТ
+           ================================================================== -->
+      <section data-page="enterprises" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <h1 class="page-h1">Промышленные предприятия и квоты</h1>
+            <p class="page-sub">Карточки предприятий Липецкой области, штатная численность и расчёт годовых лимитов наград.</p>
+          </div>
+          <button type="button" id="btn-show-add-ent" class="btn btn-primary">+ Добавить предприятие</button>
+        </div>
+
+        <section class="card stack-md">
+          <h2 class="section-h2">Импорт реестра предприятий CSV / XLSX</h2>
+          <p style="margin:0;color:var(--fg-muted);">
+            Скачайте типовой шаблон с колонками ИНН, ОКВЭД и штатной численности для пакетной загрузки.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" id="btn-dl-ent-tpl" class="btn btn-secondary">Скачать шаблон CSV</button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              Выбрать файл CSV / XLSX
+              <input id="inp-import-ent" type="file" accept=".csv,.xlsx,.xls" hidden>
+            </label>
+          </div>
+          <div id="ent-import-msg" class="notice notice-ok" hidden></div>
+        </section>
+
+        <div id="ent-form-card" class="card stack-md" hidden>
+          <form id="ent-form" class="stack-md">
+            <h2 id="ent-form-title" class="section-h2">Новое предприятие</h2>
+            <div class="form-grid-2">
+              <div>
+                <label class="label" for="inp-ent-orgform">Организационно-правовая форма</label>
+                <select id="inp-ent-orgform" class="select">
+                  <option value="ПАО">ПАО</option><option value="АО">АО</option><option value="ООО">ООО</option><option value="ГУП">ГУП</option><option value="ИП">ИП</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="inp-ent-inn">ИНН *</label>
+                <input id="inp-ent-inn" class="input tabular" required placeholder="4823006703">
+              </div>
+              <div class="col-span-2">
+                <label class="label" for="inp-ent-name">Полное наименование предприятия *</label>
+                <input id="inp-ent-name" class="input" required>
+              </div>
+              <div>
+                <label class="label" for="inp-ent-okved">Отрасль ОКВЭД</label>
+                <input id="inp-ent-okved" class="input" placeholder="24.10 Металлургия">
+              </div>
+              <div>
+                <label class="label" for="inp-ent-addr">Адрес площадки / ОЭЗ</label>
+                <input id="inp-ent-addr" class="input">
+              </div>
+              <div>
+                <label class="label" for="inp-ent-staff">Штатная численность, чел. *</label>
+                <input id="inp-ent-staff" type="number" min="1" class="input tabular" required>
+              </div>
+              <div>
+                <label class="label" for="inp-ent-quota">Годовая квота наград</label>
+                <input id="inp-ent-quota" type="number" min="1" class="input tabular">
+              </div>
+              <div class="col-span-2">
+                <label class="label" for="inp-ent-contact">Ответственный сотрудник кадровой службы</label>
+                <input id="inp-ent-contact" class="input">
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" id="btn-cancel-ent" class="btn btn-secondary">Отмена</button>
+              <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="section-h2">
+              Список предприятий
+              <span id="ent-count-lbl" style="font-weight:400;color:var(--fg-muted);">(4)</span>
+            </h2>
+          </div>
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Предприятие</th>
+                  <th>ИНН</th>
+                  <th>Отрасль ОКВЭД</th>
+                  <th class="text-right">Штат, чел.</th>
+                  <th class="text-center">Исп. / Лимит</th>
+                  <th class="text-center">Квота</th>
+                  <th>Контакт ОК</th>
+                  <th class="text-right"></th>
+                </tr>
+              </thead>
+              <tbody id="ent-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           6. МОНИТОРИНГ ПРОЦЕССА И КАДРОВАЯ АНАЛИТИКА
+           ================================================================== -->
+      <section data-page="monitoring" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <h1 class="page-h1">Мониторинг процесса и кадровая аналитика</h1>
+            <p class="page-sub">Контроль сроков рассмотрения заявок и аналитика кадрового резерва промышленных предприятий.</p>
+          </div>
+        </div>
+
+        <div class="form-grid-2 tabular">
+          <div class="card">
+            <div style="font-size:0.8125rem;color:var(--fg-muted);">Средний цикл согласования</div>
+            <div style="font-size:1.625rem;font-weight:700;margin:4px 0;">8,4 дня</div>
+            <div style="font-size:0.75rem;color:var(--fg-muted);">Регламентный срок — до 14 дней</div>
+          </div>
+          <div class="card">
+            <div style="font-size:0.8125rem;color:var(--fg-muted);">Пакетов за годовой цикл</div>
+            <div id="kpi-total-apps" style="font-size:1.625rem;font-weight:700;margin:4px 0;">425</div>
+            <div style="font-size:0.75rem;color:var(--fg-muted);">46 промпредприятий и 9 колледжей СПО</div>
+          </div>
+        </div>
+
+        <section class="card stack-md">
+          <div class="card-head" style="margin-bottom:0;">
+            <h2 class="section-h2">Управленческая сводка кадровых трендов</h2>
+            <button type="button" id="btn-run-ai4" class="btn btn-secondary">Обновить срез</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Направление анализа</th>
+                  <th>Выявленный факт</th>
+                  <th>Рекомендуемое управленческое действие</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Дефицит молодых кадров</strong></td>
+                  <td>В группе «Токари-универсалы и фрезеровщики» 68% мастеров рейтинга старше 48 лет (средний возраст 51,2 г.).</td>
+                  <td>Выделить целевую юниорскую квоту для студентов СПО в весеннем цикле конкурса «Лучший по профессии».</td>
+                </tr>
+                <tr>
+                  <td><strong>Резерв знака «Почётный наставник»</strong></td>
+                  <td>Выявлены 11 специалистов ОЭЗ «Липецк» и г. Ельца со стажем свыше 15 лет и ≥ 5 учениками без региональных наград.</td>
+                  <td>Направить уведомления-рекомендации в личные кабинеты кадровых служб соответствующих предприятий.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================================================================
+           7. ЦИФРОВОЙ РЕЕСТР АКТОВ И ЗАЯВКИ НА КАБИНЕТЫ
+           ================================================================== -->
+      <section data-page="registry" class="stack-lg" hidden>
+        <div class="page-top">
+          <div>
+            <h1 class="page-h1">Цифровой реестр награждённых и подключение кабинетов</h1>
+            <p class="page-sub">Архив подписанных правовых актов с формированием выписок и модерация заявок представителей предприятий.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar-row">
+            <h2 class="section-h2">Реестр выданных региональных наград</h2>
+            <input id="flt-act-search" type="search" class="input input-search" placeholder="Поиск по ФИО, заводу или номеру акта…" aria-label="Поиск в реестре наград">
+          </div>
+          <div class="table-scroll">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Рег. №</th>
+                  <th>ФИО награждённого</th>
+                  <th>Предприятие</th>
+                  <th>Профессия</th>
+                  <th>Вид награды / поощрения</th>
+                  <th>Правовой акт</th>
+                  <th class="text-right">Выписка</th>
+                </tr>
+              </thead>
+              <tbody id="acts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="accounts-section" class="stack-md">
+          <h2 class="section-h2">Заявки на подключение личных кабинетов</h2>
+          <div id="accounts-list" class="stack-md"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           8. МАТРИЦА ПРАВ ПОЛЬЗОВАТЕЛЕЛЕЙ
+           ================================================================== -->
+      <section data-page="rights" class="stack-lg" hidden>
+        <div>
+          <h1 class="page-h1">Права пользователей и ролей</h1>
+          <p class="page-sub">Управление доступом к подаче заявок, проверке документов, оценочным листам комиссии и выгрузке в СЭД «ДЕЛО».</p>
+        </div>
+        <div class="card table-scroll">
+          <table class="data">
+            <thead>
+              <tr id="rights-thead-tr"></tr>
+            </thead>
+            <tbody id="rights-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       МОДАЛЬНОЕ ОКНО: ПРОСМОТР ПРИЛОЖЕННОГО ДОКУМЕНТА (клик из п. 1.3)
+       ====================================================================== -->
+  <div id="modal-doc" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="doc-mdl-title" hidden>
+    <div class="modal-box stack-md">
+      <div class="card-head" style="margin-bottom:0;">
+        <div>
+          <h2 id="doc-mdl-title" class="section-h2">Документ</h2>
+          <div id="doc-mdl-kind" style="font-size:0.75rem;color:var(--fg-muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="btn btn-secondary" data-close-doc>Закрыть</button>
+      </div>
+      <div id="doc-mdl-body" style="padding:16px;border:1px solid var(--border-table);border-radius:var(--radius-md);background:var(--bg-subtle);font-size:0.84375rem;line-height:1.55;white-space:pre-wrap;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="btn-dl-doc-modal" class="btn btn-primary">Скачать копию</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ВИДЖЕТ ОБРАТНОЙ СВЯЗИ (спокойная монохромная иконка)
+       ====================================================================== -->
+  <button type="button" id="complaint-fab" class="complaint-fab" title="Сообщить о проблеме в техподдержку">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>Сообщить о проблеме</span>
+  </button>
+
+  <div id="complaint-popover" class="complaint-popover" role="dialog" aria-labelledby="cmp-title" hidden>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <h3 id="cmp-title" style="margin:0;font-size:0.9375rem;font-weight:700;">Сообщить о проблеме</h3>
+      <button type="button" id="cmp-close" class="link-btn" style="min-height:36px;" aria-label="Закрыть окно обращения">✕</button>
+    </div>
+    <div id="cmp-sent" class="notice notice-ok" hidden>
+      Обращение зарегистрировано и направлено в службу поддержки.
+    </div>
+    <form id="cmp-form" class="stack-md">
+      <div>
+        <label class="label" for="cmp-text">Описание ситуации</label>
+        <textarea id="cmp-text" class="textarea" placeholder="На какой карточке возник вопрос, что ожидали увидеть…"></textarea>
+      </div>
+      <div>
+        <label class="label" for="cmp-contact">Контакт для ответа (телефон / e-mail)</label>
+        <input id="cmp-contact" class="input" type="text" placeholder="+7 (4742) …">
+      </div>
+      <div id="cmp-err" style="font-size:0.75rem;color:var(--danger-fg);"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Отправить</button>
+    </form>
+  </div>
+
+  <!-- Живые уведомления -->
+  <div id="toast-box" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
