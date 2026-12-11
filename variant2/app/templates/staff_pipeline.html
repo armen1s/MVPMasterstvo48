@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Поток заявок — Мастерство 48{% endblock %}
+{% block body %}
+<div class="wrap section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Внутренний контур</div>
+      <h2 style="margin:0">Поток заявок</h2>
+      <p>Все представления и конкурсные заявки в одном рабочем потоке.</p>
+    </div>
+    <form method="get" action="/staff" style="display:flex;gap:8px;flex-wrap:wrap">
+      <select name="flow" style="width:auto">
+        <option value="">Все потоки</option>
+        <option value="AWARD" {% if flow=='AWARD' %}selected{% endif %}>Награды</option>
+        <option value="CONTEST" {% if flow=='CONTEST' %}selected{% endif %}>Конкурсы</option>
+      </select>
+      <button class="btn btn-sm" type="submit">Фильтр</button>
+    </form>
+  </div>
+
+  <div class="pipeline">
+    {% for key, title in cols %}
+    <div class="pipe-col">
+      <div class="pipe-head"><span>{{ title }}</span><span class="muted">{{ groups[key]|length }}</span></div>
+      <div class="pipe-body">
+        {% for item in groups[key] %}
+        {% set c = item.case %}
+        <a class="pipe-card" href="/staff/cases/{{ c.id }}" style="display:block;color:inherit;text-decoration:none">
+          <strong>{{ c.public_no }}</strong>
+          <div>{{ item.sp.full_name if item.sp else '—' }}</div>
+          <div class="muted" style="margin-top:4px">{{ item.org.name if item.org else '' }}</div>
+          <div style="margin-top:8px"><span class="badge {{ STATUS_BADGE.get(c.status,'') }}">{{ status_label(c.status) }}</span></div>
+        </a>
+        {% else %}
+        <div class="muted" style="font-size:12px;padding:6px">Нет заявок</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if extra %}
+  <div style="margin-top:20px" class="panel">
+    <div class="panel-body">
+      <h3 class="panel-title">Возвраты / черновики / отклонённые</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Номер</th><th>Кандидат</th><th>Организация</th><th>Статус</th><th></th></tr></thead>
+          <tbody>
+            {% for item in extra %}
+            <tr>
+              <td><strong>{{ item.case.public_no }}</strong></td>
+              <td>{{ item.sp.full_name if item.sp else '—' }}</td>
+              <td>{{ item.org.name if item.org else '—' }}</td>
+              <td><span class="badge {{ STATUS_BADGE.get(item.case.status,'') }}">{{ status_label(item.case.status) }}</span></td>
+              <td><a class="btn btn-sm" href="/staff/cases/{{ item.case.id }}">Открыть</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

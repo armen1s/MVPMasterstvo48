@@ -1,0 +1,17 @@
+/* SPA-specific helpers */
+html, body, #root { min-height: 100%; }
+.page-loading { padding: 48px 16px; text-align: center; color: var(--fg-muted); }
+.muted { color: var(--fg-muted); }
+.table-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.kpi-card { padding: 16px; }
+.kpi-value { font-size: 1.6rem; font-weight: 700; color: var(--fg-primary); margin-top: 4px; }
+.kpi-label { font-size: 0.8125rem; color: var(--fg-muted); }
+.inline-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+.pill { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--bg-subtle); color:var(--fg-secondary); font-size:0.75rem; }
+.section-gap { margin-top: 16px; }
+.toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.toolbar-spacer { flex:1; }
+.notice { white-space: pre-wrap; }
+@media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } }
