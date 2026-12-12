@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../app/auth';
-import { get, post, upload } from '../../shared/lib/api';
+import { downloadFile, get, openFile, post, postDownload, upload } from '../../shared/lib/api';
 
 type AppRow = {
   id: number;
@@ -67,23 +67,13 @@ export function CabinetApp() {
 
             <nav className="app-nav" aria-label="Разделы личного кабинета">
               <Link to="/" className="nav-item" style={{ textDecoration: 'none' }}>← Портал</Link>
-              <NavLink to="/cabinet" end className={({ isActive }) => `nav-item${isActive ? '' : ''}`} style={({ isActive }) => isActive ? { textDecoration: 'none' } : { textDecoration: 'none' }}>
-                {({ isActive }) => (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined }}>
-                    Мои заявки
-                    <span className="nav-count tabular">{counts.apps}</span>
-                  </span>
-                )}
+              <NavLink to="/cabinet" end className="nav-item" style={{ textDecoration: 'none' }}>
+                Мои заявки
+                <span className="nav-count tabular">{counts.apps}</span>
               </NavLink>
-              <NavLink to="/cabinet/new" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>
-                Подать заявку
-              </NavLink>
-              <NavLink to="/cabinet/profile" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>
-                Организация и квота
-              </NavLink>
-              <NavLink to="/cabinet/rating" className="nav-item" style={({ isActive }) => ({ textDecoration: 'none', fontWeight: isActive ? 600 : 500, color: isActive ? 'var(--brand-700)' : undefined })}>
-                Рейтинг профессий
-              </NavLink>
+              <NavLink to="/cabinet/new" className="nav-item" style={{ textDecoration: 'none' }}>Подать заявку</NavLink>
+              <NavLink to="/cabinet/profile" className="nav-item" style={{ textDecoration: 'none' }}>Организация и квота</NavLink>
+              <NavLink to="/cabinet/rating" className="nav-item" style={{ textDecoration: 'none' }}>Рейтинг профессий</NavLink>
             </nav>
           </div>
 
@@ -239,6 +229,7 @@ function MyApplications({ onCount }: { onCount: (n: number) => void }) {
 
 function NewApplication() {
   const nav = useNavigate();
+  const [searchParams] = useSearchParams();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [precheck, setPrecheck] = useState<any>(null);
@@ -267,7 +258,31 @@ function NewApplication() {
     ],
   });
 
-  useEffect(() => { void get<any[]>('/api/cabinet/specialists').then(setSpecialists).catch(() => {}); }, []);
+  useEffect(() => {
+    void get<any[]>('/api/cabinet/specialists')
+      .then((rows) => {
+        setSpecialists(rows);
+        const wanted = searchParams.get('specialist_id');
+        if (wanted) {
+          const sp = rows.find((s) => String(s.id) === String(wanted));
+          if (sp) {
+            setForm((p: any) => ({
+              ...p,
+              specialist_id: String(sp.id),
+              full_name: sp.full_name || '',
+              birth_date: sp.birth_date || '',
+              profession: sp.profession || '',
+              qualification_grade: sp.qualification_grade ?? '',
+              position_title: sp.position_title || '',
+              is_mentor: !!sp.is_mentor,
+              apprentices_count: sp.apprentices_count || 0,
+              last_award_year: sp.last_award_year || '',
+            }));
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   function set(key: string, value: any) { setForm((p: any) => ({ ...p, [key]: value })); }
   function setTenure(i: number, key: string, value: any) {
@@ -536,8 +551,9 @@ function NewApplication() {
             <span className="badge badge-neutral">Черновик сохраняется в кабинете</span>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginLeft: 'auto' }}>
+            <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void postDownload('/api/cabinet/applications/preview-pdf', payload(), 'predstavlenie-predprosmotr.pdf').catch((e) => setError(e instanceof Error ? e.message : 'Ошибка формирования PDF'))}>Скачать PDF</button>
             <button type="button" className="btn btn-secondary" disabled={busy} onClick={saveDraft}>Сохранить черновик</button>
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={submitNow}>Проверить и отправить в МПИН</button>
+            <button type="button" className="btn btn-primary" disabled={busy} onClick={submitNow}>{busy ? 'Отправка…' : 'Отправить в МПИН'}</button>
           </div>
         </section>
       </div>
@@ -597,27 +613,16 @@ function ApplicationDetail() {
     } finally { setBusy(''); }
   }
 
-  function downloadExtract() {
+  async function downloadExtract() {
     if (!app) return;
-    const lines = [
-      `Выписка по заявке ${app.public_number}`,
-      `Статус: ${app.status_label}`,
-      `Организация: ${app.enterprise_name || ''}`,
-      `Специалист: ${app.specialist_name || ''}`,
-      `Профессия/разряд: ${app.profession_title || ''} ${app.qualification_grade || ''}`.trim(),
-      `Основание: ${app.award_type_label || app.contest_nomination_title || ''}`,
-      `Отраслевой стаж: ${app.tenure_summary_years != null ? `${app.tenure_summary_years} лет` : '—'}`,
-      `Реквизиты: ${app.petition_number || ''} от ${formatDateRu(app.petition_date)}`,
-      '',
-      'Сформировано в системе «Мастерство 48».',
-    ];
-    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${app.public_number}-выписка.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+    setBusy('extract'); setError('');
+    try {
+      await downloadFile(`/api/cabinet/applications/${app.id}/extract`, `${app.public_number}-vypiska.pdf`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Не удалось сформировать выписку');
+    } finally {
+      setBusy('');
+    }
   }
 
   if (!app && !error) return <div className="page-loading">Загрузка…</div>;
@@ -738,9 +743,12 @@ function ApplicationDetail() {
               <div key={f.id} className="upload-slot">
                 <div className="upload-slot-info">
                   <div style={{ fontWeight: 600 }}>{f.original_name}</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{f.doc_type_label || f.doc_type || 'Документ'}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{f.doc_type_label || f.doc_type || 'Документ'} · {formatDateRu(f.created_at)}</div>
                 </div>
-                <span className="badge badge-neutral">{formatDateRu(f.created_at)}</span>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button type="button" className="link-btn" onClick={() => void openFile(`/api/cabinet/files/${f.id}`)}>Открыть</button>
+                  <button type="button" className="link-btn" onClick={() => void downloadFile(`/api/cabinet/files/${f.id}`, f.original_name)}>Скачать</button>
+                </div>
               </div>
             ))}
           </div>
@@ -759,7 +767,10 @@ function ApplicationDetail() {
           {canSubmit && <button type="button" className="btn btn-secondary" disabled={busy === 'check'} onClick={runPrecheck}>{busy === 'check' ? 'Проверка…' : 'Проверить комплект'}</button>}
           {canSubmit && <button type="button" className="btn btn-primary" disabled={busy === 'submit'} onClick={submit}>{busy === 'submit' ? 'Отправка…' : 'Отправить в МПИН'}</button>}
           {(app.status === 'REGISTERED' || app.status === 'ACT_SIGNED' || app.status === 'APPROVED_FOR_SED' || app.status === 'SENT_TO_SED') && (
-            <button type="button" className="btn btn-primary" onClick={downloadExtract}>Скачать выписку ↓</button>
+            <>
+              <button type="button" className="btn btn-secondary" disabled={busy === 'extract'} onClick={() => void openFile(`/api/cabinet/applications/${app.id}/extract`)}>Просмотреть выписку</button>
+              <button type="button" className="btn btn-primary" disabled={busy === 'extract'} onClick={() => void downloadExtract()}>{busy === 'extract' ? 'Формирование…' : 'Скачать выписку (PDF)'}</button>
+            </>
           )}
         </div>
       </section>
@@ -848,7 +859,7 @@ function ProfilePage() {
                   <td className="text-right tabular">{s.industry_tenure_years != null ? `${Number(s.industry_tenure_years).toFixed(2)} лет` : '—'}</td>
                   <td className="text-right tabular">{s.apprentices_count ?? 0}</td>
                   <td>{s.last_award_year ? `${s.last_award_year} г.` : '—'}</td>
-                  <td className="text-right"><Link to="/cabinet/new" className="link-btn">Подача</Link></td>
+                  <td className="text-right"><Link to={`/cabinet/new?specialist_id=${s.id}`} className="link-btn">Подача</Link></td>
                 </tr>
               ))}
               {specialists.length === 0 && <tr><td colSpan={6} style={{ padding: 16, color: 'var(--fg-muted)' }}>Список специалистов пока пуст.</td></tr>}

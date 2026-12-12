@@ -50,3 +50,62 @@ export async function upload<T>(path: string, file: File): Promise<T> {
   form.append('file', file);
   return post<T>(path, form);
 }
+
+export async function downloadFile(path: string, filename?: string): Promise<void> {
+  const token = getToken();
+  const headers = new Headers();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  const res = await fetch(path, { headers });
+  if (!res.ok) {
+    let detail = 'Ошибка загрузки файла';
+    try { const data = (await res.json()) as ApiError; detail = data.detail || detail; } catch { /* ignore */ }
+    throw new Error(detail);
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename || 'document';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+export async function openFile(path: string): Promise<void> {
+  const token = getToken();
+  const headers = new Headers();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  const res = await fetch(path, { headers });
+  if (!res.ok) {
+    let detail = 'Ошибка открытия файла';
+    try { const data = (await res.json()) as ApiError; detail = data.detail || detail; } catch { /* ignore */ }
+    throw new Error(detail);
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank', 'noopener,noreferrer');
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+export async function postDownload(path: string, body: unknown, filename: string): Promise<void> {
+  const token = getToken();
+  const headers = new Headers();
+  headers.set('Content-Type', 'application/json');
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  const res = await fetch(path, { method: 'POST', headers, body: JSON.stringify(body) });
+  if (!res.ok) {
+    let detail = 'Ошибка формирования документа';
+    try { const data = (await res.json()) as ApiError; detail = data.detail || detail; } catch { /* ignore */ }
+    throw new Error(detail);
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}

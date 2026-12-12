@@ -25,7 +25,8 @@ from masterstvo48.services.application_service import (
     update_application,
 )
 from masterstvo48.services.rating_service import calculate_public_rating
-from masterstvo48.integrations.storage import save_upload
+from masterstvo48.integrations.storage import resolve_storage_path, save_upload
+from fastapi.responses import FileResponse
 
 router = APIRouter(prefix="/api/cabinet", tags=["cabinet"])
 
@@ -308,6 +309,41 @@ async def open_nominations(db: DbSession) -> list[dict]:
     ]
 
 
+@router.post("/applications/preview-pdf")
+async def preview_application_pdf(payload: dict, user: ExternalApplicant, db: DbSession):
+    """Формирует PDF-предпросмотр представления по введённым данным.
+
+    Args:
+        payload: Данные формы.
+        user: Пользователь.
+        db: Сессия БД.
+
+    Returns:
+        PDF-файл.
+    """
+    from masterstvo48.services.document_service import build_application_extract_pdf
+
+    data = dict(payload)
+    if user.enterprise_id:
+        ent = (await db.execute(select(Enterprise).where(Enterprise.id == user.enterprise_id))).scalar_one_or_none()
+        if ent:
+            data.setdefault("enterprise_name", ent.short_name or ent.full_name)
+    spec_id = data.get("specialist_id")
+    if spec_id:
+        spec = (await db.execute(select(Specialist).options(selectinload(Specialist.profession)).where(Specialist.id == int(spec_id)))).scalar_one_or_none()
+        if spec:
+            data.setdefault("specialist_name", spec.full_name)
+            if spec.profession:
+                data.setdefault("profession_title", spec.profession.title)
+    data.setdefault("specialist_name", data.get("full_name"))
+    data.setdefault("profession_title", data.get("profession"))
+    data.setdefault("status_label", "Черновик (предпросмотр)")
+    data.setdefault("public_number", "Черновик")
+    data.setdefault("consent_pd", bool(data.get("consent_pd")))
+    pdf_path, filename = build_application_extract_pdf(data)
+    return FileResponse(path=str(pdf_path), filename="predstavlenie-predprosmotr.pdf", media_type="application/pdf")
+
+
 @router.get("/rating")
 async def cabinet_rating(db: DbSession, profession: str | None = None) -> list[dict]:
     """Рейтинг специалистов (вид из кабинета).
@@ -320,3 +356,49 @@ async def cabinet_rating(db: DbSession, profession: str | None = None) -> list[d
         Рейтинг.
     """
     return await calculate_public_rating(db, profession_title=profession)
+
+
+@router.get("/files/{file_id}")
+async def download_my_file(file_id: int, user: ExternalApplicant, db: DbSession):
+    """Скачивание/просмотр файла заявки организации.
+
+    Args:
+        file_id: ID файла.
+        user: Пользователь.
+        db: Сессия БД.
+
+    Returns:
+        Файл.
+    """
+    row = (await db.execute(select(StoredFile).where(StoredFile.id == file_id))).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Файл не найден.")
+    if row.application_id:
+        app = await get_application(db, row.application_id)
+        if app is None or app.enterprise_id != user.enterprise_id:
+            raise HTTPException(status_code=403, detail="Нет доступа к файлу.")
+    path = resolve_storage_path(row.storage_key)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Файл отсутствует в хранилище.")
+    return FileResponse(path=str(path), filename=row.original_name, media_type=row.content_type or "application/octet-stream")
+
+
+@router.get("/applications/{app_id}/extract")
+async def download_my_extract(app_id: int, user: ExternalApplicant, db: DbSession):
+    """Формирует и отдаёт выписку/представление по заявке (PDF).
+
+    Args:
+        app_id: ID заявки.
+        user: Пользователь.
+        db: Сессия БД.
+
+    Returns:
+        PDF-файл.
+    """
+    app = await get_application(db, app_id)
+    if app is None or app.enterprise_id != user.enterprise_id:
+        raise HTTPException(status_code=404, detail="Заявка не найдена.")
+    from masterstvo48.services.document_service import build_application_extract_pdf
+    out = await application_to_out(db, app)
+    pdf_path, filename = build_application_extract_pdf(out.model_dump(mode="json"))
+    return FileResponse(path=str(pdf_path), filename=filename, media_type="application/pdf")
