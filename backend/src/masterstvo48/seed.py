@@ -29,6 +29,7 @@ from masterstvo48.models.document import StoredFile
 from masterstvo48.models.enterprise import Enterprise
 from masterstvo48.models.specialist import Profession, Specialist, WorkTenureRecord
 from masterstvo48.models.user import UserAccount
+from masterstvo48.models.integration import AccountLinkRequest, IntegrationSetting
 from masterstvo48.services.security import hash_password
 
 
@@ -557,6 +558,20 @@ async def seed_if_empty(db: AsyncSession) -> None:
         JuryScore(entry_id=entry1.id, jury_user_id=jury.id, stage_name="Теоретический этап", theory_points=27, practice_points=0, portfolio_points=0, comment="Хорошие знания технологии."),
         JuryScore(entry_id=entry1.id, jury_user_id=jury.id, stage_name="Практический этап", theory_points=0, practice_points=45, portfolio_points=0, comment="Чистый шов, соблюдение ТБ."),
         JuryScore(entry_id=entry1.id, jury_user_id=jury.id, stage_name="Портфолио / наставничество", theory_points=0, practice_points=0, portfolio_points=16, comment="Есть рационализаторское предложение."),
+    ])
+
+    # --- Интеграции (настройки подключений) ---
+    db.add_all([
+        IntegrationSetting(key="sfr", name="СФР / СТД-Р (сведения о стаже)", enabled=False, endpoint_url="", auth_type="api_key"),
+        IntegrationSetting(key="sed", name="СЭД «ДЕЛО» (выгрузка документов)", enabled=False, endpoint_url="", auth_type="bearer"),
+        IntegrationSetting(key="onec", name="1С:ЗУП / Кадры (кадровые данные)", enabled=False, endpoint_url="", auth_type="api_key"),
+        IntegrationSetting(key="email", name="Почтовые уведомления", enabled=False, endpoint_url="", auth_type="basic"),
+    ])
+
+    # --- Запросы на привязку ---
+    db.add_all([
+        AccountLinkRequest(enterprise_id=lmz.id, full_name="Петрова Елена Викторовна", login="hr_lmz", email="hr@lmz.ru", status="PENDING", comment="Запрос от кадровой службы ЛМЗ"),
+        AccountLinkRequest(enterprise_id=genborg.id, full_name="Сидоров Игорь Михайлович", login="hr_genborg", email="hr@genborg.ru", status="PENDING", comment="Новый представитель предприятия"),
     ])
 
     # --- Аудит ---

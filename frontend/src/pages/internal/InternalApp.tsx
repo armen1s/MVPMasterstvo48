@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../app/auth';
-import { get, patch, post, put } from '../../shared/lib/api';
+import { downloadFile, get, openFile, patch, post, put, upload } from '../../shared/lib/api';
 
 type AppRow = {
   id: number;
@@ -87,6 +87,7 @@ export function InternalApp() {
               <NavLink to="/internal/monitoring" className="nav-item" style={{ textDecoration: 'none' }}>Мониторинг</NavLink>
               <NavLink to="/internal/registry" className="nav-item" style={{ textDecoration: 'none' }}>Реестр актов</NavLink>
               <NavLink to="/internal/analytics" className="nav-item" style={{ textDecoration: 'none' }}>Аналитика</NavLink>
+              <NavLink to="/internal/rights" className="nav-item" style={{ textDecoration: 'none' }}>Права доступа</NavLink>
             </nav>
           </div>
 
@@ -109,6 +110,7 @@ export function InternalApp() {
           <Route path="registry" element={<RegistryPage />} />
           <Route path="enterprises" element={<EnterprisesPage />} />
           <Route path="analytics" element={<AnalyticsPage />} />
+          <Route path="rights" element={<RightsPage />} />
         </Routes>
       </main>
     </div>
@@ -358,9 +360,12 @@ function ApplicationDetail() {
               <div key={f.id} className="upload-slot">
                 <div className="upload-slot-info">
                   <div style={{ fontWeight: 600 }}>{f.original_name}</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{f.doc_type_label || f.doc_type}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{f.doc_type_label || f.doc_type} · {formatDateRu(f.created_at)}</div>
                 </div>
-                <span className="badge badge-neutral">{formatDateRu(f.created_at)}</span>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button type="button" className="link-btn" onClick={() => void openFile(`/api/internal/files/${f.id}`)}>Открыть</button>
+                  <button type="button" className="link-btn" onClick={() => void downloadFile(`/api/internal/files/${f.id}`, f.original_name)}>Скачать</button>
+                </div>
               </div>
             ))}
           </div>
@@ -387,6 +392,7 @@ function ApplicationDetail() {
           <span className={`badge ${badgeClass(app.status)}`}>{app.status_label}</span>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginLeft: 'auto' }}>
+          <button type="button" className="btn btn-secondary" onClick={() => void openFile(`/api/internal/applications/${id}/extract`)}>Выписка (PDF)</button>
           {canManage && <button type="button" className="btn btn-secondary" disabled={!!busy} onClick={() => void setStatus('RETURNED')}>На доработку</button>}
           {canManage && app.flow === 'AWARD' && <button type="button" className="btn btn-primary" disabled={!!busy} onClick={() => void runAction('sed', () => post(`/api/internal/applications/${id}/sed-export`, {}))}>Выгрузить в СЭД «ДЕЛО»</button>}
           {canManage && <button type="button" className="btn btn-primary" disabled={!!busy} onClick={() => void setStatus('ACT_SIGNED')}>Внести акт в реестр</button>}
@@ -559,13 +565,42 @@ function MonitoringPage() {
 }
 
 function RegistryPage() {
+  const { user } = useAuth();
   const [rows, setRows] = useState<any[]>([]);
+  const [links, setLinks] = useState<any[]>([]);
   const [q, setQ] = useState('');
-  useEffect(() => { void get<any[]>('/api/internal/registry').then(setRows).catch(() => {}); }, []);
+  const [busy, setBusy] = useState<number | null>(null);
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+  const canManage = user?.role === 'MPIN_HEAD' || user?.role === 'MPIN_SPECIALIST';
+
+  async function load() {
+    const [r, l] = await Promise.all([
+      get<any[]>('/api/internal/registry').catch(() => []),
+      get<any[]>('/api/internal/account-links').catch(() => []),
+    ]);
+    setRows(r); setLinks(l);
+  }
+  useEffect(() => { void load(); }, []);
+
   const filtered = rows.filter((r: any) => {
     const hay = [r.public_number, r.specialist_name, r.enterprise_name, r.award_type_label, r.act_number].join(' ').toLowerCase();
     return !q || hay.includes(q.toLowerCase());
   });
+
+  async function setLinkStatus(id: number, status: 'APPROVED' | 'REJECTED') {
+    setBusy(id); setError(''); setNotice('');
+    try {
+      await patch(`/api/internal/account-links/${id}`, { status });
+      setNotice(status === 'APPROVED' ? 'Запрос на привязку подтверждён.' : 'Запрос на привязку отклонён.');
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка');
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
     <section className="stack-lg">
       <div className="page-top">
@@ -577,6 +612,9 @@ function RegistryPage() {
           <button type="button" className="btn btn-secondary" onClick={() => downloadCsv('reestr-nagrad-masterstvo48.csv', ['Номер заявки','Специалист','Предприятие','Награда','Номер акта','Дата акта','Год'], filtered.map((r: any) => [r.public_number, r.specialist_name, r.enterprise_name, r.award_type_label, r.act_number, r.act_date, r.award_year]))}>Скачать CSV реестра</button>
         </div>
       </div>
+
+      {error && <div className="notice notice-err">{error}</div>}
+      {notice && <div className="notice notice-ok">{notice}</div>}
 
       <div className="card">
         <div className="toolbar-row">
@@ -608,7 +646,30 @@ function RegistryPage() {
         <div className="card-head">
           <h2 className="section-h2">Привязка учётных записей</h2>
         </div>
-        <p className="muted" style={{ margin: 0 }}>Запросы на привязку учётных записей организаций обрабатываются администратором системы. Новых запросов нет.</p>
+        <div className="table-scroll">
+          <table className="data">
+            <thead><tr><th>Пользователь</th><th>Организация</th><th>Контакт</th><th>Статус</th><th className="text-right">Действие</th></tr></thead>
+            <tbody>
+              {links.map((l: any) => (
+                <tr key={l.id}>
+                  <td><strong>{l.full_name}</strong><div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{l.login || '—'}</div></td>
+                  <td>{l.enterprise_name || '—'}</td>
+                  <td>{l.email || '—'}</td>
+                  <td><span className={`badge ${l.status === 'APPROVED' ? 'badge-ok' : l.status === 'REJECTED' ? 'badge-danger' : 'badge-warn'}`}>{l.status === 'APPROVED' ? 'Подтверждено' : l.status === 'REJECTED' ? 'Отклонено' : 'Ожидает'}</span></td>
+                  <td className="text-right">
+                    {canManage && l.status === 'PENDING' ? (
+                      <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+                        <button type="button" className="btn btn-secondary" disabled={busy === l.id} onClick={() => void setLinkStatus(l.id, 'REJECTED')}>Отклонить</button>
+                        <button type="button" className="btn btn-primary" disabled={busy === l.id} onClick={() => void setLinkStatus(l.id, 'APPROVED')}>Подтвердить</button>
+                      </div>
+                    ) : <span className="muted">—</span>}
+                  </td>
+                </tr>
+              ))}
+              {links.length === 0 && <tr><td colSpan={5} style={{ padding: 16, color: 'var(--fg-muted)' }}>Запросов на привязку нет.</td></tr>}
+            </tbody>
+          </table>
+        </div>
       </section>
     </section>
   );
@@ -619,9 +680,24 @@ function EnterprisesPage() {
   const [editing, setEditing] = useState<any | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   async function load() { setRows(await get<any[]>('/api/internal/enterprises').catch(() => [])); }
   useEffect(() => { void load(); }, []);
+
+  async function doImport(file: File | null) {
+    if (!file) return;
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const res = await upload<any>('/api/internal/enterprises/import', file);
+      setNotice(`Импорт завершён: создано ${res.created ?? 0}, обновлено ${res.updated ?? 0}, пропущено ${res.skipped ?? 0}.`);
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Ошибка импорта');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function save() {
     if (!editing) return;
@@ -661,12 +737,17 @@ function EnterprisesPage() {
           <p className="page-sub">База предприятий-участников, лимиты наград и контроль использования квот.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <label className="btn btn-secondary" style={{ cursor: busy ? 'wait' : 'pointer' }}>
+            Импорт CSV/XLSX
+            <input type="file" accept=".csv,.xlsx" hidden onChange={(e) => { const f = e.target.files?.[0] ?? null; void doImport(f); e.currentTarget.value = ''; }} />
+          </label>
           <button type="button" className="btn btn-primary" onClick={() => setEditing({ org_type: 'enterprise', full_name: '', short_name: '', inn: '', ogrn: '', okved: '', address: '', contact_person: '', contact_email: '', contact_phone: '', headcount_staff: 0, annual_award_quota: 0, used_award_quota_current_year: 0 })}>Добавить предприятие</button>
           <button type="button" className="btn btn-secondary" onClick={() => downloadCsv('predpriyatiya-masterstvo48.csv', ['Предприятие','ИНН','Штат','Годовая квота','Использовано','Остаток'], rows.map((r: any) => [r.short_name || r.full_name, r.inn, r.headcount_staff, r.annual_award_quota, r.used_award_quota_current_year, r.remaining_quota]))}>Скачать список</button>
         </div>
       </div>
 
       {error && <div className="notice notice-err">{error}</div>}
+      {notice && <div className="notice notice-ok">{notice}</div>}
 
       {editing && (
         <section className="card stack-md">
@@ -881,6 +962,135 @@ function RatingPage() {
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function RightsPage() {
+  const { user } = useAuth();
+  const [integrations, setIntegrations] = useState<any[]>([]);
+  const [savingKey, setSavingKey] = useState('');
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+  const canManage = user?.role === 'MPIN_HEAD' || user?.role === 'MPIN_SPECIALIST';
+
+  async function load() {
+    try { setIntegrations(await get<any[]>('/api/internal/integrations')); } catch { setIntegrations([]); }
+  }
+  useEffect(() => { void load(); }, []);
+
+  async function saveIntegration(row: any) {
+    setSavingKey(row.key); setError(''); setNotice('');
+    try {
+      await put(`/api/internal/integrations/${row.key}`, row);
+      setNotice(`Настройки «${row.name}» сохранены.`);
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка сохранения');
+    } finally { setSavingKey(''); }
+  }
+
+  const rows = [
+    { action: 'Просмотр публичного портала и рейтинга', roles: { gov: true, mpin_spec: true, mpin_head: true, jury: true, ugs: true, org: true, public: true } },
+    { action: 'Подача заявки / черновик / дозагрузка документов', roles: { gov: false, mpin_spec: false, mpin_head: false, jury: false, ugs: false, org: true, public: false } },
+    { action: 'Просмотр заявок своей организации', roles: { gov: false, mpin_spec: false, mpin_head: false, jury: false, ugs: false, org: true, public: false } },
+    { action: 'Просмотр всех заявок (внутренний контур)', roles: { gov: true, mpin_spec: true, mpin_head: true, jury: true, ugs: true, org: false, public: false } },
+    { action: 'Проверка стажа / формирование заключения / смена статуса', roles: { gov: false, mpin_spec: true, mpin_head: true, jury: false, ugs: false, org: false, public: false } },
+    { action: 'Выгрузка пакета в СЭД / формирование выписки', roles: { gov: false, mpin_spec: true, mpin_head: true, jury: false, ugs: false, org: false, public: false } },
+    { action: 'Внесение акта в реестр', roles: { gov: false, mpin_spec: true, mpin_head: true, jury: false, ugs: false, org: false, public: false } },
+    { action: 'Оценка конкурсантов (жюри)', roles: { gov: false, mpin_spec: false, mpin_head: false, jury: true, ugs: false, org: false, public: false } },
+    { action: 'Управление предприятиями и квотами', roles: { gov: false, mpin_spec: true, mpin_head: true, jury: false, ugs: false, org: false, public: false } },
+    { action: 'Импорт предприятий (CSV/XLSX)', roles: { gov: false, mpin_spec: true, mpin_head: true, jury: false, ugs: false, org: false, public: false } },
+    { action: 'Аналитика и мониторинг (только чтение)', roles: { gov: true, mpin_spec: true, mpin_head: true, jury: true, ugs: true, org: false, public: false } },
+  ];
+  const cols: Array<{ key: keyof (typeof rows)[number]['roles']; label: string }> = [
+    { key: 'public', label: 'Публичный пользователь' },
+    { key: 'org', label: 'Представитель организации' },
+    { key: 'mpin_spec', label: 'Специалист МПИН' },
+    { key: 'mpin_head', label: 'Руководитель МПИН' },
+    { key: 'jury', label: 'Член комиссии' },
+    { key: 'ugs', label: 'Специалист Упр. госслужбы' },
+    { key: 'gov', label: 'Зам. губернатора' },
+  ];
+  const mark = (v: boolean) => v ? <span className="badge badge-ok">Да</span> : <span className="badge badge-neutral">Нет</span>;
+
+  return (
+    <section className="stack-lg">
+      <div className="page-top">
+        <div>
+          <h1 className="page-h1">Права доступа и подключения</h1>
+          <p className="page-sub">Матрица ролей и настройки интеграций. Подключения сохраняются и используются при включении внешних источников.</p>
+        </div>
+      </div>
+
+      {error && <div className="notice notice-err">{error}</div>}
+      {notice && <div className="notice notice-ok">{notice}</div>}
+
+      <div className="card">
+        <div className="card-head"><h2 className="section-h2">Матрица ролей</h2></div>
+        <div className="table-scroll">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>Действие</th>
+                {cols.map((c) => <th key={c.key} className="text-center">{c.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.action}>
+                  <td>{r.action}</td>
+                  {cols.map((c) => <td key={c.key} className="text-center">{mark(r.roles[c.key])}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="card stack-md">
+        <div className="card-head"><h2 className="section-h2">Подключения к внешним источникам</h2></div>
+        <div className="table-scroll">
+          <table className="data">
+            <thead><tr><th>Система</th><th>Статус</th><th>Endpoint / адрес</th><th>Тип авторизации</th><th className="text-right">Действие</th></tr></thead>
+            <tbody>
+              {integrations.map((it: any, idx: number) => (
+                <tr key={it.key}>
+                  <td><strong>{it.name}</strong><div style={{ fontSize: '0.75rem', color: 'var(--fg-muted)' }}>{it.key}</div></td>
+                  <td>
+                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                      <input type="checkbox" checked={!!it.enabled} disabled={!canManage} onChange={(e) => { const next = [...integrations]; next[idx] = { ...it, enabled: e.target.checked }; setIntegrations(next); }} />
+                      <span className={`badge ${it.enabled ? 'badge-ok' : 'badge-neutral'}`}>{it.enabled ? 'Включено' : 'Выключено'}</span>
+                    </label>
+                  </td>
+                  <td style={{ minWidth: 220 }}><input className="input" value={it.endpoint_url || ''} disabled={!canManage} placeholder="https://..." onChange={(e) => { const next = [...integrations]; next[idx] = { ...it, endpoint_url: e.target.value }; setIntegrations(next); }} /></td>
+                  <td style={{ minWidth: 160 }}>
+                    <select className="select" value={it.auth_type || ''} disabled={!canManage} onChange={(e) => { const next = [...integrations]; next[idx] = { ...it, auth_type: e.target.value }; setIntegrations(next); }}>
+                      <option value="">Не задано</option>
+                      <option value="api_key">API key</option>
+                      <option value="bearer">Bearer token</option>
+                      <option value="mtls">mTLS</option>
+                      <option value="basic">Basic</option>
+                    </select>
+                  </td>
+                  <td className="text-right"><button type="button" className="btn btn-secondary" disabled={!canManage || savingKey === it.key} onClick={() => void saveIntegration(it)}>{savingKey === it.key ? 'Сохранение…' : 'Сохранить'}</button></td>
+                </tr>
+              ))}
+              {integrations.length === 0 && <tr><td colSpan={5} className="muted">Настройки подключений недоступны для текущей роли.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="card stack-md">
+        <div className="card-head"><h2 className="section-h2">Принципы</h2></div>
+        <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--fg-secondary)' }}>
+          <li style={{ marginBottom: 6 }}>Внешний заявитель видит только данные своей организации.</li>
+          <li style={{ marginBottom: 6 }}>Изменение статуса заявки, выгрузка в СЭД и работа с квотами доступны только уполномоченным ролям МПИН.</li>
+          <li style={{ marginBottom: 6 }}>Аналитика в кабинете доступна в режиме чтения агрегированных данных.</li>
+          <li style={{ marginBottom: 6 }}>Все значимые действия фиксируются в истории статусов/журнале действий.</li>
+        </ul>
       </div>
     </section>
   );

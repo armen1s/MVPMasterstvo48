@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
@@ -30,6 +30,9 @@ from masterstvo48.ai.agent3_brief.chain import generate_candidate_brief
 from masterstvo48.ai.agent1_tenure.graph import extract_tenure_from_text
 from masterstvo48.ai.agent4_analytics.chain import generate_analytics_summary
 from masterstvo48.integrations.sed_package import build_sed_package
+from masterstvo48.integrations.storage import resolve_storage_path
+from masterstvo48.models.document import StoredFile
+from fastapi.responses import FileResponse
 
 router = APIRouter(prefix="/api/internal", tags=["internal"])
 
@@ -264,6 +267,145 @@ async def internal_enterprises(user: InternalStaff, db: DbSession) -> list[dict]
     return result
 
 
+
+@router.post("/enterprises/import")
+async def import_enterprises(user: InternalManagers, db: DbSession, file: UploadFile = File(...)) -> dict:
+    """Импорт предприятий из CSV/XLSX.
+
+    Args:
+        file: Загруженный файл CSV или XLSX.
+        user: Руководитель/специалист МПИН.
+        db: Сессия БД.
+
+    Returns:
+        Результат импорта.
+    """
+    from fastapi import UploadFile as _UploadFile
+    filename = (file.filename or "").lower()
+    content = await file.read()
+    rows: list[dict[str, str]] = []
+
+    def norm_key(k: str) -> str:
+        k = (k or "").strip().lower().replace("\ufeff", "")
+        aliases = {
+            "наименование": "full_name",
+            "полное наименование": "full_name",
+            "полное_наименование": "full_name",
+            "full_name": "full_name",
+            "name": "full_name",
+            "краткое наименование": "short_name",
+            "краткое_наименование": "short_name",
+            "short_name": "short_name",
+            "инн": "inn",
+            "inn": "inn",
+            "огрн": "ogrn",
+            "ogrn": "ogrn",
+            "оквэд": "okved",
+            "okved": "okved",
+            "адрес": "address",
+            "address": "address",
+            "штат": "headcount_staff",
+            "численность": "headcount_staff",
+            "headcount": "headcount_staff",
+            "headcount_staff": "headcount_staff",
+            "квота": "annual_award_quota",
+            "annual_award_quota": "annual_award_quota",
+            "использовано": "used_award_quota_current_year",
+            "used_award_quota_current_year": "used_award_quota_current_year",
+            "контактное лицо": "contact_person",
+            "contact_person": "contact_person",
+            "email": "contact_email",
+            "e-mail": "contact_email",
+            "contact_email": "contact_email",
+            "телефон": "contact_phone",
+            "contact_phone": "contact_phone",
+        }
+        return aliases.get(k, k)
+
+    if filename.endswith(".xlsx"):
+        import io
+        from openpyxl import load_workbook
+        wb = load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+        ws = wb.active
+        headers: list[str] = []
+        for i, row in enumerate(ws.iter_rows(values_only=True)):
+            values = ["" if v is None else str(v).strip() for v in row]
+            if i == 0:
+                headers = [norm_key(v) for v in values]
+                continue
+            if not any(values):
+                continue
+            rows.append({headers[j]: values[j] for j in range(min(len(headers), len(values)))})
+    elif filename.endswith(".csv"):
+        import csv
+        import io
+        text = None
+        for enc in ("utf-8-sig", "utf-8", "cp1251"):
+            try:
+                text = content.decode(enc)
+                break
+            except Exception:
+                continue
+        if text is None:
+            text = content.decode("utf-8", errors="ignore")
+        # detect delimiter
+        sample = text[:2000]
+        delimiter = ";" if sample.count(";") >= sample.count(",") else ","
+        reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+        for row in reader:
+            rows.append({norm_key(k): (v or "").strip() for k, v in row.items()})
+    else:
+        raise HTTPException(status_code=400, detail="Поддерживаются файлы CSV или XLSX.")
+
+    created = 0
+    updated = 0
+    skipped = 0
+    for row in rows:
+        full_name = (row.get("full_name") or "").strip()
+        inn = (row.get("inn") or "").strip() or None
+        if not full_name and not inn:
+            skipped += 1
+            continue
+        existing = None
+        if inn:
+            existing = (await db.execute(select(Enterprise).where(Enterprise.inn == inn))).scalar_one_or_none()
+        if existing is None and full_name:
+            existing = (await db.execute(select(Enterprise).where(Enterprise.full_name == full_name))).scalar_one_or_none()
+        if existing is None:
+            existing = Enterprise(full_name=full_name or f"Предприятие ИНН {inn}", inn=inn)
+            db.add(existing)
+            created += 1
+        else:
+            updated += 1
+        existing.full_name = full_name or existing.full_name
+        existing.short_name = (row.get("short_name") or "").strip() or existing.short_name
+        existing.inn = inn or existing.inn
+        existing.ogrn = (row.get("ogrn") or "").strip() or existing.ogrn
+        existing.okved = (row.get("okved") or "").strip() or existing.okved
+        existing.address = (row.get("address") or "").strip() or existing.address
+        existing.contact_person = (row.get("contact_person") or "").strip() or existing.contact_person
+        existing.contact_email = (row.get("contact_email") or "").strip() or existing.contact_email
+        existing.contact_phone = (row.get("contact_phone") or "").strip() or existing.contact_phone
+        def _int(name: str, default: int | None = None) -> int | None:
+            v = (row.get(name) or "").strip().replace(" ", "")
+            if v == "":
+                return default
+            try:
+                return int(float(v))
+            except Exception:
+                return default
+        hs = _int("headcount_staff")
+        if hs is not None:
+            existing.headcount_staff = hs
+        q = _int("annual_award_quota")
+        if q is not None:
+            existing.annual_award_quota = q
+        u = _int("used_award_quota_current_year")
+        if u is not None:
+            existing.used_award_quota_current_year = u
+
+    await db.commit()
+    return {"created": created, "updated": updated, "skipped": skipped, "total_rows": len(rows)}
 @router.post("/enterprises")
 async def create_enterprise(payload: dict, user: InternalManagers, db: DbSession) -> dict:
     """Создаёт предприятие.
@@ -563,3 +705,221 @@ async def internal_analytics(user: InternalStaff, db: DbSession) -> dict:
     """
     return await generate_analytics_summary(db)
 
+
+
+@router.get("/files/{file_id}")
+async def download_internal_file(file_id: int, user: InternalStaff, db: DbSession):
+    """Скачивание/просмотр файла заявки (внутренний контур).
+
+    Args:
+        file_id: ID файла.
+        user: Сотрудник.
+        db: Сессия БД.
+
+    Returns:
+        Файл.
+    """
+    row = (await db.execute(select(StoredFile).where(StoredFile.id == file_id))).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Файл не найден.")
+    path = resolve_storage_path(row.storage_key)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Файл отсутствует в хранилище.")
+    return FileResponse(path=str(path), filename=row.original_name, media_type=row.content_type or "application/octet-stream")
+
+
+@router.get("/applications/{app_id}/extract")
+async def download_internal_extract(app_id: int, user: InternalStaff, db: DbSession):
+    """Формирует и отдаёт выписку по заявке (PDF).
+
+    Args:
+        app_id: ID заявки.
+        user: Сотрудник.
+        db: Сессия БД.
+
+    Returns:
+        PDF-файл.
+    """
+    app = await get_application(db, app_id)
+    if app is None:
+        raise HTTPException(status_code=404, detail="Заявка не найдена.")
+    from masterstvo48.services.document_service import build_application_extract_pdf
+    out = await application_to_out(db, app)
+    pdf_path, filename = build_application_extract_pdf(out.model_dump(mode="json"))
+    return FileResponse(path=str(pdf_path), filename=filename, media_type="application/pdf")
+
+
+# --- Интеграции и привязка учётных записей ---
+
+@router.get("/integrations")
+async def list_integrations(user: InternalManagers, db: DbSession) -> list[dict]:
+    """Список настроек интеграций.
+
+    Args:
+        user: Руководитель/специалист МПИН.
+        db: Сессия БД.
+
+    Returns:
+        Настройки интеграций.
+    """
+    from masterstvo48.models.integration import IntegrationSetting
+
+    defaults = [
+        ("sfr", "СФР / СТД-Р (сведения о стаже)"),
+        ("sed", "СЭД «ДЕЛО» (выгрузка документов)"),
+        ("onec", "1С:ЗУП / Кадры (кадровые данные)"),
+        ("email", "Почтовые уведомления"),
+    ]
+    existing = {(r.key): r for r in (await db.execute(select(IntegrationSetting))).scalars().all()}
+    changed = False
+    for key, name in defaults:
+        if key not in existing:
+            row = IntegrationSetting(key=key, name=name, enabled=False)
+            db.add(row)
+            existing[key] = row
+            changed = True
+    if changed:
+        await db.commit()
+        for row in existing.values():
+            await db.refresh(row)
+
+    rows = list(existing.values())
+    rows.sort(key=lambda r: r.id)
+    return [
+        {
+            "id": r.id,
+            "key": r.key,
+            "name": r.name,
+            "enabled": r.enabled,
+            "endpoint_url": r.endpoint_url,
+            "auth_type": r.auth_type,
+            "settings_json": r.settings_json,
+            "updated_at": r.updated_at.isoformat() if r.updated_at else None,
+        }
+        for r in rows
+    ]
+
+
+@router.put("/integrations/{key}")
+async def upsert_integration(key: str, payload: dict, user: InternalManagers, db: DbSession) -> dict:
+    """Создаёт/обновляет настройку интеграции.
+
+    Args:
+        key: Ключ интеграции.
+        payload: Поля.
+        user: Руководитель/специалист МПИН.
+        db: Сессия БД.
+
+    Returns:
+        Настройка.
+    """
+    from masterstvo48.models.integration import IntegrationSetting
+
+    row = (await db.execute(select(IntegrationSetting).where(IntegrationSetting.key == key))).scalar_one_or_none()
+    if row is None:
+        row = IntegrationSetting(key=key, name=str(payload.get("name") or key))
+        db.add(row)
+    if "name" in payload and payload["name"]:
+        row.name = str(payload["name"])
+    if "enabled" in payload:
+        row.enabled = bool(payload["enabled"])
+    if "endpoint_url" in payload:
+        row.endpoint_url = (str(payload["endpoint_url"]).strip() or None)
+    if "auth_type" in payload:
+        row.auth_type = (str(payload["auth_type"]).strip() or None)
+    if "settings_json" in payload:
+        row.settings_json = payload["settings_json"]
+    await db.commit()
+    await db.refresh(row)
+    return {"id": row.id, "key": row.key, "name": row.name, "enabled": row.enabled, "endpoint_url": row.endpoint_url, "auth_type": row.auth_type, "settings_json": row.settings_json}
+
+
+@router.get("/account-links")
+async def list_account_links(user: InternalManagers, db: DbSession) -> list[dict]:
+    """Список запросов на привязку учётных записей.
+
+    Args:
+        user: Руководитель/специалист МПИН.
+        db: Сессия БД.
+
+    Returns:
+        Запросы.
+    """
+    from masterstvo48.models.integration import AccountLinkRequest
+
+    rows = (await db.execute(select(AccountLinkRequest).order_by(AccountLinkRequest.created_at.desc()))).scalars().all()
+    result = []
+    for r in rows:
+        ent = (await db.execute(select(Enterprise).where(Enterprise.id == r.enterprise_id))).scalar_one_or_none() if r.enterprise_id else None
+        result.append({
+            "id": r.id,
+            "enterprise_id": r.enterprise_id,
+            "enterprise_name": ent.full_name if ent else None,
+            "full_name": r.full_name,
+            "login": r.login,
+            "email": r.email,
+            "status": r.status,
+            "comment": r.comment,
+            "created_at": r.created_at.isoformat() if r.created_at else None,
+            "processed_at": r.processed_at.isoformat() if r.processed_at else None,
+        })
+    return result
+
+
+@router.post("/account-links")
+async def create_account_link(payload: dict, user: InternalManagers, db: DbSession) -> dict:
+    """Создаёт запрос на привязку учётной записи.
+
+    Args:
+        payload: Данные запроса.
+        user: Руководитель/специалист МПИН.
+        db: Сессия БД.
+
+    Returns:
+        Созданный запрос.
+    """
+    from masterstvo48.models.integration import AccountLinkRequest
+
+    row = AccountLinkRequest(
+        enterprise_id=payload.get("enterprise_id"),
+        full_name=str(payload.get("full_name") or "").strip() or "Пользователь",
+        login=(str(payload.get("login") or "").strip() or None),
+        email=(str(payload.get("email") or "").strip() or None),
+        status="PENDING",
+        comment=(str(payload.get("comment") or "").strip() or None),
+    )
+    db.add(row)
+    await db.commit()
+    await db.refresh(row)
+    return {"id": row.id, "status": row.status}
+
+
+@router.patch("/account-links/{link_id}")
+async def update_account_link(link_id: int, payload: dict, user: InternalManagers, db: DbSession) -> dict:
+    """Обновляет статус запроса на привязку.
+
+    Args:
+        link_id: ID запроса.
+        payload: Новый статус.
+        user: Руководитель/специалист МПИН.
+        db: Сессия БД.
+
+    Returns:
+        Обновлённый запрос.
+    """
+    from masterstvo48.models.integration import AccountLinkRequest
+    from datetime import datetime as _dt
+
+    row = (await db.execute(select(AccountLinkRequest).where(AccountLinkRequest.id == link_id))).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Запрос не найден.")
+    status = str(payload.get("status") or "").upper()
+    if status not in {"PENDING", "APPROVED", "REJECTED"}:
+        raise HTTPException(status_code=400, detail="Недопустимый статус.")
+    row.status = status
+    if "comment" in payload:
+        row.comment = (str(payload.get("comment") or "").strip() or None)
+    row.processed_at = _dt.utcnow() if status in {"APPROVED", "REJECTED"} else None
+    await db.commit()
+    await db.refresh(row)
+    return {"id": row.id, "status": row.status}

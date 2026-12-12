@@ -232,19 +232,32 @@ async def extract_tenure_from_text(db: AsyncSession, app: AwardApplication) -> d
         )
     ).scalars().all()
 
-    # Пытаемся получить текст из txt-файла (если загружен) для демонстрации узла source.
+    # Извлекаем текст из вложенных документов (локальный OCR/парсинг).
     files = (
         await db.execute(select(StoredFile).where(StoredFile.application_id == app.id))
     ).scalars().all()
     source_text = ""
-    for f in files:
-        if (f.original_name or "").lower().endswith(".txt"):
+    extracted_periods: list[dict[str, Any]] = []
+    try:
+        from masterstvo48.ai.agent1_tenure.ocr import extract_periods_from_text, extract_text_from_file
+        from masterstvo48.integrations.storage import resolve_storage_path
+
+        text_parts: list[str] = []
+        for f in files:
             try:
-                from masterstvo48.integrations.storage import resolve_storage_path
-                source_text = resolve_storage_path(f.storage_key).read_text(encoding="utf-8", errors="ignore")[:10000]
-                break
+                file_path = resolve_storage_path(f.storage_key)
+                if not file_path.exists():
+                    continue
+                text = extract_text_from_file(file_path)
+                if text.strip():
+                    text_parts.append(text[:10000])
             except Exception:
                 continue
+        source_text = "\n".join(text_parts)[:15000]
+        if source_text.strip():
+            extracted_periods = extract_periods_from_text(source_text)
+    except Exception:
+        source_text = ""
 
     raw_periods = [
         {
@@ -257,6 +270,38 @@ async def extract_tenure_from_text(db: AsyncSession, app: AwardApplication) -> d
         }
         for r in rows
     ]
+
+    # Если периодов в анкете нет, но из документа удалось извлечь — используем их.
+    auto_created = 0
+    if not raw_periods and extracted_periods:
+        raw_periods = extracted_periods
+        for p in extracted_periods:
+            try:
+                start = date.fromisoformat(p["start_date"])
+                end = date.fromisoformat(p["end_date"]) if p.get("end_date") else None
+            except Exception:
+                continue
+            rec = WorkTenureRecord(
+                specialist_id=app.specialist_id,
+                application_id=app.id,
+                organization_name=p.get("organization_name") or "Организация (из документа)",
+                position_title=p.get("position_title"),
+                start_date=start,
+                end_date=end,
+                is_industry=bool(p.get("is_industry", True)),
+                confidence=0.75,
+            )
+            db.add(rec)
+            auto_created += 1
+        if auto_created:
+            await db.flush()
+            rows = (
+                await db.execute(
+                    select(WorkTenureRecord)
+                    .where(WorkTenureRecord.application_id == app.id)
+                    .order_by(WorkTenureRecord.start_date)
+                )
+            ).scalars().all()
 
     result: TenureState = _TENURE_GRAPH.invoke(
         {
@@ -282,12 +327,22 @@ async def extract_tenure_from_text(db: AsyncSession, app: AwardApplication) -> d
         r.confidence = float(result.get("confidence") or 0.0)
         # verified_by_human не трогаем
 
+    messages = list(result.get("messages", []))
+    if source_text.strip():
+        messages.insert(0, f"Текст из документов извлечён ({len(source_text)} симв.).")
+    if extracted_periods:
+        messages.append(f"Из текста документа распознано периодов: {len(extracted_periods)}.")
+    if auto_created:
+        messages.append(f"Периоды добавлены в заявку из документа: {auto_created} (требуют проверки).")
+
     await db.commit()
 
     return {
         "confidence": result.get("confidence"),
         "needs_human_review": result.get("needs_human_review"),
         "tenure_result": tenure_result,
-        "messages": result.get("messages", []),
+        "messages": messages,
         "periods_count": len(result.get("normalized_periods") or []),
+        "extracted_periods_count": len(extracted_periods),
+        "source_text_length": len(source_text),
     }

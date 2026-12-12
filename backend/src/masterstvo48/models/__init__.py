@@ -6,6 +6,7 @@ from masterstvo48.models.contest import ContestNomination, ContestEntry, JurySco
 from masterstvo48.models.award import AwardApplication, AwardRegistryRecord, StatusHistory
 from masterstvo48.models.document import StoredFile, SedExportPackage
 from masterstvo48.models.audit import AuditLog
+from masterstvo48.models.integration import IntegrationSetting, AccountLinkRequest
 
 __all__ = [
     "UserAccount",
@@ -21,4 +22,6 @@ __all__ = [
     "StoredFile",
     "SedExportPackage",
     "AuditLog",
+    "IntegrationSetting",
+    "AccountLinkRequest",
 ]
