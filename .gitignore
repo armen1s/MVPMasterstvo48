@@ -39,3 +39,6 @@ uvicorn.pid
 # Archives
 *.zip
 *.tsbuildinfo
+
+# Local one-click run artifacts
+.local-run/
